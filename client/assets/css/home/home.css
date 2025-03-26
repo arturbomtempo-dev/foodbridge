@@ -1,0 +1,370 @@
+div.main {
+    display: flex;
+    margin: 7rem 0 0 0;
+    padding: 0 5em 2em;
+    align-content: center;
+    max-height: fit-content;
+    width: 100%;
+    gap: 10%;  /* Add gap between slogan and image */
+}
+
+.slogan {
+    flex: 1;  /* Takes up available space */
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 2rem 0 0 2rem;
+    align-self: flex-start;
+    max-width: 500px;
+    z-index: 10;
+    width: 40%;
+    margin-right: -10%;
+}
+
+.img {
+    flex: 2;  /* Takes up available space */
+    display: flex;
+    height: 100%;
+    width: 70%;
+    justify-content: center;
+    align-items: center;
+}
+
+.img img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+section {
+    display: flex;
+    width: 100%;
+    background: var(--deep-pink-color);
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 25px 0;
+    margin: 0;
+}
+
+section .empresas-parceiras {
+    display: flex;
+    color: var(--white-color);
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+#slider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+section .card .image {
+    height: 200px;
+    width: 200px;
+    padding-bottom: 5px;
+    margin-bottom: 30px;
+}
+
+section .card .image img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+
+.card {
+    position: relative;
+    background: var(--white-color);
+    border-radius: 20px;
+    width: 270px;
+}
+
+.card::before{
+    content: "";
+    position: absolute;
+    height: 40%;
+    width: 100%;
+    background: var(--pastel-pink-color);
+    border-radius: 0 0 20px 20px;
+    bottom: 0;
+}
+
+div.name-enterprise, div.rating, div.image{
+    z-index: 2;
+}
+
+.card .card-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    z-index: 100;
+}
+
+.card .name-enterprise{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: black;
+}
+
+.name-enterprise .name{
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.card .rating{
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.card .rating i{
+    font-size: 18px;
+    margin: 0 2px;
+    color: var(--deep-pink-color);
+}
+
+.card .button{
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+}
+
+.card .button button{
+    background: var(--pastel-pink-color);
+    border-radius: 20px;
+    border: 2px solid var(--deep-pink-color);
+    padding: 8px 22px;
+    outline: none;
+    cursor: pointer;
+    color: var(--deep-pink-color);
+    font-weight: 500;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.card .button button:hover{
+    background: var(--deep-pink-color);
+    color: var(--white-color);
+}
+
+#containerSlides {
+	display: grid;
+	place-items: center;
+    align-self: center;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+#containerSlides::before,
+#containerSlides::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 5vw; /* Largura do degradê */
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#containerSlides::before {
+    left: 0;
+    background: linear-gradient(to right, var(--deep-pink-color), rgba(255, 0, 0, 0));
+}
+
+#containerSlides::after {
+    right: 0;
+    background: linear-gradient(to left, var(--deep-pink-color), rgba(255, 0, 0, 0));
+}
+
+#slider-container {
+	height: 100%;
+	width: 90vw;
+	max-width: 1400px;
+	position: relative;
+	overflow: hidden;
+    margin-top: 20px;
+    border: 2px solid var(--deep-pink-color);
+}
+#slider-container .btnSlide {
+	position: absolute;
+	top: calc(50% - 10px);
+    transform: translateY(-50%);
+    z-index: 10; /* Coloca os botões acima do slider */
+	height: 23px;
+	width: 23px;
+	border-left: 8px solid var(--white-color);
+	border-top: 8px solid var(--white-color);
+    border-radius: 4px;
+	cursor: pointer;
+}
+#slider-container .btnSlide:hover {
+	transform: scale(1.2);
+}
+#slider-container .btnSlide.inactive {
+	border-color: var(--deep-pink-color);
+    cursor: not-allowed;
+}
+#slider-container .btnSlide:first-of-type {
+	transform: rotate(-45deg);
+	left: 5px;
+}
+#slider-container .btnSlide:last-of-type {
+	transform: rotate(135deg);
+	right: 5px;
+}
+
+.btnSlide {
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+.btnSlide.inactive {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#slider-container #slider {
+	display: flex;
+	width: 100%;
+	height: 100%;
+	transition: all .5s;
+    padding: 0 10px;
+
+}
+#slider-container #slider .slide {
+	margin: auto 10px;
+    box-shadow: none;
+}
+
+/* === Media Queries === */
+@media screen and (max-width: 1024px) {
+    #slider-container #slider .slide {
+        width: calc(25% - 20px);
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    #slider-container #slider .slide {
+        width: calc(50% - 20px);
+    }
+
+    div.main {
+        flex-direction: column;
+        text-align: center;
+        margin-top: 4.5rem;
+    }
+
+    .slogan{
+        justify-self: center;
+        align-self: center;
+        margin: 2rem 0 0 0;
+    }
+    
+    .slogan, .img {
+        flex: none;
+        width: 100%;
+    }
+}
+
+
+
+
+/*Parte bea*/
+
+
+h2.mb-4 {
+    text-align: center;
+    margin-right: 10%;
+    padding-bottom: 5%;
+ }
+ 
+ 
+ .disponiveis {
+    background-color: #f9f9f9;
+    padding-left: 7%;
+    color: black; /* Garante que o texto seja visível */
+    margin-bottom: 5%;
+ }
+ 
+ 
+ .disponiveis .card {
+    background-color:  #f9f9f9 !important;
+ }
+ 
+ 
+ .disponiveis .card::before {
+    background-color: #f9f9f9;
+    color: black;
+ }
+ 
+ 
+ .disponiveis .card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: white; /* Evita que o fundo fique transparente */
+    border: 1px solid #ccc; /* Adiciona uma borda para destaque */
+ }
+ 
+ 
+ .disponiveis .card img {
+    object-fit: cover;
+    height: 200px;
+ }
+ 
+ 
+ .disponiveis .card-body {
+    min-height: 100px; /* Ajuste conforme necessário */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    visibility: visible; /* Garante que esteja visível */
+    opacity: 1; /* Garante que não esteja oculto */
+    color: black; /* Garante contraste */
+ }
+ 
+ 
+ .disponiveis .card img {
+    object-fit: fill;
+    height: 200px;
+ }
+ 
+ 
+ .Produto {
+    color: black !important;
+    z-index: 80;
+ }
+ 
+ 
+ .DescreveProduto {
+    color: black;
+    z-index: 80;
+ } 
+
+
+@media screen and (max-width: 480px) {
+    #slider-container #slider .slide {
+        width: calc(100% - 20px);
+    }
+}
+
+@media only screen and (max-width: 320px) {
+    #slider-container #slider .slide {
+        width: calc(100% - 20px);
+    }
+
+    .img{
+        display: none;
+    }
+}
+
+
