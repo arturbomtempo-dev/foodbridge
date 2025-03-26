@@ -46,7 +46,7 @@ deleteButton.addEventListener('click', () => {
         if (result.isConfirmed) {
             let doadores = JSON.parse(localStorage.getItem('donors')) || [];
             const emailLogado = localStorage.getItem('email');
-            
+
             doadores = doadores.filter((doador) => doador.email !== emailLogado);
             localStorage.setItem('donors', JSON.stringify(doadores));
 

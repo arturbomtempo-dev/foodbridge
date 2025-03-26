@@ -101,7 +101,7 @@ donorRegistrationForm.addEventListener('submit', (event) => {
     }
 
     const reader = new FileReader();
-    
+
     reader.onloadend = function () {
         const fileBase64 = reader.result;
 
