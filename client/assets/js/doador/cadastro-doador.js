@@ -121,12 +121,7 @@ donorRegistrationForm.addEventListener('submit', (event) => {
             password,
         };
 
-        let donors = JSON.parse(localStorage.getItem('donors')) || [];
-
-        donors.push(donor);
-
-        localStorage.setItem('donors', JSON.stringify(donors));
-
+        console.log(donor)
         displayMessage('Doador cadastrado com sucesso.', 'success');
     };
 

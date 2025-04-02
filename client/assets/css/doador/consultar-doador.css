@@ -75,6 +75,10 @@ main {
     width: 70%;
 }
 
+#company-form input#street {
+    grid-column: span 2;
+}
+
 #company-form input {
     border: 1px solid var(--input-border-color);
     border-radius: 10px;
@@ -146,7 +150,6 @@ main {
     }
 }
 
-/* Para telas menores que 768px (Dispositivos Móveis - Tablets e Menores) */
 @media screen and (max-width: 768px) {
     main {
         flex-direction: column;
@@ -157,6 +160,10 @@ main {
         width: 100%;
         margin-left: 0;
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    #company-form input#street {
+        grid-column: span 1;
     }
 
     #profile-container {
@@ -181,7 +188,6 @@ main {
     }
 }
 
-/* Para telas menores que 480px (Dispositivos Móveis Menores) */
 @media screen and (max-width: 480px) {
     .profile-pic {
         width: 120px;

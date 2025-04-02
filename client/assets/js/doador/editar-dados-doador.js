@@ -1,24 +1,29 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const email = localStorage.getItem('email');
+    const doador = {
+        responsibleName: 'Vovó Marta',
+        cnpj: '51234567000189',
+        phone: '31987654321',
+        cep: '30130010',
+        city: 'Belo Horizonte',
+        email: 'vovo@gmail.com',
+        neighborhood: 'Centro',
+        street: 'Rua Rio de Janeiro',
+        complement: '678',
+        companyName: 'Restaurante da Vovó',
+        companyLogo:
+            'https://static.ifood-static.com.br/image/upload/t_high/logosgde/6728c4de-4793-4d16-a4d8-209ba208b90b/202303052335_bR3p_i.jpg',
+    };
 
-    if (email) {
-        const donorsList = JSON.parse(localStorage.getItem('donors')) || [];
-
-        const donorData = donorsList.find((donor) => donor.email === email);
-
-        if (donorData) {
-            document.querySelector('#company-name').value = donorData.companyName || '';
-            document.querySelector('#cnpj').value = donorData.cnpj || '';
-            document.querySelector('#phone').value = donorData.phone || '';
-            document.querySelector('#responsible-name').value = donorData.responsibleName || '';
-            document.querySelector('#email').value = donorData.email || '';
-            document.querySelector('#cep').value = donorData.cep || '';
-            document.querySelector('#street').value = donorData.street || '';
-            document.querySelector('#complement').value = donorData.complement || '';
-            document.querySelector('#neighborhood').value = donorData.neighborhood || '';
-            document.querySelector('#city').value = donorData.city || '';
-        }
-    }
+    document.querySelector('#company-name').value = doador.companyName || '';
+    document.querySelector('#cnpj').value = doador.cnpj || '';
+    document.querySelector('#phone').value = doador.phone || '';
+    document.querySelector('#responsible-name').value = doador.responsibleName || '';
+    document.querySelector('#email').value = doador.email || '';
+    document.querySelector('#cep').value = doador.cep || '';
+    document.querySelector('#street').value = doador.street || '';
+    document.querySelector('#complement').value = doador.complement || '';
+    document.querySelector('#neighborhood').value = doador.neighborhood || '';
+    document.querySelector('#city').value = doador.city || '';
 });
 
 let donorUpdateForm = document.querySelector('form');
@@ -141,24 +146,7 @@ donorUpdateForm.addEventListener('submit', (event) => {
             password,
         };
 
-        let donorsList = JSON.parse(localStorage.getItem('donors')) || [];
-
-        let donorIndex = donorsList.findIndex((donor) => donor.email === email);
-
-        if (donorIndex !== -1) {
-            donorsList[donorIndex] = donor;
-
-            localStorage.setItem('donors', JSON.stringify(donorsList));
-
-            displayMessage('Dados atualizados com sucesso!', 'success');
-        } else {
-            displayMessage('Doador não encontrado.', 'warning');
-        }
+        console.log(donor);
+        displayMessage('Dados atualizados com sucesso!', 'success');
     };
-
-    if (file) {
-        reader.readAsDataURL(file);
-    } else {
-        reader.onloadend();
-    }
 });

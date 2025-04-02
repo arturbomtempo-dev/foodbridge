@@ -11,15 +11,18 @@ loginForm.addEventListener('submit', (event) => {
         return;
     }
 
-    let donors = JSON.parse(localStorage.getItem('donors')) || [];
+    let loginType = document.querySelector('input[name="tipo"]:checked');
 
-    let matchedDonor = donors.find((donor) => donor.email === email && donor.password === password);
+    if (!loginType) {
+        displayMessage('Selecione o tipo de login.', 'warning');
+        return;
+    }
 
-    if (matchedDonor) {
-        localStorage.setItem('email', email);
+    loginType = loginType.value;
 
-        window.location.href = '../doador/consultar-doador.html';
-    } else {
-        displayMessage('Login ou senha incorretos.', 'warning');
+    if (loginType == 'Doador') {
+        window.location.replace('../doador/consultar-doador.html');
+    } else if (loginType == 'ONG') {
+        window.location.replace('../organizacao/consultar-organizacao.html');
     }
 });

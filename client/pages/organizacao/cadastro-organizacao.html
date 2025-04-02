@@ -81,7 +81,153 @@
             </nav>
         </header>
         <!-- === Main Section === -->
-        <main></main>
+        <main>
+            <section id="image-section">
+                <img
+                    src="../../assets/images/register/register-image.svg"
+                    alt="Imagem da tela de cadastro de doador"
+                />
+            </section>
+            <section id="form-section">
+                <div id="form-container">
+                    <h1 id="title">Cadastrar ONG</h1>
+                    <div id="message"></div>
+                    <form novalidate>
+                        <div id="input-container">
+                            <input
+                                type="text"
+                                placeholder="Nome da organização"
+                                name="organization-name"
+                                id="organization-name"
+                                required
+                            />
+                            <input
+                                type="number"
+                                placeholder="Ano de fundação"
+                                name="year-founded"
+                                id="year-founded"
+                                required
+                            />
+                            <input type="text" placeholder="CNPJ" name="cnpj" id="cnpj" required />
+                            <input
+                                type="text"
+                                placeholder="Nome do responsável"
+                                name="responsible-name"
+                                id="responsible-name"
+                                required
+                            />
+                            <input
+                                type="text"
+                                placeholder="Telefone"
+                                name="phone"
+                                id="phone"
+                                required
+                            />
+                            <input
+                                type="email"
+                                placeholder="E-mail"
+                                name="email"
+                                id="email"
+                                required
+                            />
+                            <label for="company-image" id="custom-file-label"
+                                >Escolher logotipo da empresa</label
+                            >
+                            <input
+                                type="file"
+                                name="company-image"
+                                id="company-image"
+                                accept="image/*"
+                                hidden
+                            />
+                            <input type="text" placeholder="CEP" name="cep" id="cep" required />
+                            <input
+                                type="text"
+                                placeholder="Logradouro"
+                                name="street"
+                                id="street"
+                                required
+                            />
+                            <input
+                                type="text"
+                                placeholder="Complemento"
+                                name="complement"
+                                id="complement"
+                            />
+                            <input
+                                type="text"
+                                placeholder="Bairro"
+                                name="neighborhood"
+                                id="neighborhood"
+                                required
+                            />
+                            <input
+                                type="text"
+                                placeholder="Cidade"
+                                name="city"
+                                id="city"
+                                required
+                            />
+                            <div class="password-div">
+                                <input
+                                    type="password"
+                                    name="password"
+                                    id="password"
+                                    placeholder="Senha"
+                                    required
+                                />
+                                <i class="fa fa-eye" id="togglePassword"></i>
+                            </div>
+                            <div class="password-div">
+                                <input
+                                    type="password"
+                                    name="confirm-password"
+                                    id="confirm-password"
+                                    placeholder="Confirmar senha"
+                                    required
+                                />
+                                <i class="fa fa-eye" id="toggleConfirmPassword"></i>
+                            </div>
+                        </div>
+                        <div id="cause">
+                            <label for="cause" id="subtitle"
+                                >Qual a causa principal da sua organização?</label
+                            ><br />
+                            <input
+                                type="radio"
+                                id="health-wellbeing"
+                                name="cause"
+                                value="Saúde e Bem Estar"
+                                required
+                            />
+                            <label for="health-wellbeing">Saúde e Bem Estar</label><br />
+                            <input
+                                type="radio"
+                                id="inequality"
+                                name="cause"
+                                value="Combate a Desigualdade"
+                                required
+                            />
+                            <label for="inequality">Combate a Desigualdade</label><br />
+                            <input
+                                type="radio"
+                                id="human-rights"
+                                name="cause"
+                                value="Direitos Humanos"
+                                required
+                            />
+                            <label for="human-rights">Direitos Humanos</label><br />
+                            <input type="radio" id="other" name="cause" value="Outra" required />
+                            <label for="other">Outra</label><br />
+                        </div>
+                        <button type="submit">Cadastrar</button>
+                    </form>
+                    <div id="account-exists">
+                        <p>Já tem uma conta? <a href="../login/login.html">Fazer login</a></p>
+                    </div>
+                </div>
+            </section>
+        </main>
         <!-- === Footer === -->
         <footer>
             <div class="footer-col">
@@ -127,9 +273,24 @@
             </div>
         </footer>
 
+        <!-- === jQuery === -->
+        <script
+            src="https://code.jquery.com/jquery-3.7.1.slim.min.js"
+            integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8="
+            crossorigin="anonymous"
+        ></script>
+        <!-- === Inputmask === -->
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/inputmask/4.0.9/jquery.inputmask.bundle.min.js"
+            referrerpolicy="no-referrer"
+        ></script>
         <!-- === JS Files === -->
         <script src="../../assets/js/geral/script.js"></script>
         <script src="../../assets/js/geral/mensagem-aviso.js"></script>
+        <script src="../../assets/js/geral/input-senha.js"></script>
+        <script src="../../assets/js/doador/mascaras-formulario/mascaras-cadastro.js"></script>
+        <script src="../../assets/js/geral/buscar-cep.js"></script>
+        <script src="../../assets/js/geral/file-input.js"></script>
         <script src="../../assets/js/organizacao/cadastro-organizacao.js"></script>
     </body>
 </html>
