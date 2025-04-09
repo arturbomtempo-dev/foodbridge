@@ -20,6 +20,7 @@ document.querySelectorAll('.delete-btn').forEach((button) => {
             confirmButtonColor: '#b61559',
             cancelButtonColor: '#3fbaac',
             confirmButtonText: 'Sim, excluir doação',
+            cancelButtonText: 'Não',
         }).then((result) => {
             if (result.isConfirmed) {
                 window.location.replace('./gerenciar-doacoes-cadastradas.html');

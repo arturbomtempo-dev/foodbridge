@@ -35,6 +35,10 @@
     line-height: 1.5;
 }
 
+.solicitacoes .card-body .Empresa {
+    margin-bottom: 0;
+}
+
 .solicitacoes .card-body .status-text {
     color: var(--deep-pink-color);
     font-weight: bold;
