@@ -38,7 +38,7 @@ main #form-section form #input-container {
     gap: 1em;
 }
 
-main #form-section form input  {
+main #form-section form input {
     border: 1px solid var(--input-border-color);
     border-radius: 10px;
     padding: 0.7em 1em;
@@ -47,7 +47,6 @@ main #form-section form input  {
 main #form-section form input:focus {
     border: 2px solid var(--ocean-teal-color);
 }
-
 
 main #form-section form .password-div {
     width: 100%;
@@ -76,7 +75,6 @@ main #form-section form #cause {
 main #form-section form #cause #subtitle {
     margin-bottom: 1vh;
 }
-
 
 main #form-section form button {
     width: 100%;
@@ -112,14 +110,11 @@ main #form-section form input#company-name {
     grid-column: span 2;
 }
 
-
-
 footer {
     margin-top: 0;
 }
 
 @media (max-width: 690px) {
-    
 }
 /* === Media Queries === */
 @media screen and (max-width: 1024px) {

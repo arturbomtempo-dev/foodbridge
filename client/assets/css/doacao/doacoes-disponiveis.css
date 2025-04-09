@@ -1,0 +1,27 @@
+#meus-pedidos {
+    margin-top: 17vh;
+}
+
+.card-body {
+    background-color: #fff6ef;
+    border-radius: 12px;
+}
+
+.card {
+    border: 1px var(--vibrant-orange-color) solid;
+    border-radius: 12px;
+}
+
+.badge {
+    background-color: var(--vibrant-orange-color);
+    text-align: center;
+    border-radius: 12px;
+}
+
+.card-img-top {
+    border-radius: 12px 12px 0 0;
+}
+
+.card-disponivel {
+    cursor: pointer;
+}

@@ -121,7 +121,7 @@ donorRegistrationForm.addEventListener('submit', (event) => {
             password,
         };
 
-        console.log(donor)
+        console.log(donor);
         displayMessage('Doador cadastrado com sucesso.', 'success');
     };
 

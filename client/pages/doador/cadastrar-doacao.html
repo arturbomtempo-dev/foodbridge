@@ -92,7 +92,59 @@
             </nav>
         </header>
         <!-- === Main Section === -->
-        <main></main>
+        <main>
+            <section id="form-section">
+                <div class="form-container">
+                    <h1>Cadastrar Doação</h1>
+                    <div id="message"></div>
+                    <form>
+                        <div id="input-container">
+                            <input
+                                type="text"
+                                placeholder="Título de anuncio"
+                                name="ad-title"
+                                id="ad-title"
+                                class="full-width-input"
+                                required
+                            />
+                            <input
+                                type="text"
+                                placeholder="Data de fabricação"
+                                name="manufacturing-date"
+                                id="manufacturing-date"
+                                required
+                            />
+                            <input
+                                type="text"
+                                placeholder="Data de validade"
+                                name="expiration-date"
+                                id="expiration-date"
+                                required
+                            />
+                            <input
+                                type="number"
+                                placeholder="Quantidade de Itens"
+                                name="itens-quantity"
+                                id="itens-quantity"
+                                class="full-width-input"
+                                required
+                            />
+                            <label for="ad-image" id="custom-file-label"
+                                >Selecione uma imagem da doação</label
+                            >
+                            <input
+                                type="file"
+                                name="ad-image"
+                                id="ad-image"
+                                accept="image/*"
+                                hidden
+                            />
+                        </div>
+                        <button type="submit">Atualizar</button>
+                    </form>
+                </div>
+            </section>
+        </main>
         <!-- === Footer === -->
         <footer>
             <div class="footer-col">
@@ -109,7 +161,7 @@
                         <a href="../../index.html">Parceiros</a>
                     </li>
                     <li>
-                        <a href="../../index.html">Doações</a>
+                        <a href="../doacao/doacoes-disponiveis.html">Doações</a>
                     </li>
                     <li>
                         <a href="../../index.html">Sobre</a>
@@ -138,10 +190,23 @@
             </div>
         </footer>
 
+        <!-- === jQuery === -->
+        <script
+            src="https://code.jquery.com/jquery-3.7.1.slim.min.js"
+            integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8="
+            crossorigin="anonymous"
+        ></script>
+        <!-- === Inputmask === -->
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/inputmask/4.0.9/jquery.inputmask.bundle.min.js"
+            referrerpolicy="no-referrer"
+        ></script>
         <!-- === JS Files === -->
         <script src="../../assets/js/geral/script.js"></script>
         <script src="../../assets/js/geral/mensagem-aviso.js"></script>
+        <script src="../../assets/js/doacao/mascaras-formulario/mascaras-cadastro-doacao.js"></script>
         <script src="../../assets/js/geral/logout.js"></script>
+        <script src="../../assets/js/doacao/validacoes/valid-date.js"></script>
         <script src="../../assets/js/doador/cadastrar-doacao.js"></script>
     </body>
 </html>

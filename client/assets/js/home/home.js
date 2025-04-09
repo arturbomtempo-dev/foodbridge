@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateSlider(callback) {
         slider.style.transition = 'transform 0.5s ease-in-out';
         slider.style.transform = `translateX(-${currentPosition * cardWidth}px)`;
-        
+
         setTimeout(() => {
             if (callback) callback();
         }, 500);
@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function toggleButtons() {
         btnLeft.classList.toggle('inactive', currentPosition === 0);
         btnRight.classList.toggle('inactive', currentPosition >= maxPosition);
-        
+
         btnLeft.disabled = currentPosition === 0;
         btnRight.disabled = currentPosition >= maxPosition;
     }
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function setParams(containerWidth) {
         const slides = slider.getElementsByClassName('slide');
         slidesCount = slides.length;
-        
+
         if (containerWidth >= 1200) {
             slidesPerPage = 4;
         } else if (containerWidth >= 900) {
@@ -56,13 +56,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         cardWidth = containerWidth / slidesPerPage;
-        
-        Array.from(slides).forEach(slide => {
+
+        Array.from(slides).forEach((slide) => {
             slide.style.width = `${cardWidth}px`;
         });
 
         maxPosition = slidesCount - slidesPerPage;
-        
+
         currentPosition = Math.min(currentPosition, maxPosition);
         currentPosition = Math.max(0, currentPosition);
 
@@ -77,15 +77,15 @@ document.addEventListener('DOMContentLoaded', () => {
     let touchStartX = 0;
     let touchEndX = 0;
 
-    slider.addEventListener('touchstart', e => {
+    slider.addEventListener('touchstart', (e) => {
         touchStartX = e.changedTouches[0].screenX;
     });
 
-    slider.addEventListener('touchend', e => {
+    slider.addEventListener('touchend', (e) => {
         touchEndX = e.changedTouches[0].screenX;
-        if (touchStartX - touchEndX > 50) { 
+        if (touchStartX - touchEndX > 50) {
             slideRight();
-        } else if (touchEndX - touchStartX > 50) { 
+        } else if (touchEndX - touchStartX > 50) {
             slideLeft();
         }
     });
