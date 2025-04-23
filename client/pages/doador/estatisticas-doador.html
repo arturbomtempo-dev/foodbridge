@@ -28,6 +28,8 @@
             integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
             crossorigin="anonymous"
         />
+        <!-- === Chart.js === -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <!-- === CSS Files === -->
         <link rel="stylesheet" href="../../assets/css/style.css" />
         <link rel="stylesheet" href="../../assets/css/doador/estatisticas-doador.css" />
@@ -92,7 +94,57 @@
             </nav>
         </header>
         <!-- === Main Section === -->
-        <main></main>
+        <main>
+            <div id="statistics-container">
+                <h1>Estatísticas</h1>
+                <div id="statistics-data">
+                    <div class="data">
+                        <h2 class="number">4,7</h2>
+                        <p class="description">Média de avaliações</p>
+                    </div>
+                    <div class="data">
+                        <h2 class="number">100</h2>
+                        <p class="description">Doações realizadas</p>
+                    </div>
+                    <div class="data">
+                        <h2 class="number">300</h2>
+                        <p class="description">Alimentos doados</p>
+                    </div>
+                    <div class="data">
+                        <h2 class="number">75</h2>
+                        <p class="description">Organizações beneficiadas</p>
+                    </div>
+                </div>
+                <h1 class="secondary-title">Doações por mês</h1>
+                <div>
+                    <canvas id="bar-chart"></canvas>
+                </div>
+                <h1 class="secondary-title">Mensagens de avalições das ONGS</h1>
+                <div id="evaluation-container">
+                    <div class="evaluation">
+                        <div class="ong-name">
+                            <h3>ONG A</h3>
+                        </div>
+                        <div class="divisor"></div>
+                        <div class="message">
+                            <p>
+                                Excelente qualidade de doações, ajudou muitas famílias carentes que
+                                precisam desses alimentos. Obrigada pela dedicação!
+                            </p>
+                        </div>
+                    </div>
+                    <div class="evaluation">
+                        <div class="ong-name">
+                            <h3>ONG B</h3>
+                        </div>
+                        <div class="divisor"></div>
+                        <div class="message">
+                            <p>Muito bom! Gostei muito das doações. Tudo conforme o combinado!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
         <!-- === Footer === -->
         <footer>
             <div class="footer-col">

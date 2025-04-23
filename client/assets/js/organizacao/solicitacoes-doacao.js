@@ -1,18 +1,29 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const modal = document.getElementById('modal');
-    const cancelarAcao = document.getElementById('cancelarAcao');
-    const confirmarCancelamento = document.getElementById('confirmarCancelamento');
-    let cardToCancel = null;
-
     const cards = document.querySelectorAll('.card');
     cards.forEach((card) => {
-        const status = card.querySelector('.status').textContent;
+        const statusText = card.querySelector('.status-text').textContent;
         const cardButtons = card.querySelector('.card-buttons');
+        const verDetalhesButton = card.querySelector('.view-details'); // Movido para cima
+        const cancelButton = card.querySelector('.btn-danger');
 
-        if (status.includes('Aprovado')) {
-            cardButtons.innerHTML = `
-                <button class="btn btn-primary" style="width: 100%">Avaliar</button>
-            `;
+        if (statusText.includes('Aprovado')) {
+            verDetalhesButton.style.display = 'none';
+            cancelButton.style.display = 'none';
+
+            const avaliarButton = document.createElement('button');
+            avaliarButton.className = 'btn btn-primary';
+            avaliarButton.textContent = 'Avaliar';
+            cardButtons.appendChild(avaliarButton);
+
+            avaliarButton.addEventListener('click', () => {
+                window.location.href = '../doacao/avaliacao-doacao.html';
+            });
+        }
+        
+        if (verDetalhesButton) {
+            verDetalhesButton.addEventListener('click', () => {
+                window.location.href = '../doacao/visualizar-anuncio-doacao.html';
+            });
         }
     });
 
@@ -30,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 cancelButtonText: 'Não',
             }).then((result) => {
                 if (result.isConfirmed) {
-                    window.location.replace('./solicitacoes-doacao.html');
+                    window.location.href = './solicitacoes-doacao.html';
                 }
             });
         });
