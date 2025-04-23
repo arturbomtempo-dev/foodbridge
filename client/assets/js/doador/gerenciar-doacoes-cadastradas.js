@@ -6,7 +6,7 @@ document.querySelectorAll('.detail-btn').forEach((button) => {
 
 document.querySelectorAll('.edit-btn').forEach((button) => {
     button.addEventListener('click', () => {
-        window.location.href = './editar-dados-doacao.html';
+        window.location.href = '../doacao/editar-anuncio-doacao.html';
     });
 });
 

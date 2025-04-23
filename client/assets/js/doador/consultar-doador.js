@@ -38,6 +38,7 @@ deleteButton.addEventListener('click', () => {
         confirmButtonColor: '#b61559',
         cancelButtonColor: '#3fbaac',
         confirmButtonText: 'Sim, excluir conta',
+        cancelButtonText: 'Cancelar',
     }).then((result) => {
         if (result.isConfirmed) {
             window.location.replace('../../index.html');
