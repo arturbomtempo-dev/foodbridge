@@ -1,10 +1,13 @@
+version: '3.8'
+
 services:
-  postgres_food_bridge:
-    container_name: postgres_food_bridge
-    image: postgres
+  foodbridge-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
     ports:
-      - 5433:5432
+      - "8080:8080"
     environment:
-      - POSTGRES_USER=admin
-      - POSTGRES_PASSWORD=admin
-      - POSTGRES_DB=pg_food_bridge
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://dpg-d0luilqdbo4c73ca4s4g-a.ohio-postgres.render.com:5432/ood_bridge
+      - SPRING_DATASOURCE_USERNAME=admin
+      - SPRING_DATASOURCE_PASSWORD=QOVwnq8v7EFORFN3nctM8ANnK5bXEXbC
