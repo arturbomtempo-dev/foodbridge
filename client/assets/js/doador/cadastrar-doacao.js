@@ -1,6 +1,8 @@
+checkAccess('ROLE_DONOR');
+
 let adRegistrationForm = document.querySelector('form');
 
-adRegistrationForm.addEventListener('submit', (event) => {
+adRegistrationForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     let adTitle = adRegistrationForm.querySelector('#ad-title').value;
@@ -68,25 +70,47 @@ adRegistrationForm.addEventListener('submit', (event) => {
         return;
     }
 
-    const reader = new FileReader();
+    const donorEmail = localStorage.getItem('userEmail');
+    if (!donorEmail) {
+        displayMessage('Usuário não autenticado.', 'danger');
+        return;
+    }
 
-    reader.onloadend = function () {
-        const fileBase64 = reader.result;
+    try {
+        const donorResponse = await fetch(
+            `http://localhost:8080/doadores/${encodeURIComponent(donorEmail)}/email`
+        );
+        if (!donorResponse.ok) {
+            throw new Error('Doador não encontrado.');
+        }
 
-        let donation = {
-            adTitle,
-            manufacturingDate,
-            expirationDate,
-            itensQuantity,
-            fileName: file.name,
-            adImage: fileBase64,
-        };
+        const donorData = await donorResponse.json();
+        const idDoador = donorData.id;
 
-        console.log(donation);
-        displayMessage('Doação cadastrada com sucesso.', 'success');
-    };
+        const formData = new FormData();
+        formData.append('tituloAnuncio', adTitle);
+        formData.append('dataFabricacao', manuDateObj.toISOString().split('T')[0]);
+        formData.append('dataValidade', expDateObj.toISOString().split('T')[0]);
+        formData.append('quantidade', itensQuantity);
+        formData.append('imagem', file);
+        formData.append('idDoador', idDoador);
 
-    reader.readAsDataURL(file);
+        const response = await fetch('http://localhost:8080/doacoes', {
+            method: 'POST',
+            body: formData,
+        });
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(errorText || 'Erro ao cadastrar a doação.');
+        }
+
+        alert('Doação cadastrada com sucesso.');
+        label.textContent = 'Selecione uma imagem da doação';
+    } catch (error) {
+        console.error(error);
+        displayMessage(`Erro: ${error.message}`, 'danger');
+    }
 });
 
 const fileInput = document.querySelector('#ad-image');
