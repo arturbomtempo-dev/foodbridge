@@ -10,7 +10,7 @@ import site.foodbridge.food_bridge_backend.organization.model.Organization;
 import java.time.LocalDate;
 import java.util.UUID;
 
-@Entity
+@Entity(name = "doacao")
 @Table(name = "doacao")
 @Data
 @NoArgsConstructor
@@ -18,7 +18,7 @@ import java.util.UUID;
 public class Donation {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private UUID id;
 
     @NotBlank
