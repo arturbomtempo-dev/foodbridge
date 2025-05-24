@@ -1,20 +1,14 @@
-# Stage 1: Build
-FROM maven:3.9.6-eclipse-temurin-21 AS builder
+# Use an official OpenJDK 21 runtime as the base image
+FROM eclipse-temurin:21-jdk-jammy
 
+# Set the working directory inside the container
 WORKDIR /app
 
-COPY pom.xml .
-COPY src ./src
+# Copy the packaged JAR file into the container
+COPY target/FoodBridge.jar app.jar
 
-RUN mvn clean package -DskipTests
-
-# Stage 2: Runtime
-FROM eclipse-temurin:21-jdk-alpine
-
-WORKDIR /app
-
-COPY --from=builder /app/target/*.jar app.jar
-
+# Expose the application port (adjust if necessary)
 EXPOSE 8080
 
+# Define the entrypoint to run the application
 ENTRYPOINT ["java", "-jar", "app.jar"]

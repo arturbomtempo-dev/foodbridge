@@ -24,7 +24,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/doacoes")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*", allowedHeaders = "*")
+@CrossOrigin(origins = "", allowedHeaders = "")
 public class DonationController {
 
     private final DonationService donationService;

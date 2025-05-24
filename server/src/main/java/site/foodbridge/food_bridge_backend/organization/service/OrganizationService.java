@@ -67,4 +67,66 @@ public class OrganizationService {
         Organization organization = getOrganizationEntityById(id);
         return new OrganizationResponseDTO(organization);
     }
+
+    public OrganizationResponseDTO getOrganizationByEmail(String email) {
+        Organization organization = organizationRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Organização não encontrado com o email: " + email));
+        return new OrganizationResponseDTO(organization);
+    }
+
+    public void updateOrganizationById(UUID id, OrganizationRequestDTO requestDTO) throws IOException {
+        var organizationExists = organizationRepository.findById(id);
+
+        if (organizationExists.isEmpty()) {
+            throw new RuntimeException("Organização não encontrada com o ID fornecido.");
+        } else {
+            var organization = organizationExists.get();
+            organization.setNomeResponsavel(requestDTO.nomeResponsavel());
+            organization.setAnoFundacao(requestDTO.anoFundacao());
+            organization.setCausa(requestDTO.causa());
+            organization.setCnpj(requestDTO.cnpj());
+            organization.setTelefone(requestDTO.telefone());
+            organization.setEmail(requestDTO.email());
+            organization.setCep(requestDTO.cep());
+            organization.setLogradouro(requestDTO.logradouro());
+            organization.setComplemento(requestDTO.complemento());
+            organization.setBairro(requestDTO.bairro());
+            organization.setCidade(requestDTO.cidade());
+            organization.setNomeOrganizacao(requestDTO.nomeOrganizacao());
+
+            if (requestDTO.senha() != null && !requestDTO.senha().isEmpty()) {
+                organization.setSenha(passwordEncoder.encode(requestDTO.senha()));
+            }
+
+            if (requestDTO.logo() != null && !requestDTO.logo().isEmpty()) {
+                if (organization.getUrlLogo() != null && !organization.getUrlLogo().isEmpty()) {
+                    try {
+                        Path oldLogoPath = Paths.get(organization.getUrlLogo());
+                        if (Files.exists(oldLogoPath)) {
+                            Files.delete(oldLogoPath);
+                        }
+                    } catch (IOException e) {
+                        System.err.println("Não foi possível atualizar a logo antiga: " + e.getMessage());
+                    }
+                }
+
+                String filename = UUID.randomUUID().toString() + "_" + requestDTO.logo().getOriginalFilename();
+                Path filepath = Paths.get(UPLOAD_DIR, filename);
+
+                Files.createDirectories(filepath.getParent());
+                Files.copy(requestDTO.logo().getInputStream(), filepath, StandardCopyOption.REPLACE_EXISTING);
+                organization.setUrlLogo(filepath.toString());
+            }
+
+            organizationRepository.save(organization);
+        }
+    }
+
+    public void deleteOrganizationById(UUID id) {
+        if (organizationRepository.existsById(id)) {
+            organizationRepository.deleteById(id);
+        } else {
+            throw new RuntimeException("Organização não encontrada com o ID fornecido para deleção.");
+        }
+    }
 }
