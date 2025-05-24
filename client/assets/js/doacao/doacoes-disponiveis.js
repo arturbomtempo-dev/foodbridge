@@ -4,6 +4,12 @@ document.addEventListener('DOMContentLoaded', () => {
     fetch('http://localhost:8080/doacoes')
         .then((response) => response.json())
         .then((doacoes) => {
+            if (doacoes.length === 0) {
+                const mensagem = document.getElementById('warning-text');
+                mensagem.style.display = 'block';
+                return;
+            }
+
             doacoes.forEach((doacao) => {
                 const col = document.createElement('div');
                 col.className = 'card-disponivel';
