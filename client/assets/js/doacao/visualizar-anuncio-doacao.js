@@ -1,23 +1,62 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const dadosDaDoacao = {
-        nome: 'Cestas Básicas',
-        quantidade: '15 pacotes',
-        dataFabricacao: '01/10/2023',
-        dataValidade: '01/10/2024',
-        empresa: 'Supermercado Solidário',
-        responsavel: 'Maria Silva',
-        telefone: '(11) 98765-4321',
-        email: 'maria@solidario.com.br',
-        endereco: 'Rua das Flores, 123 - Centro',
-    };
+    const urlParams = new URLSearchParams(window.location.search);
+    const doacaoId = urlParams.get('id');
 
-    document.getElementById('nome-doacao').textContent = dadosDaDoacao.nome;
-    document.getElementById('quantidade').textContent = dadosDaDoacao.quantidade;
-    document.getElementById('dataFabricacao').textContent =dadosDaDoacao.dataFabricacao;
-    document.getElementById('dataValidade').textContent = dadosDaDoacao.dataValidade;
-    document.getElementById('empresa-doadora').textContent = dadosDaDoacao.empresa;
-    document.getElementById('responsavel').textContent = dadosDaDoacao.responsavel;
-    document.getElementById('telefone').textContent = dadosDaDoacao.telefone;
-    document.getElementById('email').textContent = dadosDaDoacao.email;
-    document.getElementById('endereco').textContent = dadosDaDoacao.endereco;
+    if (!doacaoId) {
+        alert('ID da doação não fornecido.');
+        return;
+    }
+
+    fetch(`http://localhost:8080/doacoes/${doacaoId}`)
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error('Erro ao buscar doação');
+            }
+            return response.json();
+        })
+        .then((doacao) => {
+            // Preenche os dados da doação
+            document.getElementById('nome-doacao').textContent = doacao.tituloAnuncio;
+            document.getElementById('quantidade').textContent = `${doacao.quantidade} unidades`;
+            document.getElementById('dataFabricacao').textContent = formatarData(doacao.dataFabricacao);
+            document.getElementById('dataValidade').textContent = formatarData(doacao.dataValidade);
+
+            // Define imagem da doação
+            const imagemElement = document.getElementById('imagem-doacao');
+            imagemElement.src = `http://localhost:8080/doacoes/${doacaoId}/imagem`;
+            imagemElement.alt = `Imagem da doação ${doacao.tituloAnuncio}`;
+            imagemElement.onerror = () => {
+                imagemElement.src = '/client/assets/img/default-image.png'; // fallback
+            };
+
+            // Agora sim: buscar o doador com o ID correto
+            return fetch(`http://localhost:8080/doadores/${doacao.idDoador}`);
+        })
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error('Erro ao buscar doador');
+            }
+            return response.json();
+        })
+        .then((doador) => {
+            document.getElementById('empresa-doadora').textContent = doador.nomeEmpresa;
+            document.getElementById('responsavel').textContent = doador.nomeResponsavel;
+            document.getElementById('telefone').textContent = formatarTelefone(doador.telefone);
+            document.getElementById('email').textContent = doador.email;
+            document.getElementById('endereco').textContent = `${doador.logradouro}, ${doador.complemento || ''} - ${doador.bairro}, ${doador.cidade}`;
+        })
+        .catch((err) => {
+            console.error(err);
+            alert(err.message);
+        });
+
+    function formatarData(dataISO) {
+        const [ano, mes, dia] = dataISO.split('-');
+        return `${dia}/${mes}/${ano}`;
+    }
+
+    function formatarTelefone(telefone) {
+        if (!telefone || telefone.length < 10) return telefone;
+        return `(${telefone.substring(0, 2)}) ${telefone.substring(2, 7)}-${telefone.substring(7)}`;
+    }
 });

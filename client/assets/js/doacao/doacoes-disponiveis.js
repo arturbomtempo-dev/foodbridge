@@ -2,10 +2,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const container = document.getElementById('container-doacoes');
 
     fetch('http://localhost:8080/doacoes')
-        .then(response => response.json())
-        .then(doacoes => {
-            doacoes.forEach(doacao => {
-
+        .then((response) => response.json())
+        .then((doacoes) => {
+            doacoes.forEach((doacao) => {
                 const col = document.createElement('div');
                 col.className = 'card-disponivel';
                 col.setAttribute('data-id', doacao.id);
@@ -41,21 +40,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 container.appendChild(col);
 
                 col.addEventListener('click', () => {
-                    window.location.href = './visualizar-anuncio-doacao.html';
+                    const doacaoId = col.getAttribute('data-id');
+                    window.location.href = `./visualizar-anuncio-doacao.html?id=${doacaoId}`;
                 });
 
                 fetch(`http://localhost:8080/doadores/${doacao.idDoador}`)
-                    .then(response => response.json())
-                    .then(doador => {
+                    .then((response) => response.json())
+                    .then((doador) => {
                         badge.textContent = doador.nomeEmpresa;
                     })
-                    .catch(error => {
+                    .catch((error) => {
                         console.error('Erro ao buscar o doador:', error);
                         badge.textContent = 'Doador desconhecido';
                     });
             });
         })
-        .catch(error => {
+        .catch((error) => {
             console.error('Erro ao buscar as doações:', error);
             container.innerHTML = '<p>Erro ao carregar as doações.</p>';
         });
