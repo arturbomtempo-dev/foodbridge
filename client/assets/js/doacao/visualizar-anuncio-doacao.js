@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!doacaoId) {
         alert('ID da doação não fornecido.');
+        window.location.replace('./doacoes-disponiveis.html');
         return;
     }
 
@@ -12,16 +13,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!response.ok) {
                 throw new Error('Erro ao buscar doação');
             }
+
             return response.json();
         })
         .then((doacao) => {
-            // Preenche os dados da doação
             document.getElementById('nome-doacao').textContent = doacao.tituloAnuncio;
             document.getElementById('quantidade').textContent = `${doacao.quantidade} unidades`;
             document.getElementById('dataFabricacao').textContent = formatarData(doacao.dataFabricacao);
             document.getElementById('dataValidade').textContent = formatarData(doacao.dataValidade);
 
-            // Define imagem da doação
             const imagemElement = document.getElementById('imagem-doacao');
             imagemElement.src = `http://localhost:8080/doacoes/${doacaoId}/imagem`;
             imagemElement.alt = `Imagem da doação ${doacao.tituloAnuncio}`;
@@ -29,7 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 imagemElement.src = '/client/assets/img/default-image.png'; // fallback
             };
 
-            // Agora sim: buscar o doador com o ID correto
             return fetch(`http://localhost:8080/doadores/${doacao.idDoador}`);
         })
         .then((response) => {
@@ -48,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .catch((err) => {
             console.error(err);
             alert(err.message);
+            window.location.replace('./doacoes-disponiveis.html');
         });
 
     function formatarData(dataISO) {
