@@ -110,7 +110,7 @@ form {
     width: 100%;
 }
 
-.input-container i.fa-user,
+.input-container i.fa-envelope,
 .input-container i.fa-lock {
     position: absolute;
     left: 13px;
@@ -173,22 +173,6 @@ form {
     border: 2px solid var(--ocean-teal-color);
     background-color: var(--light-gray-color);
     color: var(--ocean-teal-color);
-}
-
-.register-text {
-    font-size: 16px;
-    color: #555;
-    text-align: center;
-}
-
-.register-text a {
-    color: var(--ocean-teal-color);
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.register-text a:hover {
-    text-decoration: underline;
 }
 
 footer {

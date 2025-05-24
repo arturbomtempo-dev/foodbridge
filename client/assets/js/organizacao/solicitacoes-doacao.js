@@ -1,9 +1,11 @@
+checkAccess('ROLE_PUBLIC', true);
+
 document.addEventListener('DOMContentLoaded', function () {
     const cards = document.querySelectorAll('.card');
     cards.forEach((card) => {
         const statusText = card.querySelector('.status-text').textContent;
         const cardButtons = card.querySelector('.card-buttons');
-        const verDetalhesButton = card.querySelector('.view-details'); // Movido para cima
+        const verDetalhesButton = card.querySelector('.view-details');
         const cancelButton = card.querySelector('.btn-danger');
 
         if (statusText.includes('Aprovado')) {

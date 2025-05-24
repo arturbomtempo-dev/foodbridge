@@ -38,7 +38,7 @@ adRegistrationForm.addEventListener('submit', async (event) => {
     const expMonth = parseInt(expirationDate.substring(2, 4));
     const expYear = parseInt(expirationDate.substring(4));
 
-    if (!isValidDate(expDay, expMonth, expYear) || expYear < new Date().getFullYear()) {
+    if (!isValidDate(expDay, expMonth, expYear)) {
         displayMessage('Data de validade inválida.', 'warning');
         return;
     }

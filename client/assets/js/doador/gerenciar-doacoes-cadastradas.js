@@ -1,3 +1,5 @@
+checkAccess('ROLE_DONOR');
+
 document.querySelectorAll('.detail-btn').forEach((button) => {
     button.addEventListener('click', () => {
         window.location.href = '../doacao/visualizar-anuncio-doacao.html';

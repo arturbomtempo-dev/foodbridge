@@ -1,6 +1,8 @@
+checkAccess('ROLE_PUBLIC', true);
+
 let organizationRegistrationForm = document.querySelector('form');
 
-organizationRegistrationForm.addEventListener('submit', (event) => {
+organizationRegistrationForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     let organizationName = organizationRegistrationForm.querySelector('#organization-name').value;
@@ -29,8 +31,8 @@ organizationRegistrationForm.addEventListener('submit', (event) => {
         return;
     }
 
-    if (!/^\d{4}$/.test(yearFounded) || parseInt(yearFounded) < 1800) {
-        displayMessage('O ano de fundação deve ter 4 dígitos e ser no mínimo 1800.', 'warning');
+    if (!/^\d{4}$/.test(yearFounded) || parseInt(yearFounded) < 1500) {
+        displayMessage('O ano de fundação deve ter 4 dígitos e ser no mínimo 1500.', 'warning');
         return;
     }
 
@@ -62,7 +64,7 @@ organizationRegistrationForm.addEventListener('submit', (event) => {
         return;
     }
 
-    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg'];
 
     if (!allowedTypes.includes(file.type)) {
         displayMessage('Selecione um arquivo de imagem válido (JPEG, PNG ou GIF).', 'warning');
@@ -114,31 +116,89 @@ organizationRegistrationForm.addEventListener('submit', (event) => {
 
     cause = cause.value;
 
-    const reader = new FileReader();
-
-    reader.onloadend = function () {
-        const fileBase64 = reader.result;
-
-        let org = {
-            organizationName,
-            cnpj,
-            phone,
-            responsibleName,
-            email,
-            fileName: file.name,
-            companyLogo: fileBase64,
-            cep,
-            street,
-            complement,
-            neighborhood,
-            city,
-            password,
-            cause,
-        };
-
-        displayMessage('Doador cadastrado com sucesso.', 'success');
-        console.log(org);
+    let organization = {
+        organizationName,
+        yearFounded,
+        cnpj,
+        phone,
+        responsibleName,
+        email,
+        file,
+        cep,
+        street,
+        complement,
+        neighborhood,
+        city,
+        password,
+        cause,
     };
 
-    reader.readAsDataURL(file);
+    await createOrganization(organization);
 });
+
+async function getAllOrganizations() {
+    try {
+        const response = await fetch('http://localhost:8080/organizacoes');
+
+        if (!response.ok) throw new Error('Erro ao buscar organizações.');
+
+        return await response.json();
+    } catch (error) {
+        console.error('Erro ao buscar organizações:', error);
+        return [];
+    }
+}
+
+async function createOrganization(org) {
+    try {
+        const organizations = await getAllOrganizations();
+
+        const existingOrg = organizations.find(
+            (o) => o.cnpj === org.cnpj || o.email.toLowerCase() === org.email.toLowerCase()
+        );
+
+        if (existingOrg) {
+            displayMessage(
+                'A organização já existe. Verifique se o e-mail ou o CNPJ são únicos.',
+                'warning'
+            );
+            return;
+        }
+
+        const formData = new FormData();
+
+        formData.append('nomeOrganizacao', org.organizationName);
+        formData.append('anoFundacao', org.yearFounded);
+        formData.append('cnpj', org.cnpj);
+        formData.append('telefone', org.phone);
+        formData.append('nomeResponsavel', org.responsibleName);
+        formData.append('email', org.email);
+        formData.append('logo', org.file);
+        formData.append('cep', org.cep);
+        formData.append('logradouro', org.street);
+        formData.append('complemento', org.complement);
+        formData.append('bairro', org.neighborhood);
+        formData.append('cidade', org.city);
+        formData.append('senha', org.password);
+        formData.append('causa', org.cause);
+
+        const response = await fetch('http://localhost:8080/organizacoes', {
+            method: 'POST',
+            body: formData,
+        });
+
+        if (response.ok) {
+            alert('Organização cadastrada com sucesso.');
+        } else {
+            const errorData = await response.json();
+            console.error(errorData);
+            displayMessage('Erro ao cadastrar organização. Tente novamente.', 'danger');
+        }
+    } catch (error) {
+        console.error('Erro ao conectar com o servidor:', error);
+        displayMessage(
+            'Erro ao cadastrar. Verifique se os dados estão corretos e tente novamente.',
+            'danger'
+        );
+    }
+}

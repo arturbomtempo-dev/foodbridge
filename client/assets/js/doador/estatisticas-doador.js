@@ -1,3 +1,5 @@
+checkAccess('ROLE_DONOR');
+
 document.addEventListener('DOMContentLoaded', () => {
     const ctx = document.getElementById('bar-chart').getContext('2d');
 

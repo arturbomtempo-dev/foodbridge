@@ -90,7 +90,7 @@ main #image-section #cancelar:hover {
 
 main #info-section {
     width: 90%;
-    margin: 0 auto;
+    margin: 20vh auto 5vh auto;
 }
 
 main #info-section form {
@@ -149,7 +149,24 @@ main #info-section #input-container {
 main #info-section #input-container input[type='file'] {
     display: none;
 }
-
+.divider {
+    width: 500px;
+    border: 2px solid var(--ocean-teal-color);
+}
+#custom-file-label {
+    display: inline-block;
+    border: 1px solid var(--input-border-color);
+    border-radius: 10px;
+    padding: 0.7em 1em;
+    width: 100%;
+    cursor: pointer;
+}
+.empresa{
+    font-size: 24px;
+}
+.informacao{
+    font-weight: bold;
+}
 @media screen and (max-width: 1160px) {
     main {
         grid-template-columns: 1fr;
@@ -177,9 +194,7 @@ main #info-section #input-container input[type='file'] {
         border-radius: 10px;
     }
 
-    main #image-section img {
-        display: none; /*Colocar None caso fique ruim com imagem */
-    }
+    
     main #image-section #title {
         display: none;
     }
@@ -194,6 +209,7 @@ main #info-section #input-container input[type='file'] {
     }
 
     main #info-section {
+        margin-top: 80px;
         width: 60%;
         order: 2;
     }
@@ -201,9 +217,16 @@ main #info-section #input-container input[type='file'] {
     main #info-section form .password-div input {
         padding-right: 5vw;
     }
+       main #info-section {
+    margin-top: 0;
+}
 }
 
 @media screen and (max-width: 768px) {
+ 
+    .divider {
+        width: 380px;
+    }
     main {
         margin-top: 10%;
     }

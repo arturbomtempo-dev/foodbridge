@@ -117,8 +117,36 @@
                             id="quantity"
                             required
                         />
+                        <div class="input-file-container">
+                             <label for="ad-image" id="custom-file-label"
+                                >Selecione uma imagem da doação</label
+                            >
+                            <input
+                                type="file"
+                                name="ad-image"
+                                id="ad-image"
+                                accept="image/*"
+                                hidden
+                            />
+                        </div>
+                        <input
+                                type="text"
+                                placeholder="Data de fabricação"
+                                name="manufacturing-date"
+                                id="manufacturing-date"
+                                required
+                            />
+                            <input
+                                type="text"
+                                placeholder="Data de validade"
+                                name="expiration-date"
+                                id="expiration-date"
+                                required
+                            />
                     </div>
                 </form>
+                <hr class="divider" />
+                <h2 class="informacao">Informações do doador</h2>
                 <h2 id="empresa-doadora" class="empresa">Empresa doadora</h2>
                 <p><strong>Responsável:</strong> <span id="responsavel">Fulano de Tal</span></p>
                 <p><strong>Telefone:</strong> <span id="telefone">(XX) XXXXX-XXXX</span></p>
@@ -171,9 +199,22 @@
             </div>
         </footer>
 
+        <!-- === jQuery === -->
+        <script
+            src="https://code.jquery.com/jquery-3.7.1.slim.min.js"
+            integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8="
+            crossorigin="anonymous"
+        ></script>
+        <!-- === Inputmask === -->
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/inputmask/4.0.9/jquery.inputmask.bundle.min.js"
+            referrerpolicy="no-referrer"
+        ></script>
         <!-- === JS Files === -->
         <script src="../../assets/js/geral/script.js"></script>
         <script src="../../assets/js/geral/input-senha-login.js"></script>
+         <script src="../../assets/js/doacao/mascaras-formulario/mascaras-cadastro-doacao.js"></script>
+        <script src="../../assets/js/doacao/validacoes/valid-date.js"></script>
         <script src="../../assets/js/geral/mensagem-aviso.js"></script>
         <script src="../../assets/js/doacao/editar-anuncio-doacao.js"></script>
     </body>

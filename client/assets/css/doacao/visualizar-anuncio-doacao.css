@@ -45,21 +45,28 @@ main #image-section button:hover {
 
 main #info-section {
     width: 90%;
-    margin: 0 auto;
+    margin: 15vh auto;
+    margin-top: 120px;
 }
 
 main #info-section #title {
     font-weight: bold;
     color: var(--dark-brown-color);
 }
+
+main #titulo-doacao {
+    width: 100%;
+}
+
 main #info-section h1 {
     margin-bottom: 20px;
 }
 main #info-section h2 {
-    margin-bottom: 20px;
+    margin-bottom: .8rem;
 }
 main #info-section p {
-    font-size: large;
+    font-size:medium;
+    margin-bottom: .5rem;
 }
 main #info-section #title::after {
     content: '';
@@ -87,6 +94,22 @@ main #info-section info #input-container input[type='file'] {
     display: none;
 }
 
+h2.informacoes{
+    font-weight: bold;
+    margin-bottom: 0;
+    font-size: 24px;
+}
+.titulo-doacao{
+    font-size: 2.2em;
+}
+.empresa{
+    font-size: 22px;
+    margin-bottom: .8rem;
+}
+.divider {
+    width: 500px;
+    border: 2px solid var(--ocean-teal-color);
+}
 /* === Media Queries === */
 @media screen and (max-width: 1160px) {
     main {
@@ -145,6 +168,9 @@ main #info-section info #input-container input[type='file'] {
 
     main #info-section form .password-div input {
         padding-right: 7vw;
+    }
+    .divider {
+        width: 380px;
     }
 
     footer {

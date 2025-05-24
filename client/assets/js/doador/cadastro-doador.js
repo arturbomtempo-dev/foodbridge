@@ -1,6 +1,8 @@
+checkAccess('ROLE_PUBLIC', true);
+
 let donorRegistrationForm = document.querySelector('form');
 
-donorRegistrationForm.addEventListener('submit', (event) => {
+donorRegistrationForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     let companyName = donorRegistrationForm.querySelector('#company-name').value;
@@ -55,10 +57,10 @@ donorRegistrationForm.addEventListener('submit', (event) => {
         return;
     }
 
-    const allowedTypes = ['image/jpeg', 'image/png', 'image/gif'];
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg'];
 
     if (!allowedTypes.includes(file.type)) {
-        displayMessage('Selecione um arquivo de imagem válido (JPEG, PNG ou GIF).', 'warning');
+        displayMessage('Selecione um arquivo de imagem válido.', 'warning');
         return;
     }
 
@@ -100,30 +102,86 @@ donorRegistrationForm.addEventListener('submit', (event) => {
         return;
     }
 
-    const reader = new FileReader();
-
-    reader.onloadend = function () {
-        const fileBase64 = reader.result;
-
-        let donor = {
-            companyName,
-            cnpj,
-            phone,
-            responsibleName,
-            email,
-            fileName: file.name,
-            companyLogo: fileBase64,
-            cep,
-            street,
-            complement,
-            neighborhood,
-            city,
-            password,
-        };
-
-        console.log(donor);
-        displayMessage('Doador cadastrado com sucesso.', 'success');
+    let donor = {
+        companyName,
+        cnpj,
+        phone,
+        responsibleName,
+        email,
+        file,
+        cep,
+        street,
+        complement,
+        neighborhood,
+        city,
+        password,
     };
 
-    reader.readAsDataURL(file);
+    await createDonor(donor);
 });
+
+async function getAllDonors() {
+    try {
+        const response = await fetch('http://localhost:8080/doadores');
+        if (!response.ok) {
+            throw new Error('Erro ao buscar doadores.');
+        }
+        const donors = await response.json();
+        return donors;
+    } catch (error) {
+        console.error('Erro ao buscar doadores:', error);
+        return [];
+    }
+}
+
+async function createDonor(donor) {
+    try {
+        const donors = await getAllDonors();
+
+        const existingDonor = donors.find(
+            (d) => d.cnpj === donor.cnpj || d.email.toLowerCase() === donor.email.toLowerCase()
+        );
+
+        if (existingDonor) {
+            displayMessage(
+                'O doador já existe. Verifique se o e-mail ou o CNPJ são únicos.',
+                'warning'
+            );
+            return;
+        }
+
+        const formData = new FormData();
+
+        formData.append('nomeResponsavel', donor.responsibleName);
+        formData.append('nomeEmpresa', donor.companyName);
+        formData.append('cnpj', donor.cnpj);
+        formData.append('telefone', donor.phone);
+        formData.append('email', donor.email);
+        formData.append('cep', donor.cep);
+        formData.append('logradouro', donor.street);
+        formData.append('bairro', donor.neighborhood);
+        formData.append('cidade', donor.city);
+        formData.append('complemento', donor.complement);
+        formData.append('senha', donor.password);
+        formData.append('logo', donor.file);
+
+        const response = await fetch('http://localhost:8080/doadores', {
+            method: 'POST',
+            body: formData,
+        });
+
+        if (response.ok) {
+            alert('Doador cadastrado com sucesso.');
+        } else {
+            const errorData = await response.json();
+            console.error(errorData);
+            displayMessage('Erro ao cadastrar doador. Tente novamente.', 'danger');
+        }
+    } catch (error) {
+        console.error('Erro ao conectar com o servidor:', error);
+        displayMessage(
+            'Erro ao cadastrar. Verifique se os dados estão corretos e tente novamente.',
+            'danger'
+        );
+    }
+}

@@ -47,3 +47,15 @@ editDonationAd.addEventListener('submit', (event) => {
     document.getElementById('nome-doacao').textContent = adTitle;
     document.getElementById('quantidade').textContent = quantity;
 });
+
+
+const fileInput = document.querySelector('#ad-image');
+const label = document.querySelector('#custom-file-label');
+
+fileInput.addEventListener('change', function () {
+    if (fileInput.files.length > 0) {
+        label.textContent = fileInput.files[0].name;
+    } else {
+        label.textContent = 'Selecione uma imagem da doação';
+    }
+});
