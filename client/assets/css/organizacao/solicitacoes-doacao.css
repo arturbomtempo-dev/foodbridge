@@ -52,6 +52,14 @@
     width: 100%;
 }
 
+#warning {
+    display: none;
+    margin-top: 2vh;
+    font-size: 1em;
+    color: var(--deep-pink-color);
+    text-align: center;
+}
+
 .solicitacoes .card-body {
     background-color: var(--pastel-pink-color);
     padding: 15px;

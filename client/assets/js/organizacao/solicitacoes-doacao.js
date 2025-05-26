@@ -120,10 +120,11 @@ async function loadDonationRequests(organizationId) {
 
 async function renderDonationRequests(requests) {
     const container = document.querySelector('.cards');
+    const warning = document.querySelector('#warning');
     container.innerHTML = '';
 
     if (requests.length === 0) {
-        container.innerHTML = '<p class="text-center">Nenhuma solicitação encontrada.</p>';
+        warning.style.display = 'block';
         return;
     }
 
