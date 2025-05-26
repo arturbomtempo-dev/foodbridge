@@ -10,6 +10,9 @@ import site.foodbridge.food_bridge_backend.organization.model.Organization;
 import java.time.LocalDate;
 import java.util.UUID;
 
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
+
 @Entity(name = "doacao")
 @Table(name = "doacao")
 @Data
@@ -40,8 +43,9 @@ public class Donation {
     @Column(nullable = false)
     private boolean disponivel = true;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "doador_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "id_doador", nullable = false, foreignKey = @ForeignKey(name = "fk_doacao_doador"))
+    @OnDelete(action = OnDeleteAction.CASCADE)
     private Donor doador;
 
     @ManyToOne
