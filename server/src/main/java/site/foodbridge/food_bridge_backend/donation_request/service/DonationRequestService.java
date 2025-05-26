@@ -2,6 +2,7 @@ package site.foodbridge.food_bridge_backend.donation_request.service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
@@ -51,4 +52,20 @@ public class DonationRequestService {
                 .map(DrResponseDTO::new)
                 .toList();
     }
+
+    public List<DrResponseDTO> getDonationRequestsByDonorId(UUID donorId) {
+        return donationRequestRepository.findAll().stream()
+                .filter(request -> request.getDoacao().getDoador().getId().equals(donorId))
+                .map(DrResponseDTO::new)
+                .toList();
+    }
+
+    public List<DrResponseDTO> getDonationRequestsByOrganizationId(UUID organizationId) {
+        return donationRequestRepository.findAll().stream()
+                .filter(request -> request.getDoacao().getOrganizacao() != null
+                        && request.getDoacao().getOrganizacao().getId().equals(organizationId))
+                .map(DrResponseDTO::new)
+                .toList();
+    }
+
 }

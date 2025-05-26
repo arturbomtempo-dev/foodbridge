@@ -61,9 +61,9 @@
 }
 
 @media screen and (max-width: 539px) {
-.card-disponivel {
-    width: 80%;
-}
+    .card-disponivel {
+        width: 80%;
+    }
 
     #container-doacoes {
         grid-template-columns: 1fr;
