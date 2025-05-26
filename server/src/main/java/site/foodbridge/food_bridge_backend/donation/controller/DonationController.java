@@ -94,4 +94,10 @@ public class DonationController {
                     .body("Falha ao excluir a doação. Erro: " + e.getMessage());
         }
     }
+
+    @GetMapping("/doador/{donorId}")
+    public ResponseEntity<List<DonationResponseDTO>> listDonationsByDonor(@PathVariable UUID donorId) {
+        List<DonationResponseDTO> donations = donationService.getDonationsByDonor(donorId);
+        return ResponseEntity.ok(donations);
+    }
 }

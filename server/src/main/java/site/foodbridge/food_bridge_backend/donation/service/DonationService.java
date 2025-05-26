@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.nio.file.*;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -99,5 +100,13 @@ public class DonationService {
         }
 
         donationRepository.deleteById(id);
+    }
+
+    public List<DonationResponseDTO> getDonationsByDonor(UUID idDoador) {
+        List<Donation> donations = donationRepository.findByDoadorId(idDoador);
+
+        return donations.stream()
+                .map(DonationResponseDTO::new)
+                .collect(Collectors.toList());
     }
 }
