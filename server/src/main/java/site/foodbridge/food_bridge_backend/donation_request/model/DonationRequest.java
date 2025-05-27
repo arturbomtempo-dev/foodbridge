@@ -26,8 +26,8 @@ public class DonationRequest {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private UUID id;
 
-    @OneToOne
-    @JoinColumn(name = "id_doacao", unique = true, foreignKey = @ForeignKey(name = "fk_solicitacao_doacao"), nullable = true)
+    @ManyToOne
+    @JoinColumn(name = "id_doacao", foreignKey = @ForeignKey(name = "fk_solicitacao_doacao"), nullable = true)
     private Donation doacao;
 
     @ManyToOne
@@ -36,8 +36,7 @@ public class DonationRequest {
     private Donor doador;
 
     @ManyToOne
-    @JoinColumn(name = "id_organizacao", nullable = false, foreignKey = @ForeignKey(name = "fk_solicitacao_organizacao"))
-    @OnDelete(action = OnDeleteAction.CASCADE)
+    @JoinColumn(name = "id_organizacao", nullable = true, foreignKey = @ForeignKey(name = "fk_solicitacao_organizacao"))
     private Organization organizacao;
 
     @Column(nullable = false)

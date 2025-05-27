@@ -12,6 +12,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
+import site.foodbridge.food_bridge_backend.donation.model.Donation;
+import site.foodbridge.food_bridge_backend.donation.repository.DonationRepository;
+import site.foodbridge.food_bridge_backend.donation_request.model.DonationRequest;
+import site.foodbridge.food_bridge_backend.donation_request.repository.DonationRequestRepository;
 import site.foodbridge.food_bridge_backend.organization.dto.OrganizationRequestDTO;
 import site.foodbridge.food_bridge_backend.organization.dto.OrganizationResponseDTO;
 import site.foodbridge.food_bridge_backend.organization.model.Organization;
@@ -23,6 +27,8 @@ public class OrganizationService {
 
     private static final String UPLOAD_DIR = "uploads/logo/organization";
     private final OrganizationRepository organizationRepository;
+    private final DonationRepository donationRepository;
+    private final DonationRequestRepository donationRequestRepository;
     private final PasswordEncoder passwordEncoder;
 
     public Organization register(OrganizationRequestDTO dto) throws IOException {
@@ -123,10 +129,30 @@ public class OrganizationService {
     }
 
     public void deleteOrganizationById(UUID id) {
-        if (organizationRepository.existsById(id)) {
-            organizationRepository.deleteById(id);
-        } else {
+        var orgOpt = organizationRepository.findById(id);
+
+        if (orgOpt.isEmpty()) {
             throw new RuntimeException("Organização não encontrada com o ID fornecido para deleção.");
         }
+
+        Organization org = orgOpt.get();
+
+        List<Donation> doacoes = donationRepository.findByOrganizacao(org);
+
+        for (Donation d : doacoes) {
+            d.setOrganizacao(null);
+            d.setDisponivel(true);
+            donationRepository.save(d);
+        }
+
+        List<DonationRequest> solicitacoes = donationRequestRepository.findByOrganizacao(org);
+
+        for (DonationRequest s : solicitacoes) {
+            s.setOrganizacao(null);
+            s.setStatus("Cancelada");
+            donationRequestRepository.save(s);
+        }
+
+        organizationRepository.deleteById(id);
     }
 }

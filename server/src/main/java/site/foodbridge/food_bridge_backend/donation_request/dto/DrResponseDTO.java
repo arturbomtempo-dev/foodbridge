@@ -17,7 +17,7 @@ public record DrResponseDTO(
                 donationRequest.getId(),
                 donationRequest.getDoacao() != null ? donationRequest.getDoacao().getId() : null,
                 donationRequest.getDoador().getId(),
-                donationRequest.getOrganizacao().getId(),
+                donationRequest.getOrganizacao() != null ? donationRequest.getOrganizacao().getId() : null,
                 donationRequest.getStatus(),
                 donationRequest.getDataHoraSolicitacao());
     }

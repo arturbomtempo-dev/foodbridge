@@ -49,6 +49,6 @@ public class Donation {
     private Donor doador;
 
     @ManyToOne
-    @JoinColumn(name = "organizacao_id")
+    @JoinColumn(name = "organizacao_id", nullable = true, foreignKey = @ForeignKey(name = "fk_doacao_organizacao"))
     private Organization organizacao;
 }
