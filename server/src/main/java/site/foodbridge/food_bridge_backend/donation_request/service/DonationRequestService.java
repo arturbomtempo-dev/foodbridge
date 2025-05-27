@@ -80,8 +80,8 @@ public class DonationRequestService {
 
         Donation donation = request.getDoacao();
 
-        if (donation == null || donation.getOrganizacao() == null) {
-            throw new RuntimeException("Doação ainda não está vinculada a uma organização.");
+        if (request.getOrganizacao() == null) {
+            throw new RuntimeException("Solicitação não possui organização vinculada.");
         }
 
         if (!"Em análise".equalsIgnoreCase(request.getStatus())) {
@@ -91,8 +91,8 @@ public class DonationRequestService {
         request.setStatus("Aceita");
         donationRequestRepository.save(request);
 
-        String emailOrganizacao = donation.getOrganizacao().getEmail();
-        String nomeDoador = donation.getDoador().getNomeEmpresa();
+        String emailOrganizacao = request.getOrganizacao().getEmail();
+        String nomeDoador = request.getDoador().getNomeEmpresa();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
         String detalhesDoacao = String.format(
@@ -108,21 +108,26 @@ public class DonationRequestService {
         DonationRequest request = donationRequestRepository.findById(idSolicitacao)
                 .orElseThrow(() -> new RuntimeException("Solicitação não encontrada."));
 
+        if ("Aceita".equalsIgnoreCase(request.getStatus())) {
+            throw new RuntimeException("Solicitação já foi aceita e não pode ser rejeitada.");
+        }
+
         Donation donation = request.getDoacao();
 
         if (donation == null || donation.getOrganizacao() == null) {
             throw new RuntimeException("Doação não vinculada a uma organização.");
         }
 
-        String emailOrganizacao = donation.getOrganizacao().getEmail();
-        String nomeOrganizacao = donation.getOrganizacao().getNomeOrganizacao();
-        String nomeDoador = donation.getDoador().getNomeEmpresa();
-
         donation.setDisponivel(true);
         donation.setOrganizacao(null);
         donationRepository.save(donation);
 
-        donationRequestRepository.deleteById(idSolicitacao);
+        request.setStatus("Cancelada");
+        donationRequestRepository.save(request);
+
+        String emailOrganizacao = request.getOrganizacao().getEmail();
+        String nomeOrganizacao = request.getOrganizacao().getNomeOrganizacao();
+        String nomeDoador = request.getDoador().getNomeEmpresa();
 
         emailService.sendDonationRejectedEmail(emailOrganizacao, nomeOrganizacao, nomeDoador);
     }
@@ -131,6 +136,10 @@ public class DonationRequestService {
         DonationRequest request = donationRequestRepository.findById(idSolicitacao)
                 .orElseThrow(() -> new RuntimeException("Solicitação não encontrada."));
 
+        if ("Aceita".equalsIgnoreCase(request.getStatus())) {
+            throw new RuntimeException("Solicitação já foi aceita e não pode ser cancelada.");
+        }
+
         Donation donation = request.getDoacao();
 
         if (donation == null || donation.getOrganizacao() == null) {
@@ -141,6 +150,7 @@ public class DonationRequestService {
         donation.setOrganizacao(null);
         donationRepository.save(donation);
 
-        donationRequestRepository.deleteById(idSolicitacao);
+        request.setStatus("Cancelada");
+        donationRequestRepository.save(request);
     }
 }
