@@ -30,7 +30,7 @@ public class DonationRequestController {
     @PostMapping
     public ResponseEntity<String> requestDonation(@RequestBody DrRequestDTO dto) {
         try {
-            donationRequestService.requestDoation(dto);
+            donationRequestService.requestDonation(dto);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body("Solicitação registrada com sucesso.");
         } catch (Exception e) {

@@ -27,12 +27,12 @@ public class DonationRequestService {
     private final OrganizationRepository organizationRepository;
     private final EmailService emailService;
 
-    public void requestDoation(DrRequestDTO dto) {
+    public void requestDonation(DrRequestDTO dto) {
         Donation donation = donationRepository.findById(dto.idDoacao())
                 .orElseThrow(() -> new RuntimeException("Doação não encontrada."));
 
         if (!donation.isDisponivel()) {
-            throw new RuntimeException("Doação não está indisponível para solicitação.");
+            throw new RuntimeException("Doação não está disponível para solicitação.");
         }
 
         Organization organization = organizationRepository.findById(dto.idOrganizacao())
@@ -43,7 +43,10 @@ public class DonationRequestService {
         donationRepository.save(donation);
 
         DonationRequest donationRequest = new DonationRequest();
+
         donationRequest.setDoacao(donation);
+        donationRequest.setOrganizacao(organization);
+        donationRequest.setDoador(donation.getDoador());
         donationRequest.setStatus("Em análise");
         donationRequest.setDataHoraSolicitacao(LocalDateTime.now());
 

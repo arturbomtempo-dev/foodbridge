@@ -8,12 +8,16 @@ import site.foodbridge.food_bridge_backend.donation_request.model.DonationReques
 public record DrResponseDTO(
         UUID id,
         UUID idDoacao,
+        UUID idDoador,
+        UUID idOrganizacao,
         String status,
         LocalDateTime dataHoraSolicitacao) {
     public DrResponseDTO(DonationRequest donationRequest) {
         this(
                 donationRequest.getId(),
-                donationRequest.getDoacao().getId(),
+                donationRequest.getDoacao() != null ? donationRequest.getDoacao().getId() : null,
+                donationRequest.getDoador().getId(),
+                donationRequest.getOrganizacao().getId(),
                 donationRequest.getStatus(),
                 donationRequest.getDataHoraSolicitacao());
     }

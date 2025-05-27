@@ -6,19 +6,14 @@ import java.util.UUID;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
-import jakarta.persistence.ForeignKey;
+import jakarta.persistence.*;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import site.foodbridge.food_bridge_backend.donation.model.Donation;
+import site.foodbridge.food_bridge_backend.donor.model.Donor;
+import site.foodbridge.food_bridge_backend.organization.model.Organization;
 
 @Entity(name = "solicitacao_doacao")
 @Table(name = "solicitacao_doacao")
@@ -32,9 +27,18 @@ public class DonationRequest {
     private UUID id;
 
     @OneToOne
-    @JoinColumn(name = "id_doacao", nullable = false, unique = true, foreignKey = @ForeignKey(name = "fk_solicitacao_doacao"))
-    @OnDelete(action = OnDeleteAction.CASCADE)
+    @JoinColumn(name = "id_doacao", unique = true, foreignKey = @ForeignKey(name = "fk_solicitacao_doacao"), nullable = true)
     private Donation doacao;
+
+    @ManyToOne
+    @JoinColumn(name = "id_doador", nullable = false, foreignKey = @ForeignKey(name = "fk_solicitacao_doador"))
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    private Donor doador;
+
+    @ManyToOne
+    @JoinColumn(name = "id_organizacao", nullable = false, foreignKey = @ForeignKey(name = "fk_solicitacao_organizacao"))
+    @OnDelete(action = OnDeleteAction.CASCADE)
+    private Organization organizacao;
 
     @Column(nullable = false)
     private String status;

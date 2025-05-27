@@ -7,6 +7,7 @@ import site.foodbridge.food_bridge_backend.donation.dto.DonationRequestDTO;
 import site.foodbridge.food_bridge_backend.donation.dto.DonationResponseDTO;
 import site.foodbridge.food_bridge_backend.donation.model.Donation;
 import site.foodbridge.food_bridge_backend.donation.repository.DonationRepository;
+import site.foodbridge.food_bridge_backend.donation_request.repository.DonationRequestRepository;
 import site.foodbridge.food_bridge_backend.donor.model.Donor;
 import site.foodbridge.food_bridge_backend.donor.repository.DonorRepository;
 import site.foodbridge.food_bridge_backend.organization.model.Organization;
@@ -23,6 +24,7 @@ import java.util.stream.Collectors;
 public class DonationService {
 
     private static final String UPLOAD_DIR = "uploads/imagem/doacao";
+    private final DonationRequestRepository donationRequestRepository;
 
     private final DonationRepository donationRepository;
     private final DonorRepository donorRepository;
@@ -93,8 +95,12 @@ public class DonationService {
         Donation donation = donationRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Doação não encontrada com o ID fornecido."));
 
-        String imagemPath = donation.getUrlImagem();
+        donationRequestRepository.findByDoacaoId(id).ifPresent(donationRequest -> {
+            donationRequest.setDoacao(null);
+            donationRequestRepository.save(donationRequest);
+        });
 
+        String imagemPath = donation.getUrlImagem();
         if (imagemPath != null) {
             Files.deleteIfExists(Paths.get(imagemPath));
         }
@@ -114,7 +120,6 @@ public class DonationService {
         Donation donation = donationRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Doação não encontrada com o ID fornecido."));
 
-        // Validações de datas
         if (requestDTO.dataFabricacao().getYear() < 2010) {
             throw new IllegalArgumentException("Data de fabricação deve ser de 2010 ou posterior.");
         }
@@ -123,13 +128,11 @@ public class DonationService {
             throw new IllegalArgumentException("Data de validade deve ser posterior à data de fabricação.");
         }
 
-        // Atualizar apenas os campos permitidos
         donation.setTituloAnuncio(requestDTO.tituloAnuncio());
         donation.setDataFabricacao(requestDTO.dataFabricacao());
         donation.setDataValidade(requestDTO.dataValidade());
         donation.setQuantidade(requestDTO.quantidade());
 
-        // Atualizar imagem, se fornecida
         MultipartFile imagem = requestDTO.imagem();
         if (imagem != null && !imagem.isEmpty()) {
             if (donation.getUrlImagem() != null && !donation.getUrlImagem().isEmpty()) {
