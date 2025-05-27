@@ -41,8 +41,14 @@
     height: 21vh;
     border-radius: 12px 12px 0 0;
 }
-/* === Media Queries === */
 
+#warning {
+    font-size: 1em;
+    text-align: center;
+    color: var(--deep-pink-color);
+}
+
+/* === Media Queries === */
 @media screen and (max-width: 1024px) {
 }
 

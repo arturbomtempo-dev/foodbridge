@@ -75,7 +75,7 @@ async function renderDonationRequests(requests) {
 
     if (requests.length === 0) {
         containerCards.innerHTML =
-            '<p class="text-center">Você ainda não recebeu solicitações.</p>';
+            '<p id="warning">Você ainda não recebeu solicitações.</p>';
         return;
     }
 
