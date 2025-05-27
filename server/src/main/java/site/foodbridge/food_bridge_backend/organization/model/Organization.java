@@ -8,7 +8,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
-import site.foodbridge.food_bridge_backend.common.model.Company;
+import site.foodbridge.food_bridge_backend.common.company.model.Company;
 
 @Entity(name = "organizacao")
 @Table(name = "organizacao")

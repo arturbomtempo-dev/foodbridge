@@ -34,6 +34,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/organizacoes/{email}/email").permitAll()
                         .requestMatchers(HttpMethod.POST, "/organizacoes").permitAll()
                         .requestMatchers(HttpMethod.GET, "/auth/reset-password").permitAll()
+                        // .requestMatchers(HttpMethod.PATCH,
+                        // "/solicitacoes/{idSolicitacao}/aceitar").permitAll()
                         .anyRequest().permitAll());
 
         return http.build();
@@ -43,7 +45,7 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOrigins(Arrays.asList("http://127.0.0.1:5500"));
-        config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         config.setAllowedHeaders(Arrays.asList("*"));
         config.setAllowCredentials(true);
 

@@ -4,6 +4,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
+import site.foodbridge.food_bridge_backend.common.email.service.EmailService;
 import site.foodbridge.food_bridge_backend.donor.model.Donor;
 import site.foodbridge.food_bridge_backend.donor.repository.DonorRepository;
 import site.foodbridge.food_bridge_backend.organization.model.Organization;

@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Editar anúncio | FoodBridge</title>
+        <title>Editar Anúncio | FoodBridge</title>
         <!-- === Favicon === -->
         <link rel="icon" type="image/png" href="../../assets/images/favicon.png" />
         <!-- === Fonts === -->
@@ -93,7 +93,7 @@
             <section id="image-section">
                 <h1 id="title">Editar anúncio</h1>
                 <div id="message"></div>
-                <img src="../../assets/images/image.png" alt="Imagem da doação" />
+                <img style="display:none;" alt="Imagem da doação" />
                 <div class="button-group">
                     <button id="atualizar" type="submit">Atualizar</button>
                     <button id="cancelar">Cancelar</button>
@@ -118,9 +118,8 @@
                             required
                         />
                         <div class="input-file-container">
-                             <label for="ad-image" id="custom-file-label"
-                                >Selecione uma imagem da doação</label
-                            >
+                            <label for="ad-image" id="custom-file-label"
+                                >Selecione uma imagem da doação</label>
                             <input
                                 type="file"
                                 name="ad-image"
@@ -130,19 +129,19 @@
                             />
                         </div>
                         <input
-                                type="text"
-                                placeholder="Data de fabricação"
-                                name="manufacturing-date"
-                                id="manufacturing-date"
-                                required
-                            />
-                            <input
-                                type="text"
-                                placeholder="Data de validade"
-                                name="expiration-date"
-                                id="expiration-date"
-                                required
-                            />
+                            type="text"
+                            placeholder="Data de fabricação"
+                            name="manufacturing-date"
+                            id="manufacturing-date"
+                            required
+                        />
+                        <input
+                            type="text"
+                            placeholder="Data de validade"
+                            name="expiration-date"
+                            id="expiration-date"
+                            required
+                        />
                     </div>
                 </form>
                 <hr class="divider" />
@@ -152,6 +151,7 @@
                 <p><strong>Telefone:</strong> <span id="telefone">(XX) XXXXX-XXXX</span></p>
                 <p><strong>Email:</strong> <span id="email">email@gmail.com</span></p>
                 <p><strong>Endereço:</strong> <span id="endereco">endereço do doador</span></p>
+                
             </section>
         </main>
         <!-- === Footer === -->
@@ -213,9 +213,11 @@
         <!-- === JS Files === -->
         <script src="../../assets/js/geral/script.js"></script>
         <script src="../../assets/js/geral/input-senha-login.js"></script>
-         <script src="../../assets/js/doacao/mascaras-formulario/mascaras-cadastro-doacao.js"></script>
+        <script src="../../assets/js/doacao/mascaras-formulario/mascaras-cadastro-doacao.js"></script>
         <script src="../../assets/js/doacao/validacoes/valid-date.js"></script>
         <script src="../../assets/js/geral/mensagem-aviso.js"></script>
+        <script src="../../assets/js/geral/logout.js"></script>
+        <script src="../../assets/js/geral/auth-check.js"></script>
         <script src="../../assets/js/doacao/editar-anuncio-doacao.js"></script>
     </body>
 </html>

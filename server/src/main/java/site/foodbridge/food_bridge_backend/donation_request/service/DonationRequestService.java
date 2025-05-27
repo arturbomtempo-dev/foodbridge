@@ -1,12 +1,14 @@
 package site.foodbridge.food_bridge_backend.donation_request.service;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
+import site.foodbridge.food_bridge_backend.common.email.service.EmailService;
 import site.foodbridge.food_bridge_backend.donation.model.Donation;
 import site.foodbridge.food_bridge_backend.donation.repository.DonationRepository;
 import site.foodbridge.food_bridge_backend.donation_request.dto.DrRequestDTO;
@@ -23,6 +25,7 @@ public class DonationRequestService {
     private final DonationRequestRepository donationRequestRepository;
     private final DonationRepository donationRepository;
     private final OrganizationRepository organizationRepository;
+    private final EmailService emailService;
 
     public void requestDoation(DrRequestDTO dto) {
         Donation donation = donationRepository.findById(dto.idDoacao())
@@ -68,4 +71,73 @@ public class DonationRequestService {
                 .toList();
     }
 
+    public void acceptRequest(UUID idSolicitacao) {
+        DonationRequest request = donationRequestRepository.findById(idSolicitacao)
+                .orElseThrow(() -> new RuntimeException("Solicitação não encontrada."));
+
+        Donation donation = request.getDoacao();
+
+        if (donation == null || donation.getOrganizacao() == null) {
+            throw new RuntimeException("Doação ainda não está vinculada a uma organização.");
+        }
+
+        if (!"Em análise".equalsIgnoreCase(request.getStatus())) {
+            throw new RuntimeException("Solicitação já foi processada.");
+        }
+
+        request.setStatus("Aceita");
+        donationRequestRepository.save(request);
+
+        String emailOrganizacao = donation.getOrganizacao().getEmail();
+        String nomeDoador = donation.getDoador().getNomeEmpresa();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+        String detalhesDoacao = String.format(
+                "Produto: %s\nValidade: %s\nQuantidade: %d",
+                donation.getTituloAnuncio(),
+                donation.getDataValidade().format(formatter),
+                donation.getQuantidade());
+
+        emailService.sendDonationAcceptedEmail(emailOrganizacao, nomeDoador, detalhesDoacao);
+    }
+
+    public void rejectRequest(UUID idSolicitacao) {
+        DonationRequest request = donationRequestRepository.findById(idSolicitacao)
+                .orElseThrow(() -> new RuntimeException("Solicitação não encontrada."));
+
+        Donation donation = request.getDoacao();
+
+        if (donation == null || donation.getOrganizacao() == null) {
+            throw new RuntimeException("Doação não vinculada a uma organização.");
+        }
+
+        String emailOrganizacao = donation.getOrganizacao().getEmail();
+        String nomeOrganizacao = donation.getOrganizacao().getNomeOrganizacao();
+        String nomeDoador = donation.getDoador().getNomeEmpresa();
+
+        donation.setDisponivel(true);
+        donation.setOrganizacao(null);
+        donationRepository.save(donation);
+
+        donationRequestRepository.deleteById(idSolicitacao);
+
+        emailService.sendDonationRejectedEmail(emailOrganizacao, nomeOrganizacao, nomeDoador);
+    }
+
+    public void cancelRequest(UUID idSolicitacao) {
+        DonationRequest request = donationRequestRepository.findById(idSolicitacao)
+                .orElseThrow(() -> new RuntimeException("Solicitação não encontrada."));
+
+        Donation donation = request.getDoacao();
+
+        if (donation == null || donation.getOrganizacao() == null) {
+            throw new RuntimeException("Doação não vinculada a uma organização.");
+        }
+
+        donation.setDisponivel(true);
+        donation.setOrganizacao(null);
+        donationRepository.save(donation);
+
+        donationRequestRepository.deleteById(idSolicitacao);
+    }
 }

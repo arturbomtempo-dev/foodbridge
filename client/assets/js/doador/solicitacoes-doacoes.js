@@ -104,7 +104,7 @@ async function renderDonationRequests(requests) {
 
             const card = `
                 <div class="col-12 col-md-6 col-lg-4 d-flex justify-content-center mb-4">
-                    <div class="card" style="width: 18rem">
+                    <div class="card" style="width: 18rem" data-id="${request.idDoacao}">
                         <img src="http://localhost:8080/doacoes/${request.idDoacao
                 }/imagem" class="card-img-top" alt="Imagem da doação" />
                         <div class="card-body">
@@ -124,7 +124,7 @@ async function renderDonationRequests(requests) {
                             </p>
                             <div class="d-flex botoes justify-content-between">
                                 <button onclick="handleRequest('${request.id
-                }', 'ACEITAR')" class="btn btn-pink">Aceitar</button>
+                }', 'ACEITAR')" class="btn btn-pink aceitar">Aceitar</button>
                                 <button onclick="handleRequest('${request.id
                 }', 'NEGAR')" class="btn btn-cancelar">Negar</button>
                             </div>
@@ -138,3 +138,45 @@ async function renderDonationRequests(requests) {
         }
     }
 }
+
+async function handleRequest(solicitacaoId, acao) {
+    if (acao === 'ACEITAR') {
+        try {
+            const response = await fetch(`http://localhost:8080/solicitacoes/${solicitacaoId}/aceitar`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (response.ok) {
+                alert('Solicitação aceita com sucesso!');
+                location.reload();
+            } else {
+                alert('Erro ao aceitar a solicitação.');
+            }
+        } catch (error) {
+            console.error('Erro ao aceitar solicitação:', error);
+            alert('Erro ao aceitar a solicitação.');
+        }
+    } else if (acao === 'NEGAR') {
+                try {
+            const response = await fetch(`http://localhost:8080/solicitacoes/${solicitacaoId}/negar`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+            });
+
+            if (response.ok) {
+                alert('Solicitação negada com sucesso!');
+                location.reload();
+            } else {
+                alert('Erro ao negar a solicitação.');
+            }
+        } catch (error) {
+            console.error('Erro ao negar solicitação:', error);
+            alert('Erro ao negar a solicitação.');
+        }
+    }
+};

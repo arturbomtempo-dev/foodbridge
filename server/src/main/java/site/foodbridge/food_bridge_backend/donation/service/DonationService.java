@@ -109,4 +109,41 @@ public class DonationService {
                 .map(DonationResponseDTO::new)
                 .collect(Collectors.toList());
     }
+
+    public void updateDonationById(UUID id, DonationRequestDTO requestDTO) throws IOException {
+        Donation donation = donationRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Doação não encontrada com o ID fornecido."));
+
+        // Validações de datas
+        if (requestDTO.dataFabricacao().getYear() < 2010) {
+            throw new IllegalArgumentException("Data de fabricação deve ser de 2010 ou posterior.");
+        }
+
+        if (!requestDTO.dataValidade().isAfter(requestDTO.dataFabricacao())) {
+            throw new IllegalArgumentException("Data de validade deve ser posterior à data de fabricação.");
+        }
+
+        // Atualizar apenas os campos permitidos
+        donation.setTituloAnuncio(requestDTO.tituloAnuncio());
+        donation.setDataFabricacao(requestDTO.dataFabricacao());
+        donation.setDataValidade(requestDTO.dataValidade());
+        donation.setQuantidade(requestDTO.quantidade());
+
+        // Atualizar imagem, se fornecida
+        MultipartFile imagem = requestDTO.imagem();
+        if (imagem != null && !imagem.isEmpty()) {
+            if (donation.getUrlImagem() != null && !donation.getUrlImagem().isEmpty()) {
+                Files.deleteIfExists(Paths.get(donation.getUrlImagem()));
+            }
+
+            String filename = UUID.randomUUID().toString() + "_" + imagem.getOriginalFilename();
+            Path filepath = Paths.get(UPLOAD_DIR, filename);
+
+            Files.createDirectories(filepath.getParent());
+            Files.copy(imagem.getInputStream(), filepath, StandardCopyOption.REPLACE_EXISTING);
+            donation.setUrlImagem(filepath.toString());
+        }
+
+        donationRepository.save(donation);
+    }
 }

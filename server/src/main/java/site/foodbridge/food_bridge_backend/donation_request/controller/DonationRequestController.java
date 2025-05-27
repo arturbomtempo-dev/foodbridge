@@ -5,7 +5,9 @@ import java.util.UUID;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -19,6 +21,7 @@ import site.foodbridge.food_bridge_backend.donation_request.service.DonationRequ
 
 @RestController
 @RequestMapping("/solicitacoes")
+@CrossOrigin(origins = "", allowedHeaders = "")
 @RequiredArgsConstructor
 public class DonationRequestController {
 
@@ -58,6 +61,39 @@ public class DonationRequestController {
             return ResponseEntity.ok().body(requests);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    @PatchMapping("/{idSolicitacao}/aceitar")
+    public ResponseEntity<String> acceptDonationRequest(@PathVariable UUID idSolicitacao) {
+        try {
+            donationRequestService.acceptRequest(idSolicitacao);
+            return ResponseEntity.ok("Solicitação aceita com sucesso.");
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Erro ao aceitar a solicitação. Detalhes: " + e.getMessage());
+        }
+    }
+
+    @PatchMapping("/{idSolicitacao}/negar")
+    public ResponseEntity<String> rejectDonationRequest(@PathVariable UUID idSolicitacao) {
+        try {
+            donationRequestService.rejectRequest(idSolicitacao);//ATENCAO
+            return ResponseEntity.ok("Solicitação negada com sucesso.");
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Erro ao negar a solicitação. Detalhes: " + e.getMessage());
+        }
+    }
+
+    @PatchMapping("/{idSolicitacao}/cancelar")
+    public ResponseEntity<String> cancelDonationRequest(@PathVariable UUID idSolicitacao) {
+        try {
+            donationRequestService.cancelRequest(idSolicitacao);//ATENCAO
+            return ResponseEntity.ok("Solicitação cancelada com sucesso.");
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Erro ao cancelar a solicitação. Detalhes: " + e.getMessage());
         }
     }
 }

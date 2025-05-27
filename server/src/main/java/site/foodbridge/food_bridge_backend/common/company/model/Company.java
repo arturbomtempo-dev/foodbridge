@@ -1,4 +1,4 @@
-package site.foodbridge.food_bridge_backend.common.model;
+package site.foodbridge.food_bridge_backend.common.company.model;
 
 import java.util.UUID;
 

@@ -11,7 +11,7 @@ public record DonationRequestDTO(
         @NotNull @PastOrPresent LocalDate dataFabricacao,
         @NotNull LocalDate dataValidade,
         @NotNull @Min(1) int quantidade,
-        @NotNull MultipartFile imagem,
+        MultipartFile imagem,
         @NotNull UUID idDoador,
         UUID idOrganizacao) {
 }

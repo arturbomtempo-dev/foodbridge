@@ -5,7 +5,7 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
 
-import site.foodbridge.food_bridge_backend.common.model.Company;
+import site.foodbridge.food_bridge_backend.common.company.model.Company;
 import site.foodbridge.food_bridge_backend.donor.model.Donor;
 import site.foodbridge.food_bridge_backend.organization.model.Organization;
 

@@ -100,4 +100,19 @@ public class DonationController {
         List<DonationResponseDTO> donations = donationService.getDonationsByDonor(donorId);
         return ResponseEntity.ok(donations);
     }
+
+    @PutMapping("/{id}")
+public ResponseEntity<?> updateDonationById(@PathVariable UUID id,
+                                          @ModelAttribute @Validated DonationRequestDTO requestDTO) {
+    try {
+        donationService.updateDonationById(id, requestDTO);
+        return ResponseEntity.ok().body("Doação atualizada com sucesso.");
+    } catch (MultipartException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body("Arquivo de imagem inválido.");
+    } catch (Exception e) {
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body("Falha ao atualizar a doação. Erro: " + e.getMessage());
+    }
+}
 }
