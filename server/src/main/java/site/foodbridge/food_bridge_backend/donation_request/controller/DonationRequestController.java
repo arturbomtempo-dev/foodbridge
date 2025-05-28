@@ -78,7 +78,7 @@ public class DonationRequestController {
     @PatchMapping("/{idSolicitacao}/negar")
     public ResponseEntity<String> rejectDonationRequest(@PathVariable UUID idSolicitacao) {
         try {
-            donationRequestService.rejectRequest(idSolicitacao);//ATENCAO
+            donationRequestService.rejectRequest(idSolicitacao);// ATENCAO
             return ResponseEntity.ok("Solicitação negada com sucesso.");
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
@@ -89,7 +89,7 @@ public class DonationRequestController {
     @PatchMapping("/{idSolicitacao}/cancelar")
     public ResponseEntity<String> cancelDonationRequest(@PathVariable UUID idSolicitacao) {
         try {
-            donationRequestService.cancelRequest(idSolicitacao);//ATENCAO
+            donationRequestService.cancelRequest(idSolicitacao);// ATENCAO
             return ResponseEntity.ok("Solicitação cancelada com sucesso.");
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)

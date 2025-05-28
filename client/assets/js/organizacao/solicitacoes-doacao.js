@@ -106,14 +106,12 @@ async function renderDonationRequests(requests) {
                     <p class="status">
                         Status: <span class="status-text">${request.status}</span>
                     </p>
-                    <p class="Quantidade">Quantidade: ${donation.quantidade || '0'} ${
-                donation.unidadeMedida || 'unidades'
-            }</p>
+                    <p class="Quantidade">Quantidade: ${donation.quantidade || '0'} ${donation.unidadeMedida || 'unidades'
+                }</p>
                     <div class="card-buttons">
                         <button class="btn btn-primary view-details"
-                                onclick="window.location.href='../doacao/visualizar-anuncio-doacao.html?id=${
-                                    donation.id
-                                }'">
+                                onclick="window.location.href='../doacao/visualizar-anuncio-doacao.html?id=${donation.id
+                }'">
                             Ver Detalhes
                         </button>
                         <button class="btn btn-danger">Cancelar</button>

@@ -4,6 +4,6 @@ import java.util.UUID;
 import jakarta.validation.constraints.NotNull;
 
 public record DrRequestDTO(
-        @NotNull UUID idDoacao,
-        @NotNull UUID idOrganizacao) {
+                @NotNull UUID idDoacao,
+                @NotNull UUID idOrganizacao) {
 }

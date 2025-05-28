@@ -50,9 +50,8 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('responsavel').textContent = doador.nomeResponsavel;
             document.getElementById('telefone').textContent = formatarTelefone(doador.telefone);
             document.getElementById('email').textContent = doador.email;
-            document.getElementById('endereco').textContent = `${doador.logradouro}, ${
-                doador.complemento || ''
-            } - ${doador.bairro}, ${doador.cidade}`;
+            document.getElementById('endereco').textContent = `${doador.logradouro}, ${doador.complemento || ''
+                } - ${doador.bairro}, ${doador.cidade}`;
         })
         .catch((err) => {
             console.error(err);

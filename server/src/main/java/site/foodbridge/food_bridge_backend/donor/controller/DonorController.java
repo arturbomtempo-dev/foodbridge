@@ -85,7 +85,8 @@ public class DonorController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateDonorById(@PathVariable("id") UUID id, @ModelAttribute @Validated DonorRequestDTO donorRequestDTO) {
+    public ResponseEntity<?> updateDonorById(@PathVariable("id") UUID id,
+            @ModelAttribute @Validated DonorRequestDTO donorRequestDTO) {
         try {
             donorService.updateDonorById(id, donorRequestDTO);
             return ResponseEntity.ok().body("Doador atualizado com sucesso.");

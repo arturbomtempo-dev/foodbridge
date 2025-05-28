@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         const doacoesResponse = await fetch(`http://localhost:8080/doacoes/doador/${idDoador}`);
         if (!doacoesResponse.ok) throw new Error("Erro ao buscar doações");
         const doacoes = await doacoesResponse.json();
-        
+
         const doacoesDisponiveis = doacoes.filter(doacao => doacao.disponivel !== false);
 
         if (doacoesDisponiveis.length === 0) {

@@ -20,7 +20,7 @@ const searchAddress = (cep) => {
                 preencherCampos(dados);
             }
         })
-        .catch(() => {});
+        .catch(() => { });
 };
 
 cepInput.addEventListener('blur', () => {

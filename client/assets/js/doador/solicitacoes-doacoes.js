@@ -160,7 +160,7 @@ async function handleRequest(solicitacaoId, acao) {
             alert('Erro ao aceitar a solicitação.');
         }
     } else if (acao === 'NEGAR') {
-                try {
+        try {
             const response = await fetch(`http://localhost:8080/solicitacoes/${solicitacaoId}/negar`, {
                 method: 'PATCH',
                 headers: {

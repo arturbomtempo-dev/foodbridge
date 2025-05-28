@@ -24,7 +24,7 @@ public class LoginService {
     public LoginResponseDTO login(LoginRequestDTO request) {
         if ("DONOR".equalsIgnoreCase(request.type())) {
             Donor donor = donorRepository.findByEmail(request.email())
-                .orElseThrow(() -> new IllegalArgumentException("Doador não encontrado."));
+                    .orElseThrow(() -> new IllegalArgumentException("Doador não encontrado."));
 
             if (!passwordEncoder.matches(request.password(), donor.getSenha())) {
                 throw new IllegalArgumentException("Senha inválida.");
@@ -35,7 +35,7 @@ public class LoginService {
 
         } else if ("ORGANIZATION".equalsIgnoreCase(request.type())) {
             Organization organization = organizationRepository.findByEmail(request.email())
-                .orElseThrow(() -> new IllegalArgumentException("Organização não encontrada."));
+                    .orElseThrow(() -> new IllegalArgumentException("Organização não encontrada."));
 
             if (!passwordEncoder.matches(request.password(), organization.getSenha())) {
                 throw new IllegalArgumentException("Senha inválida.");
