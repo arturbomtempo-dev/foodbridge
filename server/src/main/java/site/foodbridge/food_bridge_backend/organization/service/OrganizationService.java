@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
+import site.foodbridge.food_bridge_backend.common.email.service.EmailService;
 import site.foodbridge.food_bridge_backend.donation.model.Donation;
 import site.foodbridge.food_bridge_backend.donation.repository.DonationRepository;
 import site.foodbridge.food_bridge_backend.donation_request.model.DonationRequest;
@@ -30,6 +31,7 @@ public class OrganizationService {
     private final DonationRepository donationRepository;
     private final DonationRequestRepository donationRequestRepository;
     private final PasswordEncoder passwordEncoder;
+    private final EmailService emailService;
 
     public Organization register(OrganizationRequestDTO dto) throws IOException {
         Organization organization = new Organization();
@@ -57,7 +59,28 @@ public class OrganizationService {
             organization.setUrlLogo(filepath.toString());
         }
 
-        return organizationRepository.save(organization);
+        Organization savedOrganization = organizationRepository.save(organization);
+
+        String subject = "Cadastro realizado com sucesso - FoodBridge";
+
+        String body = String.format(
+                """
+                        Olá %s,
+
+                        Seja bem-vinda à FoodBridge!
+
+                        Sua organização foi cadastrada com sucesso na plataforma. Agora você pode solicitar doações e acompanhar todas as suas atividades pelo nosso sistema.
+
+                        Em caso de dúvidas ou sugestões, estamos à disposição para ajudar.
+
+                        Atenciosamente,
+                        Equipe FoodBridge.
+                        """,
+                savedOrganization.getNomeResponsavel());
+
+        emailService.sendEmail(savedOrganization.getEmail(), subject, body);
+
+        return savedOrganization;
     }
 
     public List<OrganizationResponseDTO> getAllOrganizations() {
@@ -138,7 +161,6 @@ public class OrganizationService {
         Organization org = orgOpt.get();
 
         List<Donation> doacoes = donationRepository.findByOrganizacao(org);
-
         for (Donation d : doacoes) {
             d.setOrganizacao(null);
             d.setDisponivel(true);
@@ -146,7 +168,6 @@ public class OrganizationService {
         }
 
         List<DonationRequest> solicitacoes = donationRequestRepository.findByOrganizacao(org);
-
         for (DonationRequest s : solicitacoes) {
             s.setOrganizacao(null);
             s.setStatus("Cancelada");
@@ -154,5 +175,25 @@ public class OrganizationService {
         }
 
         organizationRepository.deleteById(id);
+
+        // Envio de e-mail
+        String subject = "Conta excluída com sucesso - FoodBridge";
+
+        String body = String.format(
+                """
+                        Olá %s,
+
+                        Informamos que a conta da sua organização foi excluída com sucesso da plataforma FoodBridge.
+
+                        Caso essa ação não tenha sido realizada por você ou deseje retornar à plataforma, entre em contato conosco.
+
+                        Agradecemos pela parceria durante o tempo em que esteve conosco.
+
+                        Atenciosamente,
+                        Equipe FoodBridge.
+                        """,
+                org.getNomeResponsavel());
+
+        emailService.sendEmail(org.getEmail(), subject, body);
     }
 }

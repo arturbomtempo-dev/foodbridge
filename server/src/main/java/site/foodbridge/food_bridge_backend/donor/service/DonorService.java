@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
 import site.foodbridge.food_bridge_backend.donor.dto.DonorResponseDTO;
+import site.foodbridge.food_bridge_backend.common.email.service.EmailService;
 import site.foodbridge.food_bridge_backend.donor.dto.DonorRequestDTO;
 import site.foodbridge.food_bridge_backend.donor.model.Donor;
 import site.foodbridge.food_bridge_backend.donor.repository.DonorRepository;
@@ -24,6 +25,7 @@ public class DonorService {
     private static final String UPLOAD_DIR = "uploads/logo/doador";
     private final DonorRepository donorRepository;
     private final PasswordEncoder passwordEncoder;
+    private final EmailService emailService;
 
     public Donor register(DonorRequestDTO dto) throws IOException {
         Donor donor = new Donor();
@@ -49,7 +51,28 @@ public class DonorService {
             donor.setUrlLogo(filepath.toString());
         }
 
-        return donorRepository.save(donor);
+        Donor savedDonor = donorRepository.save(donor);
+
+        String subject = "Bem-vindo à FoodBridge!";
+
+        String corpo = String.format(
+                """
+                        Olá %s,
+
+                        Seja bem-vindo à FoodBridge! É um prazer tê-lo conosco nessa missão de combater o desperdício e promover a solidariedade.
+
+                        Agora você pode cadastrar doações de alimentos para que organizações interessadas possam solicitá-las.
+
+                        Em caso de dúvidas ou sugestões, estamos à disposição.
+
+                        Atenciosamente,
+                        Equipe FoodBridge.
+                        """,
+                donor.getNomeResponsavel());
+
+        emailService.sendEmail(donor.getEmail(), subject, corpo);
+
+        return savedDonor;
     }
 
     public List<DonorResponseDTO> getAllDonors() {
@@ -119,10 +142,32 @@ public class DonorService {
     }
 
     public void deleteDonorById(UUID id) {
-        if (donorRepository.existsById(id)) {
-            donorRepository.deleteById(id);
-        } else {
+        if (!donorRepository.existsById(id)) {
             throw new RuntimeException("Doador não encontrado com o ID fornecido para deleção.");
         }
+
+        Donor donor = donorRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Erro ao buscar o doador para envio de e-mail."));
+
+        donorRepository.deleteById(id);
+
+        String subject = "Conta Removida - FoodBridge";
+
+        String body = String.format(
+                """
+                        Olá %s,
+
+                        Sua conta foi removida com sucesso da plataforma FoodBridge.
+
+                        Caso tenha sido um engano ou deseje retornar, sinta-se à vontade para se cadastrar novamente a qualquer momento.
+
+                        Agradecemos sua colaboração até aqui.
+
+                        Atenciosamente,
+                        Equipe FoodBridge.
+                        """,
+                donor.getNomeResponsavel());
+
+        emailService.sendEmail(donor.getEmail(), subject, body);
     }
 }

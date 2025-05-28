@@ -43,14 +43,31 @@ public class DonationRequestService {
         donationRepository.save(donation);
 
         DonationRequest donationRequest = new DonationRequest();
-
         donationRequest.setDoacao(donation);
         donationRequest.setOrganizacao(organization);
         donationRequest.setDoador(donation.getDoador());
         donationRequest.setStatus("Em análise");
         donationRequest.setDataHoraSolicitacao(LocalDateTime.now());
-
         donationRequestRepository.save(donationRequest);
+
+        String subject = "Solicitação de Doação Enviada - FoodBridge";
+
+        String corpo = String.format(
+                """
+                        Olá %s,
+
+                        Sua solicitação para a doação "%s" foi enviada com sucesso e está em análise pelo doador %s.
+
+                        Fique atento à plataforma para acompanhar o status da solicitação. Caso seja aprovada, você receberá uma notificação com as próximas instruções.
+
+                        Agradecemos pelo seu compromisso com a causa.
+
+                        Atenciosamente,
+                        Equipe FoodBridge.
+                        """,
+                organization.getNomeOrganizacao(), donation.getTituloAnuncio(), donation.getDoador().getNomeResponsavel());
+
+        emailService.sendEmail(organization.getEmail(), subject, corpo);
     }
 
     public List<DrResponseDTO> getAllDonationRequests() {
