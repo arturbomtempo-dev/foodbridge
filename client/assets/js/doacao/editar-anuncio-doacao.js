@@ -191,7 +191,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     throw new Error(errorText || 'Erro ao atualizar a doação.');
                 }
 
-                displayMessage('Doação atualizada com sucesso!', 'success');
+                alert('Doação atualizada com sucesso.');
 
                 if (fileInput && fileInput.files.length > 0) {
                     const imgElement = document.querySelector('#image-section img');
@@ -199,10 +199,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                         imgElement.src = `http://localhost:8080/doacoes/${doacaoId}/imagem?t=${new Date().getTime()}`;
                     }
                 }
-
-                setTimeout(() => {
-                    window.location.href = '../doador/gerenciar-doacoes-cadastradas.html';
-                }, 100);
 
             } catch (error) {
                 console.error('Erro ao atualizar doação:', error);
