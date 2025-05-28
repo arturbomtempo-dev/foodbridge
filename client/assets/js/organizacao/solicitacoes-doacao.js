@@ -108,14 +108,7 @@ async function renderDonationRequests(requests) {
                     </p>
                     <p class="Quantidade">Quantidade: ${donation.quantidade || '0'} ${donation.unidadeMedida || 'unidades'
                 }</p>
-                    <div class="card-buttons">
-                        <button class="btn btn-primary view-details"
-                                onclick="window.location.href='../doacao/visualizar-anuncio-doacao.html?id=${donation.id
-                }'">
-                            Ver Detalhes
-                        </button>
-                        <button class="btn btn-danger">Cancelar</button>
-                    </div>
+                    <div class="card-buttons"></div>
                 </div>
             `;
 
@@ -129,50 +122,58 @@ async function renderDonationRequests(requests) {
             }
 
             const cardButtons = cardElement.querySelector('.card-buttons');
-            const verDetalhesButton = cardButtons.querySelector('.view-details');
-            const cancelButton = cardButtons.querySelector('.btn-danger');
 
-            cancelButton.addEventListener('click', () => {
-                Swal.fire({
-                    title: 'Confirmação de cancelamento',
-                    text: 'Você está prestes a cancelar sua solicitação. Tem certeza de que deseja continuar?',
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#b61559',
-                    cancelButtonColor: '#3fbaac',
-                    confirmButtonText: 'Sim, cancelar solicitação',
-                    cancelButtonText: 'Não',
-                }).then(async (result) => {
-                    if (result.isConfirmed) {
-                        try {
-                            const patchResponse = await fetch(
-                                `http://localhost:8080/solicitacoes/${request.id}/cancelar`,
-                                {
-                                    method: 'PATCH',
-                                    headers: {
-                                        'Content-Type': 'application/json',
-                                    },
-                                }
-                            );
-
-                            if (!patchResponse.ok) {
-                                throw new Error('Erro ao cancelar solicitação');
-                            }
-
-                            alert('Solicitação cancelada com sucesso.');
-                            window.location.reload();
-                        } catch (error) {
-                            console.error('Erro ao cancelar solicitação:', error);
-                            alert('Erro ao cancelar solicitação.');
-                        }
-                    }
+            if (request.status === 'Em análise') {
+                const verDetalhesButton = document.createElement('button');
+                verDetalhesButton.className = 'btn btn-primary';
+                verDetalhesButton.textContent = 'Ver Detalhes';
+                verDetalhesButton.addEventListener('click', () => {
+                    window.location.href = `../doacao/visualizar-anuncio-doacao.html?id=${donation.id}`;
                 });
-            });
 
-            if (request.status === 'Aceita') {
-                verDetalhesButton.style.display = 'none';
-                cancelButton.style.display = 'none';
+                const cancelButton = document.createElement('button');
+                cancelButton.className = 'btn btn-danger';
+                cancelButton.textContent = 'Cancelar';
+                cancelButton.addEventListener('click', () => {
+                    Swal.fire({
+                        title: 'Confirmação de cancelamento',
+                        text: 'Você está prestes a cancelar sua solicitação. Tem certeza de que deseja continuar?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#b61559',
+                        cancelButtonColor: '#3fbaac',
+                        confirmButtonText: 'Sim, cancelar solicitação',
+                        cancelButtonText: 'Não',
+                    }).then(async (result) => {
+                        if (result.isConfirmed) {
+                            try {
+                                const patchResponse = await fetch(
+                                    `http://localhost:8080/solicitacoes/${request.id}/cancelar`,
+                                    {
+                                        method: 'PATCH',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                        },
+                                    }
+                                );
 
+                                if (!patchResponse.ok) {
+                                    throw new Error('Erro ao cancelar solicitação');
+                                }
+
+                                alert('Solicitação cancelada com sucesso.');
+                                window.location.reload();
+                            } catch (error) {
+                                console.error('Erro ao cancelar solicitação:', error);
+                                alert('Erro ao cancelar solicitação.');
+                            }
+                        }
+                    });
+                });
+
+                cardButtons.appendChild(verDetalhesButton);
+                cardButtons.appendChild(cancelButton);
+            } else if (request.status === 'Aceita') {
                 const avaliarButton = document.createElement('button');
                 avaliarButton.className = 'btn btn-primary';
                 avaliarButton.textContent = 'Avaliar';
