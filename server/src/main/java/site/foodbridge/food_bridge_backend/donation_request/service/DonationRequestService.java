@@ -101,7 +101,22 @@ public class DonationRequestService {
                 donation.getDataValidade().format(formatter),
                 donation.getQuantidade());
 
-        emailService.sendDonationAcceptedEmail(emailOrganizacao, nomeDoador, detalhesDoacao);
+        String assunto = "Solicitação de Doação Aceita";
+        String corpo = String.format("""
+                Olá %s!
+
+                Sua solicitação de doação foi aceita pelo doador %s.
+
+                Detalhes da doação:
+                %s
+
+                Por favor, entre em contato com o doador para agendar a retirada do item.
+
+                Atenciosamente,
+                Equipe FoodBridge.
+                """, request.getOrganizacao().getNomeOrganizacao(), nomeDoador, detalhesDoacao);
+
+        emailService.sendEmail(emailOrganizacao, assunto, corpo);
     }
 
     public void rejectRequest(UUID idSolicitacao) {
@@ -118,6 +133,10 @@ public class DonationRequestService {
             throw new RuntimeException("Doação não vinculada a uma organização.");
         }
 
+        String emailOrganizacao = request.getOrganizacao().getEmail();
+        String nomeOrganizacao = request.getOrganizacao().getNomeOrganizacao();
+        String nomeDoador = request.getDoador().getNomeEmpresa();
+
         donation.setDisponivel(true);
         donation.setOrganizacao(null);
         donationRepository.save(donation);
@@ -125,11 +144,21 @@ public class DonationRequestService {
         request.setStatus("Cancelada");
         donationRequestRepository.save(request);
 
-        String emailOrganizacao = request.getOrganizacao().getEmail();
-        String nomeOrganizacao = request.getOrganizacao().getNomeOrganizacao();
-        String nomeDoador = request.getDoador().getNomeEmpresa();
+        String assunto = "Solicitação de Doação Rejeitada";
+        String corpo = String.format("""
+                Olá %s,
 
-        emailService.sendDonationRejectedEmail(emailOrganizacao, nomeOrganizacao, nomeDoador);
+                Infelizmente, sua solicitação de doação foi rejeitada pelo doador %s.
+
+                A doação voltará a ficar disponível para outras organizações interessadas.
+
+                Agradecemos sua compreensão.
+
+                Atenciosamente,
+                Equipe FoodBridge.
+                """, nomeOrganizacao, nomeDoador);
+
+        emailService.sendEmail(emailOrganizacao, assunto, corpo);
     }
 
     public void cancelRequest(UUID idSolicitacao) {
