@@ -73,8 +73,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
                 try {
                     const confirm = await Swal.fire({
-                        title: 'Tem certeza?',
-                        text: 'Essa ação irá excluir a doação permanentemente.',
+                        title: 'Confirmação de exclusão',
+                        text: 'Você está prestes a excluir sua doação. Esta ação é irreversível. Tem certeza de que deseja continuar?',
                         icon: 'warning',
                         showCancelButton: true,
                         confirmButtonColor: '#b61559',

@@ -10,15 +10,10 @@ async function getDonationDetails(donationId) {
     try {
         const response = await fetch(`http://localhost:8080/doacoes/${donationId}`, {
             method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: { 'Content-Type': 'application/json' },
         });
 
-        if (!response.ok) {
-            throw new Error('Erro ao buscar detalhes da doação');
-        }
-
+        if (!response.ok) throw new Error('Erro ao buscar detalhes da doação');
         return await response.json();
     } catch (error) {
         console.error('Erro:', error);
@@ -30,15 +25,10 @@ async function getDonorId(userEmail) {
     try {
         const response = await fetch(`http://localhost:8080/doadores/${userEmail}/email`, {
             method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: { 'Content-Type': 'application/json' },
         });
 
-        if (!response.ok) {
-            throw new Error('Doador não encontrado');
-        }
-
+        if (!response.ok) throw new Error('Doador não encontrado');
         const donor = await response.json();
         return donor.id;
     } catch (error) {
@@ -51,15 +41,10 @@ async function loadDonationRequests(donorId) {
     try {
         const response = await fetch(`http://localhost:8080/solicitacoes/doador/${donorId}`, {
             method: 'GET',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: { 'Content-Type': 'application/json' },
         });
 
-        if (!response.ok) {
-            throw new Error('Erro ao carregar solicitações');
-        }
-
+        if (!response.ok) throw new Error('Erro ao carregar solicitações');
         const requests = await response.json();
         renderDonationRequests(requests);
     } catch (error) {
@@ -73,14 +58,15 @@ async function renderDonationRequests(requests) {
     const containerCards = document.querySelector('.row.justify-content-center.mb-5');
     containerCards.innerHTML = '';
 
-    const activeRequests = requests.filter(req => req.status !== 'Cancelada' && req.status !== 'Negada');
+    // Agora apenas remove solicitações negadas
+    const displayableRequests = requests.filter(req => req.status !== 'Negada');
 
-    if (activeRequests.length === 0) {
+    if (displayableRequests.length === 0) {
         containerCards.innerHTML = '<p id="warning">Você ainda não recebeu solicitações.</p>';
         return;
     }
 
-    for (const request of activeRequests) {
+    for (const request of displayableRequests) {
         try {
             const donation = await getDonationDetails(request.idDoacao);
             if (!donation || !donation.idOrganizacao) continue;
@@ -137,9 +123,7 @@ async function handleRequest(solicitacaoId, acao) {
     try {
         const response = await fetch(endpoint, {
             method: 'PATCH',
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: { 'Content-Type': 'application/json' },
         });
 
         if (response.ok) {
