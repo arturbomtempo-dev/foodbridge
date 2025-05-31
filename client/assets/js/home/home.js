@@ -10,6 +10,66 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnLeft = document.getElementById('btnEsquerda');
     const btnRight = document.getElementById('btnDireita');
 
+    async function carregarDoadores() {
+        try {
+            const response = await fetch('http://localhost:8080/doadores');
+            const doadores = await response.json();
+
+            slider.innerHTML = ''; // limpa o conteúdo
+
+            if (doadores.length === 0) {
+                // Exibe mensagem de vazio
+                slider.innerHTML = `
+        <div class="no-doadores-message" style="padding: 50px; text-align: center; width: 100%; color: white;">
+          <p>Não há doadores disponíveis no momento.</p>
+        </div>
+      `;
+                // Ajusta parâmetros para evitar erros no slider
+                slidesCount = 0;
+                maxPosition = 0;
+                currentPosition = 0;
+                slider.style.width = '100%';
+                toggleButtons();
+                return; // sai da função para não continuar o restante
+            }
+
+            doadores.forEach(doador => {
+                const logoUrl = `http://localhost:8080/doadores/${doador.id}/logo`;
+
+                const card = document.createElement('div');
+                card.classList.add('card', 'slide');
+                card.innerHTML = `
+        <div class="card-content">
+          <div class="image">
+            <img src="${logoUrl}" alt="Logo do doador ${doador.nomeEmpresa}">
+          </div>
+          <div class="name-enterprise">
+            <span class="name">${doador.nomeEmpresa}</span>
+          </div>
+          <div class="rating">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+          </div>
+          <div class="button">
+            <button class="seeMore">Ver mais</button>
+          </div>
+        </div>
+      `;
+
+                slider.appendChild(card);
+            });
+
+            setParams(container.offsetWidth);
+
+        } catch (error) {
+            console.error('Erro ao carregar doadores:', error);
+        }
+    }
+
+
     function slideLeft() {
         if (currentPosition > 0) {
             currentPosition--;
@@ -62,6 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         maxPosition = slidesCount - slidesPerPage;
+        if (maxPosition < 0) maxPosition = 0;
 
         currentPosition = Math.min(currentPosition, maxPosition);
         currentPosition = Math.max(0, currentPosition);
@@ -94,5 +155,5 @@ document.addEventListener('DOMContentLoaded', () => {
         setParams(container.offsetWidth);
     });
 
-    setParams(container.offsetWidth);
+    carregarDoadores();
 });
