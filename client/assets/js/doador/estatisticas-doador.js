@@ -1,38 +1,16 @@
-checkAccess('ROLE_DONOR');
+checkAccess('ROLE_PUBLIC', true);
 
 document.addEventListener('DOMContentLoaded', () => {
     const ctx = document.getElementById('bar-chart').getContext('2d');
 
-    const allMonths = [
-        'Jan',
-        'Fev',
-        'Mar',
-        'Abr',
-        'Mai',
-        'Jun',
-        'Jul',
-        'Ago',
-        'Set',
-        'Out',
-        'Nov',
-        'Dez',
+    const labels = [
+        'Saúde e Bem Estar',
+        'Combate a Desigualdade',
+        'Direitos Humanos',
+        'Outra'
     ];
 
-    const currentDate = new Date();
-    const currentMonth = currentDate.getMonth();
-    const currentYear = currentDate.getFullYear();
-
-    const labels = [];
-    const donationCounts = [];
-
-    for (let i = 11; i >= 0; i--) {
-        const date = new Date(currentYear, currentMonth - i, 1);
-        const month = allMonths[date.getMonth()];
-        const year = date.getFullYear();
-        labels.push(`${month}/${year}`);
-
-        donationCounts.push(Math.floor(Math.random() * 6) + 1);
-    }
+    const causePercentages = [40, 25, 20, 15];
 
     new Chart(ctx, {
         type: 'bar',
@@ -40,10 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
             labels: labels,
             datasets: [
                 {
-                    label: 'Doações por mês',
-                    data: donationCounts,
-                    backgroundColor: '#b61559cc',
-                    borderColor: '#b61559',
+                    label: 'Distribuição percentual por causa',
+                    data: causePercentages,
+                    backgroundColor: ['#b61559cc'],
                     borderWidth: 1,
                     borderRadius: 5,
                 },
@@ -54,9 +31,15 @@ document.addEventListener('DOMContentLoaded', () => {
             scales: {
                 y: {
                     beginAtZero: true,
+                    max: 100,
                     ticks: {
-                        stepSize: 1,
+                        stepSize: 10,
+                        callback: (value) => value + '%'
                     },
+                    title: {
+                        display: true,
+                        text: 'Porcentagem (%)'
+                    }
                 },
             },
             plugins: {
@@ -65,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 },
                 title: {
                     display: true,
-                    text: `Doações mensais - Últimos 12 meses (${labels[0]} a ${labels[11]})`,
+                    text: 'Distribuição de doações por causa beneficiada',
                 },
             },
         },
