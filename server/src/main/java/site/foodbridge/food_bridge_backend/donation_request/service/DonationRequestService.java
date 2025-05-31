@@ -65,7 +65,8 @@ public class DonationRequestService {
                         Atenciosamente,
                         Equipe FoodBridge.
                         """,
-                organization.getNomeOrganizacao(), donation.getTituloAnuncio(), donation.getDoador().getNomeResponsavel());
+                organization.getNomeOrganizacao(), donation.getTituloAnuncio(),
+                donation.getDoador().getNomeResponsavel());
 
         emailService.sendEmail(organization.getEmail(), subject, corpo);
     }
