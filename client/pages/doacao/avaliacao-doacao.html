@@ -83,6 +83,7 @@
         <main class="avaliacao-container">
             <section class="avaliacao-content">
                 <h1 class="reviewTitle">Avalie a doação</h1>
+                <div id="message"></div>
                 <div class="informacoes-doacao">
                     <span class="info-nome">Empresa 1</span>
                     <span class="info-data">12/04/2025</span>
@@ -99,8 +100,15 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="review">Escreva uma review e conte-nos sobre sua experiência com o processo da doação</label>
-                        <textarea id="review" rows="5" placeholder="Escreva sua avaliação aqui..."></textarea>
+                        <label for="review"
+                            >Escreva uma review e conte-nos sobre sua experiência com o processo da
+                            doação</label
+                        >
+                        <textarea
+                            id="review"
+                            rows="5"
+                            placeholder="Escreva sua avaliação aqui..."
+                        ></textarea>
                     </div>
                     <button type="submit" class="btn-enviar">Enviar</button>
                 </form>
@@ -155,6 +163,7 @@
         <script src="../../assets/js/geral/script.js"></script>
         <script src="../../assets/js/geral/mensagem-aviso.js"></script>
         <script src="../../assets/js/geral/logout.js"></script>
+        <script src="../../assets/js/geral/auth-check.js"></script>
         <script src="../../assets/js/organizacao/avaliacao-doacao.js"></script>
     </body>
 </html>
