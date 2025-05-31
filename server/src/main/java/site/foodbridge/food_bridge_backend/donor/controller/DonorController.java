@@ -26,6 +26,7 @@ import site.foodbridge.food_bridge_backend.donor.dto.DonorResponseDTO;
 import site.foodbridge.food_bridge_backend.donor.model.Donor;
 import site.foodbridge.food_bridge_backend.donor.dto.DonorRequestDTO;
 import site.foodbridge.food_bridge_backend.donor.service.DonorService;
+import site.foodbridge.food_bridge_backend.donor.dto.DonorMetricsDTO;
 
 @RestController
 @RequestMapping("/doadores")
@@ -111,5 +112,10 @@ public class DonorController {
             throw new RuntimeException("Erro ao deletar o logo do doador: " + e.getMessage());
         }
         donorService.deleteDonorById(id);
+    }
+
+    @GetMapping("/{id}/metricas")
+    public ResponseEntity<DonorMetricsDTO> getDonorMetrics(@PathVariable UUID id) {
+        return ResponseEntity.ok(donorService.getMetricsForDonor(id));
     }
 }

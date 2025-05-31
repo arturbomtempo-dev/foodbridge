@@ -14,9 +14,12 @@ import org.springframework.stereotype.Service;
 import lombok.RequiredArgsConstructor;
 import site.foodbridge.food_bridge_backend.donor.dto.DonorResponseDTO;
 import site.foodbridge.food_bridge_backend.common.email.service.EmailService;
+import site.foodbridge.food_bridge_backend.donation_request.service.DonationRequestService;
 import site.foodbridge.food_bridge_backend.donor.dto.DonorRequestDTO;
 import site.foodbridge.food_bridge_backend.donor.model.Donor;
 import site.foodbridge.food_bridge_backend.donor.repository.DonorRepository;
+import site.foodbridge.food_bridge_backend.evaluation.service.EvaluationService;
+import site.foodbridge.food_bridge_backend.donor.dto.DonorMetricsDTO;
 
 @Service
 @RequiredArgsConstructor
@@ -26,6 +29,8 @@ public class DonorService {
     private final DonorRepository donorRepository;
     private final PasswordEncoder passwordEncoder;
     private final EmailService emailService;
+    private final EvaluationService evaluationService;
+    private final DonationRequestService donationRequestService;
 
     public Donor register(DonorRequestDTO dto) throws IOException {
         Donor donor = new Donor();
@@ -169,5 +174,38 @@ public class DonorService {
                 donor.getNomeResponsavel());
 
         emailService.sendEmail(donor.getEmail(), subject, body);
+    }
+
+    private double calcularTaxaSatisfacao(UUID donorId) {
+        var avaliacoes = evaluationService.getAllEvaluations();
+        var avaliacoesDoDoador = avaliacoes.stream()
+                .filter(av -> av.idDoador().equals(donorId))
+                .toList();
+
+        if (avaliacoesDoDoador.isEmpty())
+            return 0.0;
+
+        double somaNotas = avaliacoesDoDoador.stream()
+                .mapToInt(av -> av.nota())
+                .sum();
+
+        return somaNotas / (double) avaliacoesDoDoador.size();
+    }
+
+    private int calcularTotalOrganizacoesBeneficiadas(UUID donorId) {
+        var solicitacoes = donationRequestService.getAllDonationRequests();
+        return solicitacoes.stream()
+                .filter(s -> s.idDoador().equals(donorId) && s.status().equals("Aceita"))
+                .map(s -> s.idOrganizacao())
+                .distinct()
+                .toList()
+                .size();
+    }
+
+    public DonorMetricsDTO getMetricsForDonor(UUID donorId) {
+        double taxaSatisfacao = calcularTaxaSatisfacao(donorId);
+        int totalOrganizacoes = calcularTotalOrganizacoesBeneficiadas(donorId);
+
+        return new DonorMetricsDTO(taxaSatisfacao, totalOrganizacoes);
     }
 }
