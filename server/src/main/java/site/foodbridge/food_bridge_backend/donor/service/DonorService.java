@@ -6,6 +6,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -19,6 +20,7 @@ import site.foodbridge.food_bridge_backend.donor.dto.DonorRequestDTO;
 import site.foodbridge.food_bridge_backend.donor.model.Donor;
 import site.foodbridge.food_bridge_backend.donor.repository.DonorRepository;
 import site.foodbridge.food_bridge_backend.evaluation.service.EvaluationService;
+import site.foodbridge.food_bridge_backend.organization.service.OrganizationService;
 import site.foodbridge.food_bridge_backend.donor.dto.DonorMetricsDTO;
 
 @Service
@@ -31,6 +33,7 @@ public class DonorService {
     private final EmailService emailService;
     private final EvaluationService evaluationService;
     private final DonationRequestService donationRequestService;
+    private final OrganizationService organizationService;
 
     public Donor register(DonorRequestDTO dto) throws IOException {
         Donor donor = new Donor();
@@ -202,10 +205,47 @@ public class DonorService {
                 .size();
     }
 
+    private int getQuantidadePorCausaBeneficiada(UUID donorId, String causa) {
+        var solicitacoes = donationRequestService.getAllDonationRequests();
+
+        return (int) solicitacoes.stream()
+                .filter(s -> s.idDoador().equals(donorId) && s.status().equals("Aceita"))
+                .filter(s -> {
+                    // Obtém a organização pelo ID da solicitação
+                    var organization = organizationService.getOrganizationEntityById(s.idOrganizacao());
+                    return organization.getCausa().equals(causa);
+                })
+                .count();
+    }
+
+    private List<Map<String, Double>> calcularPorcentagemPorCausaBeneficiada(UUID donorId) {
+        var causas = organizationService.getAllOrganizations().stream()
+                .map(org -> org.causa())
+                .distinct()
+                .toList();
+
+        int totalDoacoes = donationRequestService.getAllDonationRequests().stream()
+                .filter(s -> s.idDoador().equals(donorId) && s.status().equals("Aceita"))
+                .toList()
+                .size();
+
+        if (totalDoacoes == 0) {
+            return List.of();
+        }
+
+        List<Map<String, Double>> porcentagemPorCausa = causas.stream()
+                .map(causa -> Map.of(causa,
+                        (getQuantidadePorCausaBeneficiada(donorId, causa) / (double) totalDoacoes) * 100))
+                .toList();
+
+        return porcentagemPorCausa;
+    }
+
     public DonorMetricsDTO getMetricsForDonor(UUID donorId) {
         double taxaSatisfacao = calcularTaxaSatisfacao(donorId);
         int totalOrganizacoes = calcularTotalOrganizacoesBeneficiadas(donorId);
+        List<Map<String, Double>> porcentagemPorCausa = calcularPorcentagemPorCausaBeneficiada(donorId);
 
-        return new DonorMetricsDTO(taxaSatisfacao, totalOrganizacoes);
+        return new DonorMetricsDTO(taxaSatisfacao, totalOrganizacoes, porcentagemPorCausa);
     }
 }

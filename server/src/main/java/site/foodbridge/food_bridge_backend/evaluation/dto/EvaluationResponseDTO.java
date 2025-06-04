@@ -19,6 +19,6 @@ public record EvaluationResponseDTO(
                 evaluation.getOrganizacao().getId(),
                 evaluation.getNota(),
                 evaluation.getFeedback(),
-                evaluation.getDataHora());
+                evaluation.getDataHoraAvaliacao());
     }
 }

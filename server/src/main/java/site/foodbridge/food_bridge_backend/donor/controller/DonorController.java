@@ -116,6 +116,12 @@ public class DonorController {
 
     @GetMapping("/{id}/metricas")
     public ResponseEntity<DonorMetricsDTO> getDonorMetrics(@PathVariable UUID id) {
-        return ResponseEntity.ok(donorService.getMetricsForDonor(id));
+        try {
+            DonorMetricsDTO metrics = donorService.getMetricsForDonor(id);
+            return ResponseEntity.ok(metrics);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(null);
+        }
     }
 }

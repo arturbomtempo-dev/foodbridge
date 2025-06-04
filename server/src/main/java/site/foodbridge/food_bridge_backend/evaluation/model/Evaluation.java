@@ -41,5 +41,5 @@ public class Evaluation {
     private String feedback;
 
     @Column(nullable = false)
-    private LocalDateTime dataHora;
+    private LocalDateTime dataHoraAvaliacao;
 }

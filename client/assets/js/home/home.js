@@ -15,60 +15,80 @@ document.addEventListener('DOMContentLoaded', () => {
             const response = await fetch('http://localhost:8080/doadores');
             const doadores = await response.json();
 
-            slider.innerHTML = ''; // limpa o conteúdo
+            slider.innerHTML = '';
 
             if (doadores.length === 0) {
-                // Exibe mensagem de vazio
                 slider.innerHTML = `
-        <div class="no-doadores-message" style="padding: 50px; text-align: center; width: 100%; color: white;">
-          <p>Não há doadores disponíveis no momento.</p>
-        </div>
-      `;
-                // Ajusta parâmetros para evitar erros no slider
+                    <div class="no-doadores-message" style="padding: 50px; text-align: center; width: 100%; color: white;">
+                        <p>Não há doadores disponíveis no momento.</p>
+                    </div>
+                `;
                 slidesCount = 0;
                 maxPosition = 0;
                 currentPosition = 0;
                 slider.style.width = '100%';
                 toggleButtons();
-                return; // sai da função para não continuar o restante
+                return;
             }
 
-            doadores.forEach(doador => {
+            doadores.forEach(async (doador) => {
                 const logoUrl = `http://localhost:8080/doadores/${doador.id}/logo`;
+                const metricasUrl = `http://localhost:8080/doadores/${doador.id}/metricas`;
+                
 
                 const card = document.createElement('div');
                 card.classList.add('card', 'slide');
                 card.innerHTML = `
-        <div class="card-content">
-          <div class="image">
-            <img src="${logoUrl}" alt="Logo do doador ${doador.nomeEmpresa}">
-          </div>
-          <div class="name-enterprise">
-            <span class="name">${doador.nomeEmpresa}</span>
-          </div>
-          <div class="rating">
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-solid fa-star"></i>
-            <i class="fa-regular fa-star"></i>
-            <i class="fa-regular fa-star"></i>
-          </div>
-          <div class="button">
-            <button class="seeMore">Ver mais</button>
-          </div>
-        </div>
-      `;
-
+                    <div class="card-content" data-id="${doador.id}">
+                        <div class="image">
+                            <img src="${logoUrl}" alt="Logo do doador ${doador.nomeEmpresa}">
+                        </div>
+                        <div class="name-enterprise">
+                            <span class="name">${doador.nomeEmpresa}</span>
+                        </div>
+                        <div class="rating" id="rating-${doador.id}">
+                            Sem avaliação
+                        </div>
+                        <div class="button">
+                            <a href="./pages/doador/estatisticas-doador.html?id=${doador.id}" class="seeMore">Ver mais</a>
+                        </div>
+                    </div>
+                `;
                 slider.appendChild(card);
+
+                try {
+                    const resMetricas = await fetch(metricasUrl);
+                    const metricas = await resMetricas.json();
+                    const taxa = parseFloat(metricas.taxaSatisfacao || 0);
+                    const ratingDiv = document.getElementById(`rating-${doador.id}`);
+                    ratingDiv.innerHTML = gerarEstrelas(taxa);
+                } catch (error) {
+                    console.warn(`Erro ao buscar métricas do doador ${doador.id}:`, error);
+                }
             });
 
             setParams(container.offsetWidth);
-
         } catch (error) {
             console.error('Erro ao carregar doadores:', error);
         }
     }
 
+    function gerarEstrelas(taxa) {
+        if (!taxa || taxa <= 0) {
+        return '<span style="color: #coo;">Sem avaliações ainda</span>';
+    }
+        let estrelasHTML = '';
+        for (let i = 1; i <= 5; i++) {
+            if (taxa >= i) {
+                estrelasHTML += '<i class="fa-solid fa-star"></i>';
+            } else if (taxa >= i - 0.5) {
+                estrelasHTML += '<i class="fa-solid fa-star-half-stroke"></i>';
+            } else {
+                estrelasHTML += '<i class="fa-regular fa-star"></i>';
+            }
+        }
+        return estrelasHTML;
+    }
 
     function slideLeft() {
         if (currentPosition > 0) {

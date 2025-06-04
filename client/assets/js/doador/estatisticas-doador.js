@@ -1,11 +1,30 @@
-checkAccess('ROLE_PUBLIC', true);
-
 document.addEventListener('DOMContentLoaded', () => {
     const urlParams = new URLSearchParams(window.location.search);
     const donorId = urlParams.get('id');
 
+    const titleEstatistic = document.getElementById('title-estatistic-donor');
+
     if (donorId) {
-        // Buscar métricas
+
+        fetch(`http://localhost:8080/doadores/${donorId}`)
+            .then((response) => {
+                if (!response.ok) throw new Error('Erro ao buscar informações do doador');
+                return response.json();
+            })
+            .then((data) => {
+                if (data.nomeEmpresa) {
+                    titleEstatistic.textContent = `Estatísticas - ${data.nomeEmpresa}`;
+                } else {
+                    console.error('Nome da empresa não encontrado no JSON retornado.');
+                }
+
+
+            })
+            .catch((error) => {
+                console.error('Erro ao carregar informações do doador:', error);
+                titleEstatistic.textContent = 'Estatísticas - Nome não encontrado';
+            });
+
         fetch(`http://localhost:8080/doadores/${donorId}/metricas`)
             .then((response) => {
                 if (!response.ok) throw new Error('Erro ao buscar métricas do doador');
@@ -17,6 +36,58 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 mediaElement.textContent = data.taxaSatisfacao.toFixed(1).replace('.', ',');
                 totalElement.textContent = data.totalOrganizacoesBeneficiadas;
+
+
+                const labels = [];
+                const percentages = [];
+
+                data.porcentagemDoacoesPorCausa.forEach((causaObj) => {
+                    const [causa, porcentagem] = Object.entries(causaObj)[0];
+                    labels.push(causa);
+                    percentages.push(porcentagem.toFixed(2));
+                });
+
+                const ctx = document.getElementById('bar-chart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            {
+                                data: percentages,
+                                backgroundColor: ['#b61558'],
+                                borderWidth: 1,
+                                borderRadius: 5,
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    stepSize: 10,
+                                    callback: (value) => value + '%',
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Porcentagem (%)',
+                                },
+                            },
+                        },
+                        plugins: {
+                            legend: {
+                                display: false,
+                            },
+                            title: {
+                                display: false,
+                                text: 'Distribuição de doações por causa beneficiada',
+                            },
+                        },
+                    },
+                });
             })
             .catch((error) => {
                 console.error('Erro ao carregar métricas:', error);
@@ -24,8 +95,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('benefited-organizations').textContent = '—';
             });
 
-        // Buscar e renderizar comentários reais
-        // Buscar e renderizar comentários reais
         fetch(`http://localhost:8080/avaliacoes`)
             .then((response) => {
                 if (!response.ok) throw new Error('Erro ao buscar avaliações');
@@ -33,9 +102,8 @@ document.addEventListener('DOMContentLoaded', () => {
             })
             .then(async (avaliacoes) => {
                 const commentsContainer = document.getElementById('evaluation-container');
-                commentsContainer.innerHTML = ''; // Limpar comentários anteriores
+                commentsContainer.innerHTML = '';
 
-                // Filtrar apenas avaliações do doador atual COM feedback válido
                 const avaliacoesDoador = avaliacoes.filter(
                     a => a.idDoador === donorId && a.feedback && a.feedback.trim() !== ''
                 );
@@ -85,57 +153,5 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.href = '../../index.html';
     }
 
-    // Renderizar gráfico
-    const ctx = document.getElementById('bar-chart').getContext('2d');
 
-    const labels = [
-        'Saúde e Bem Estar',
-        'Combate a Desigualdade',
-        'Direitos Humanos',
-        'Outra'
-    ];
-
-    const causePercentages = [40, 25, 20, 15];
-
-    new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: labels,
-            datasets: [
-                {
-                    label: 'Distribuição percentual por causa',
-                    data: causePercentages,
-                    backgroundColor: ['#b61559cc'],
-                    borderWidth: 1,
-                    borderRadius: 5,
-                },
-            ],
-        },
-        options: {
-            responsive: true,
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    max: 100,
-                    ticks: {
-                        stepSize: 10,
-                        callback: (value) => value + '%'
-                    },
-                    title: {
-                        display: true,
-                        text: 'Porcentagem (%)'
-                    }
-                },
-            },
-            plugins: {
-                legend: {
-                    position: 'bottom',
-                },
-                title: {
-                    display: true,
-                    text: 'Distribuição de doações por causa beneficiada',
-                },
-            },
-        },
-    });
 });

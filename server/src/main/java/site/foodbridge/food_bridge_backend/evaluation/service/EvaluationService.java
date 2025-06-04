@@ -28,10 +28,6 @@ public class EvaluationService {
         UUID idDoador = dto.idDoador();
         UUID idOrganizacao = dto.idOrganizacao();
 
-        if (evaluationRepository.existsByOrganizacaoIdAndDoadorId(idOrganizacao, idDoador)) {
-            throw new RuntimeException("Essa organização já avaliou este doador.");
-        }
-
         Donor doador = donorRepository.findById(idDoador)
                 .orElseThrow(() -> new RuntimeException("Doador não encontrado."));
 
@@ -44,7 +40,7 @@ public class EvaluationService {
         evaluation.setOrganizacao(organizacao);
         evaluation.setNota(dto.nota());
         evaluation.setFeedback(dto.feedback());
-        evaluation.setDataHora(LocalDateTime.now());
+        evaluation.setDataHoraAvaliacao(LocalDateTime.now());
 
         return evaluationRepository.save(evaluation);
     }

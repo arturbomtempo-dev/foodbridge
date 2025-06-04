@@ -74,7 +74,7 @@ donorRegistrationForm.addEventListener('submit', async (event) => {
         return;
     }
 
-    if (neighborhood.trim().length < 3) {
+    if (neighborhood.trim().length < 2) {
         displayMessage('O bairro deve ter pelo menos 3 caracteres.', 'warning');
         return;
     }
@@ -174,7 +174,6 @@ async function createDonor(donor) {
             alert('Doador cadastrado com sucesso.');
         } else {
             const errorData = await response.json();
-            console.error(errorData);
             displayMessage('Erro ao cadastrar doador. Tente novamente.', 'danger');
         }
     } catch (error) {
