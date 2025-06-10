@@ -10,6 +10,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import site.foodbridge.food_bridge_backend.donation.model.Donation;
 import site.foodbridge.food_bridge_backend.donor.model.Donor;
 import site.foodbridge.food_bridge_backend.organization.model.Organization;
 
@@ -33,6 +34,10 @@ public class Evaluation {
     @JoinColumn(name = "id_organizacao", nullable = false, foreignKey = @ForeignKey(name = "fk_avaliacao_organizacao"))
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Organization organizacao;
+
+    @ManyToOne(optional = true, fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_doacao", foreignKey = @ForeignKey(name = "fk_avaliacao_doacao"))
+    private Donation doacao;
 
     @Column(nullable = false)
     private int nota;
