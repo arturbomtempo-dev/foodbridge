@@ -27,6 +27,10 @@
     margin: 0 auto;
 }
 
+.solicitacoes .title {
+    margin: 5vh 0 6vh 0;
+}
+
 .solicitacoes .card-body .Empresa,
 .solicitacoes .card-body .Quantidade,
 .solicitacoes .card-body .status {
@@ -46,6 +50,7 @@
 .solicitacoes .card-body .status {
     margin-bottom: 0px;
 }
+
 .solicitacoes .card img {
     object-fit: cover;
     height: 200px;
