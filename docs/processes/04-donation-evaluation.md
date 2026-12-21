@@ -38,6 +38,6 @@ Segue abaixo o modelo BPMN desse processo:
 | Classificação por estrelas | Seletor de opção | Obrigatório             |                   |
 | Review textual             | Caixa de Texto   | Mínimo de 20 caracteres |                   |
 
-| **Comandos** | **Destino**                                    | **Tipo** |
-| ------------ | ---------------------------------------------- | -------- |
-| Enviar       | Página de avaliar doação - Mensagem de sucesso | Botão    |
+| **Comandos** | **Destino**                                       | **Tipo** |
+| ------------ | ------------------------------------------------- | -------- |
+| Enviar       | Página de avaliar doação, com mensagem de sucesso | Botão    |

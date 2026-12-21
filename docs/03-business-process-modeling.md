@@ -63,12 +63,12 @@ O projeto está alinhado com as tendências de responsabilidade social e sustent
 
 ## Referências
 
-**[2.0]** - _TOO GOOD TO GO. **Combatendo o desperdício de alimentos com tecnologia**. Disponível em: [Too Good To Go](https://toogoodtogo.com). Acesso em: 17 fev. 2025._
+**[2.0]** _TOO GOOD TO GO. **Combatendo o desperdício de alimentos com tecnologia**. Disponível em: [Too Good To Go](https://toogoodtogo.com). Acesso em: 17 fev. 2025._
 
-**[2.1]** - _OLIO. **Conectando vizinhos e empresas para combater o desperdício alimentar**. Disponível em: [OLIO](https://olioex.com). Acesso em: 17 fev. 2025._
+**[2.1]** _OLIO. **Conectando vizinhos e empresas para combater o desperdício alimentar**. Disponível em: [OLIO](https://olioex.com). Acesso em: 17 fev. 2025._
 
-**[2.2]** - _FEEDING AMERICA. **Usando dados para distribuir alimentos para os necessitados**. Disponível em: [Feeding America](https://www.feedingamerica.org). Acesso em: 17 fev. 2025._
+**[2.2]** _FEEDING AMERICA. **Usando dados para distribuir alimentos para os necessitados**. Disponível em: [Feeding America](https://www.feedingamerica.org). Acesso em: 17 fev. 2025._
 
-**[2.3]** - _PSICO SMART. **Desafios e soluções na implementação do feedback 360 graus em ambientes corporativos**. Disponível em: [Psico Smart](https://psico-smart.com/pt/blogs/blog-quais-sao-os-principais-desafios-enfrentados-na-adocao-de-ferramentas-de-feedback-continuo-135376). Acesso em: 19 mar. 2025._
+**[2.3]** _PSICO SMART. **Desafios e soluções na implementação do feedback 360 graus em ambientes corporativos**. Disponível em: [Psico Smart](https://psico-smart.com/pt/blogs/blog-quais-sao-os-principais-desafios-enfrentados-na-adocao-de-ferramentas-de-feedback-continuo-135376). Acesso em: 19 mar. 2025._
 
-**[2.4]** - _VORECOL. **Usando dados para distribuir alimentos para os necessitados**. Disponível em: [Vorecol](https://vorecol.com/pt/blogs/blog-desafios-e-solucoes-na-implementacao-do-feedback-360-graus-em-ambientes-corporativos-156977). Acesso em: 19 mar. 2025._
+**[2.4]** _VORECOL. **Usando dados para distribuir alimentos para os necessitados**. Disponível em: [Vorecol](https://vorecol.com/pt/blogs/blog-desafios-e-solucoes-na-implementacao-do-feedback-360-graus-em-ambientes-corporativos-156977). Acesso em: 19 mar. 2025._

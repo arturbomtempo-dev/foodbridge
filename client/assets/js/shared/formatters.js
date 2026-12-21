@@ -34,7 +34,7 @@ function formatIsoDate(isoDate) {
 }
 
 function formatAddress(company) {
-    return `${company.street}, ${company.complement || ''} - ${company.neighborhood}, ${company.city}`;
+    return `${company.street}, ${company.complement || ''}, ${company.neighborhood}, ${company.city}`;
 }
 
 const CAUSE_LABELS = {

@@ -15,7 +15,7 @@ import site.foodbridge.backend.organization.repository.OrganizationRepository;
 @RequiredArgsConstructor
 public class PasswordResetService {
 
-    private static final String SUBJECT = "Redefinição de Senha - FoodBridge";
+    private static final String SUBJECT = "Redefinição de Senha | FoodBridge";
 
     private final DonorRepository donorRepository;
     private final OrganizationRepository organizationRepository;

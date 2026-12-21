@@ -47,10 +47,10 @@ Segue abaixo o modelo BPMN desse processo:
 | Confirmar senha                            | Caixa de Texto   | Deve ser igual à senha                                                                      |                   |
 | Qual a causa principal da sua organização? | Seletor de opção | Obrigatório                                                                                 |                   |
 
-| **Comandos** | **Destino**                              | **Tipo** |
-| ------------ | ---------------------------------------- | -------- |
-| Cadastrar    | Página de cadastro - Mensagem de Sucesso | Botão    |
-| Fazer login  | Página de login                          | Link     |
+| **Comandos** | **Destino**                                 | **Tipo** |
+| ------------ | ------------------------------------------- | -------- |
+| Cadastrar    | Página de cadastro, com mensagem de sucesso | Botão    |
+| Fazer login  | Página de login                             | Link     |
 
 **Consultar ONG**
 
@@ -99,9 +99,9 @@ Segue abaixo o modelo BPMN desse processo:
 | Confirmar senha                            | Caixa de Texto   | Deve ser igual à senha                                                                      |                   |
 | Qual a causa principal da sua organização? | Seletor de opção | Obrigatório                                                                                 |                   |
 
-| **Comandos** | **Destino**                                           | **Tipo** |
-| ------------ | ----------------------------------------------------- | -------- |
-| Atualizar    | Página de edição de informações - Mensagem de Sucesso | Botão    |
+| **Comandos** | **Destino**                                              | **Tipo** |
+| ------------ | -------------------------------------------------------- | -------- |
+| Atualizar    | Página de edição de informações, com mensagem de sucesso | Botão    |
 
 **Excluir ONG**
 

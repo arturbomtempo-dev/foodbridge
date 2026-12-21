@@ -88,20 +88,20 @@ A plataforma simplifica e potencializa a cultura da doação de alimentos de boa
 
 ## Referências
 
-**[1.1]** - _FAO. **The State of Food Security and Nutrition in the World**. Rome: Food and Agriculture Organization of the United Nations, 2021. Disponível em: [FAO](https://www.fao.org/publications). Acesso em: 17 fev. 2025._
+**[1.1]** _FAO. **The State of Food Security and Nutrition in the World**. Rome: Food and Agriculture Organization of the United Nations, 2021. Disponível em: [FAO](https://www.fao.org/publications). Acesso em: 17 fev. 2025._
 
-**[1.2]** - _PACTO CONTRA A FOME. **Relatório sobre desperdício de alimentos no Brasil**. São Paulo, 2023. Disponível em: [Pacto Contra a Fome](https://www.pactocontrafome.org.br/relatorios). Acesso em: 17 fev. 2025._
+**[1.2]** _PACTO CONTRA A FOME. **Relatório sobre desperdício de alimentos no Brasil**. São Paulo, 2023. Disponível em: [Pacto Contra a Fome](https://www.pactocontrafome.org.br/relatorios). Acesso em: 17 fev. 2025._
 
-**[1.3]** - _EDENRED. **Estudo sobre desperdício de alimentos em restaurantes**. São Paulo: Edenred, 2024. Disponível em: [Edenred](https://www.edenred.com.br/estudo-desperdicio). Acesso em: 17 fev. 2025._
+**[1.3]** _EDENRED. **Estudo sobre desperdício de alimentos em restaurantes**. São Paulo: Edenred, 2024. Disponível em: [Edenred](https://www.edenred.com.br/estudo-desperdicio). Acesso em: 17 fev. 2025._
 
-**[1.4]** - _SOCIEDADE NACIONAL DE AGRICULTURA. **Campanha Prato Limpo**. Rio de Janeiro: SNA, 2023. Disponível em: [Sociedade Nacional de Agricultura](https://www.sna.agr.br/campanha-prato-limpo). Acesso em: 17 fev. 2025._
+**[1.4]** _SOCIEDADE NACIONAL DE AGRICULTURA. **Campanha Prato Limpo**. Rio de Janeiro: SNA, 2023. Disponível em: [Sociedade Nacional de Agricultura](https://www.sna.agr.br/campanha-prato-limpo). Acesso em: 17 fev. 2025._
 
-**[1.5]** - _BRASIL DE FATO MG. **Conheça 9 projetos em Belo Horizonte e na região metropolitana para ajudar neste Natal**. Disponível em: [Brasil de Fato MG](https://www.brasildefatomg.com.br/2022/12/16/conheca-9-projetos-em-belo-horizonte-e-na-regiao-metropolitana-para-ajudar-neste-natal). Acesso em: 17 fev. 2025._
+**[1.5]** _BRASIL DE FATO MG. **Conheça 9 projetos em Belo Horizonte e na região metropolitana para ajudar neste Natal**. Disponível em: [Brasil de Fato MG](https://www.brasildefatomg.com.br/2022/12/16/conheca-9-projetos-em-belo-horizonte-e-na-regiao-metropolitana-para-ajudar-neste-natal). Acesso em: 17 fev. 2025._
 
-**[1.6]** - _CONTÁBEIS. **Empresas do setor privado são fundamentais na sobrevivência de ONGs e projetos sociais**. Disponível em: [Contábeis](https://www.contabeis.com.br/noticias/61869/empresas-do-setor-privado-sao-fundamentais-na-sobrevivencia-de-ongs-e-projetos-sociais/). Acesso em: 17 fev. 2025._
+**[1.6]** _CONTÁBEIS. **Empresas do setor privado são fundamentais na sobrevivência de ONGs e projetos sociais**. Disponível em: [Contábeis](https://www.contabeis.com.br/noticias/61869/empresas-do-setor-privado-sao-fundamentais-na-sobrevivencia-de-ongs-e-projetos-sociais/). Acesso em: 17 fev. 2025._
 
-**[1.7]** - _ECONOMATO. **Desafios na gestão de ONGs**. Disponível em: [Economato](https://economato.com.br/desafios-na-gestao-de-ongs/). Acesso em: 17 fev. 2025._
+**[1.7]** _ECONOMATO. **Desafios na gestão de ONGs**. Disponível em: [Economato](https://economato.com.br/desafios-na-gestao-de-ongs/). Acesso em: 17 fev. 2025._
 
-**[1.8]** - _IDIS. **Os resultados da pesquisa Doação Brasil 2022 sob a ótica da cultura de doação**. Disponível em: [IDIS](https://www.idis.org.br/os-resultados-da-pesquisa-doacao-brasil-2022-sob-a-otica-da-cultura-de-doacao/). Acesso em: 17 fev. 2025._
+**[1.8]** _IDIS. **Os resultados da pesquisa Doação Brasil 2022 sob a ótica da cultura de doação**. Disponível em: [IDIS](https://www.idis.org.br/os-resultados-da-pesquisa-doacao-brasil-2022-sob-a-otica-da-cultura-de-doacao/). Acesso em: 17 fev. 2025._
 
-**[1.9]** - _INSTITUTO LIVRES. **Benefícios para empresas que fazem doações para projetos sociais**. Disponível em: [Instituto Livres](https://institutolivres.org.br/beneficios-para-empresas-que-fazem-doacoes-para-projetos-sociais/). Acesso em: 17 fev. 2025._
+**[1.9]** _INSTITUTO LIVRES. **Benefícios para empresas que fazem doações para projetos sociais**. Disponível em: [Instituto Livres](https://institutolivres.org.br/beneficios-para-empresas-que-fazem-doacoes-para-projetos-sociais/). Acesso em: 17 fev. 2025._

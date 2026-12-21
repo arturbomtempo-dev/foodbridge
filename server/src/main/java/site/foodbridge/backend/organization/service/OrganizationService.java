@@ -44,7 +44,7 @@ public class OrganizationService {
 
         Organization savedOrganization = fileStorageService.discardOnFailure(
                 logoPath, () -> organizationRepository.saveAndFlush(organization));
-        emailService.send(savedOrganization.getEmail(), "Cadastro realizado com sucesso - FoodBridge",
+        emailService.send(savedOrganization.getEmail(), "Cadastro realizado com sucesso | FoodBridge",
                 welcomeEmail(savedOrganization));
         return OrganizationResponseDTO.from(savedOrganization);
     }
@@ -115,7 +115,7 @@ public class OrganizationService {
         organizationRepository.flush();
 
         fileStorageService.delete(organization.getLogoPath());
-        emailService.send(organization.getEmail(), "Conta excluída com sucesso - FoodBridge",
+        emailService.send(organization.getEmail(), "Conta excluída com sucesso | FoodBridge",
                 accountRemovedEmail(organization));
     }
 

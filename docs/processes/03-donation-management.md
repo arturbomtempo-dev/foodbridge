@@ -58,9 +58,9 @@ Segue abaixo o modelo BPMN desse processo:
 | Endereço                | Caixa de Texto | Não editável   |                   |
 | Imagem da doação        | Imagem         | Não editável   |                   |
 
-| **Comandos**     | **Destino**                                                      | **Tipo** |
-| ---------------- | ---------------------------------------------------------------- | -------- |
-| Solicitar Doação | Página do anúncio da doação - Mensagem de sucesso da solicitação | Botão    |
+| **Comandos**     | **Destino**                                                         | **Tipo** |
+| ---------------- | ------------------------------------------------------------------- | -------- |
+| Solicitar Doação | Página do anúncio da doação, com mensagem de sucesso da solicitação | Botão    |
 
 **Consultar minhas solicitações**
 
@@ -102,10 +102,10 @@ Segue abaixo o modelo BPMN desse processo:
 | Data da solicitação | Caixa de Texto | Não editável   |                   |
 | Imagem da doação    | Imagem         | Não editável   |                   |
 
-| **Comandos** | **Destino**                                                                                    | **Tipo** |
-| ------------ | ---------------------------------------------------------------------------------------------- | -------- |
-| Aceitar      | Tela de gerenciamento de solicitações recebidas - Mensagem de sucesso de aceite de solicitação | Botão    |
-| Negar        | Tela de gerenciamento de solicitações recebidas                                                | Botão    |
+| **Comandos** | **Destino**                                                                                       | **Tipo** |
+| ------------ | ------------------------------------------------------------------------------------------------- | -------- |
+| Aceitar      | Tela de gerenciamento de solicitações recebidas, com mensagem de sucesso de aceite de solicitação | Botão    |
+| Negar        | Tela de gerenciamento de solicitações recebidas                                                   | Botão    |
 
 **Cadastrar doação**
 
@@ -119,9 +119,9 @@ Segue abaixo o modelo BPMN desse processo:
 | Quantidade de itens | Caixa de Texto    | Valor numérico maior ou igual a 1 |                   |
 | Selecione imagem    | Seleção de imagem | Formato de imagem                 |                   |
 
-| **Comandos** | **Destino**                                        | **Tipo** |
-| ------------ | -------------------------------------------------- | -------- |
-| Cadastrar    | Página de cadastro de doação - Mensagem de sucesso | Botão    |
+| **Comandos** | **Destino**                                           | **Tipo** |
+| ------------ | ----------------------------------------------------- | -------- |
+| Cadastrar    | Página de cadastro de doação, com mensagem de sucesso | Botão    |
 
 **Gerenciamento de doações cadastradas**
 
@@ -143,10 +143,10 @@ Segue abaixo o modelo BPMN desse processo:
 
 ![Tela de excluir anúncio da doação](../images/wireframes/03-donation-management/delete-donation-popup.png 'Tela de excluir anúncio da doação')
 
-| **Comandos**        | **Destino**                                                                     | **Tipo** |
-| ------------------- | ------------------------------------------------------------------------------- | -------- |
-| Sim, excluir doação | Página de gerenciamento de doações cadastradas - Mensagem de sucesso da deleção | Botão    |
-| Não                 | Página de gerenciamento de doações cadastradas                                  | Botão    |
+| **Comandos**        | **Destino**                                                                        | **Tipo** |
+| ------------------- | ---------------------------------------------------------------------------------- | -------- |
+| Sim, excluir doação | Página de gerenciamento de doações cadastradas, com mensagem de sucesso da deleção | Botão    |
+| Não                 | Página de gerenciamento de doações cadastradas                                     | Botão    |
 
 **Editar anúncio da doação**
 
@@ -166,7 +166,7 @@ Segue abaixo o modelo BPMN desse processo:
 | Endereço                | Caixa de Texto   | Não editável                      |                   |
 | Seleção de imagem       | Upload de imagem | Formato de imagem                 |                   |
 
-| **Comandos** | **Destino**                                            | **Tipo** |
-| ------------ | ------------------------------------------------------ | -------- |
-| Atualizar    | Tela de editar anúncio da doação - Mensagem de sucesso | Botão    |
-| Cancelar     | Página de gerenciamento de doações cadastradas         | Botão    |
+| **Comandos** | **Destino**                                               | **Tipo** |
+| ------------ | --------------------------------------------------------- | -------- |
+| Atualizar    | Tela de editar anúncio da doação, com mensagem de sucesso | Botão    |
+| Cancelar     | Página de gerenciamento de doações cadastradas            | Botão    |

@@ -45,10 +45,10 @@ Segue abaixo o modelo BPMN desse processo:
 | Senha                        | Caixa de Texto   | Mínimo de 8 caracteres, deve conter pelo menos uma letra, um número e um caractere especial |
 | Confirmar Senha              | Caixa de Texto   | Deve ser igual à senha                                                                      |                   |
 
-| **Comandos** | **Destino**                              | **Tipo** |
-| ------------ | ---------------------------------------- | -------- |
-| Cadastrar    | Página de cadastro - Mensagem de Sucesso | Botão    |
-| Fazer login  | Página de login                          | Link     |
+| **Comandos** | **Destino**                                 | **Tipo** |
+| ------------ | ------------------------------------------- | -------- |
+| Cadastrar    | Página de cadastro, com mensagem de sucesso | Botão    |
+| Fazer login  | Página de login                             | Link     |
 
 **Consultar doador**
 
@@ -93,9 +93,9 @@ Segue abaixo o modelo BPMN desse processo:
 | Senha                        | Caixa de Texto   | Mínimo de 8 caracteres, deve conter pelo menos uma letra, um número e um caractere especial |                   |
 | Confirmar Senha              | Caixa de Texto   | Deve ser igual à senha                                                                      |                   |
 
-| **Comandos** | **Destino**                                           | **Tipo** |
-| ------------ | ----------------------------------------------------- | -------- |
-| Atualizar    | Página de edição de informações - Mensagem de Sucesso | Botão    |
+| **Comandos** | **Destino**                                              | **Tipo** |
+| ------------ | -------------------------------------------------------- | -------- |
+| Atualizar    | Página de edição de informações, com mensagem de sucesso | Botão    |
 
 **Exibir estatísticas atualizadas**
 

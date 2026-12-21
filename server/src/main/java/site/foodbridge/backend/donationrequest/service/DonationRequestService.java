@@ -54,7 +54,7 @@ public class DonationRequestService {
         request.setRequestedAt(LocalDateTime.now());
 
         DonationRequest savedRequest = donationRequestRepository.save(request);
-        emailService.send(organization.getEmail(), "Solicitação de Doação Enviada - FoodBridge",
+        emailService.send(organization.getEmail(), "Solicitação de Doação Enviada | FoodBridge",
                 requestSentEmail(organization, donation));
         return DonationRequestResponseDTO.from(savedRequest);
     }

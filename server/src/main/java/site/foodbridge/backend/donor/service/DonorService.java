@@ -101,7 +101,7 @@ public class DonorService {
 
         donations.forEach(donation -> fileStorageService.delete(donation.getImagePath()));
         fileStorageService.delete(donor.getLogoPath());
-        emailService.send(donor.getEmail(), "Conta Removida - FoodBridge", accountRemovedEmail(donor));
+        emailService.send(donor.getEmail(), "Conta Removida | FoodBridge", accountRemovedEmail(donor));
     }
 
     public Donor getEntity(UUID id) {
