@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it using the metadata from this file.
+type: software
+title: "FoodBridge: Food Donation Platform"
+abstract: >-
+  FoodBridge is a web platform that connects establishments with surplus food to social
+  organizations. Donors publish the food still fit for consumption, organizations request the
+  donations they need, donors accept or deny each request, and organizations rate the donors,
+  which builds a public reputation and feeds the donors' impact statistics. It is built with a
+  static HTML, CSS and JavaScript client and a Spring Boot REST API on top of PostgreSQL.
+authors:
+  - given-names: Artur
+    family-names: Bomtempo Colen
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: Beatriz
+    family-names: Camila Martins Silva
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: Eduarda
+    family-names: Vieira Gonçalves
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: Eric
+    family-names: Gregório Leal
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: Giuliano
+    family-names: Libanio Beghini Percope
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: João Victor
+    family-names: Pinheiro de Vasconcelos
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: Laura
+    family-names: Campos Pontara Lopes
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: Eveline
+    family-names: Alonso Veloso
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+  - given-names: Juliana
+    family-names: Amaral Baroni de Carvalho
+    affiliation: Pontifícia Universidade Católica de Minas Gerais
+keywords:
+  - food donation
+  - food waste
+  - food security
+  - social organizations
+  - solidarity
+  - business process modeling
+  - Spring Boot
+  - Bootstrap
+repository-code: https://github.com/arturbomtempo-dev/food-bridge
+license: MIT
+version: 1.0.0
+date-released: 2025-06-25

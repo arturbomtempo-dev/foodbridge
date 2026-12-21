@@ -63,6 +63,7 @@ The system is a monorepo with a **static front-end** (HTML, CSS, JavaScript and 
 
 - **Project documentation:** [documentation directory](./docs/README.md), with the business process modeling (BPMN), the data model, the performance indicators and the user interface of every process.
 - **API guide:** [`server/README.md`](./server/README.md), with the local setup and the environment variables of the API.
+- **Citation:** [`CITATION.cff`](./CITATION.cff), with the metadata to cite this software.
 
 ---
 
@@ -260,6 +261,8 @@ docker run -p 8080:8080 -e DB_URL=... -e JWT_SECRET=... food-bridge-api
 
 ```
 .
+├── CITATION.cff                     # Metadata to cite this software
+├── LICENSE.md                       # MIT license for the source code
 ├── docs/                            # Business processes, diagrams, interface specifications and the CC BY 4.0 license
 │
 ├── client/                          # Front-end (HTML, CSS and JavaScript)
