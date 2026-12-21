@@ -9,15 +9,9 @@ function showEvaluationNotice(message) {
     evaluationContainer.replaceChildren(notice);
 }
 
-function renderCauseChart(percentagesByCause) {
-    const labels = [];
-    const percentages = [];
-
-    percentagesByCause.forEach((causeEntry) => {
-        const [cause, percentage] = Object.entries(causeEntry)[0];
-        labels.push(cause);
-        percentages.push(percentage.toFixed(2));
-    });
+function renderCauseChart(causePercentages) {
+    const labels = causePercentages.map((entry) => formatCause(entry.cause));
+    const percentages = causePercentages.map((entry) => entry.percentage.toFixed(2));
 
     new Chart(document.getElementById('bar-chart'), {
         type: 'bar',
@@ -60,7 +54,7 @@ async function loadDonorName() {
 
     try {
         const donor = await fetchDonor(donorId);
-        title.textContent = `Estatísticas: ${donor.nomeEmpresa}`;
+        title.textContent = `Estatísticas: ${donor.companyName}`;
     } catch (error) {
         console.error('Failed to load donor:', error);
         title.textContent = 'Estatísticas: nome não encontrado';
@@ -72,11 +66,11 @@ async function loadMetrics() {
     const totalElement = document.getElementById('benefited-organizations');
 
     try {
-        const metrics = await fetchJson(`/doadores/${donorId}/metricas`);
+        const metrics = await fetchJson(`/donors/${donorId}/metrics`);
 
-        averageElement.textContent = metrics.taxaSatisfacao.toFixed(1).replace('.', ',');
-        totalElement.textContent = metrics.totalOrganizacoesBeneficiadas;
-        renderCauseChart(metrics.porcentagemDoacoesPorCausa);
+        averageElement.textContent = metrics.satisfactionRate.toFixed(1).replace('.', ',');
+        totalElement.textContent = metrics.benefitedOrganizations;
+        renderCauseChart(metrics.causePercentages);
     } catch (error) {
         console.error('Failed to load metrics:', error);
         averageElement.textContent = '-';
@@ -103,10 +97,9 @@ function createEvaluationElement(organizationName, feedback) {
 
 async function loadEvaluations() {
     try {
-        const evaluations = await fetchJson('/avaliacoes');
+        const evaluations = await fetchJson(`/evaluations/donor/${donorId}`);
         const donorEvaluations = evaluations.filter(
-            (evaluation) =>
-                evaluation.idDoador === donorId && evaluation.feedback && evaluation.feedback.trim()
+            (evaluation) => evaluation.feedback && evaluation.feedback.trim()
         );
 
         if (donorEvaluations.length === 0) {
@@ -114,18 +107,11 @@ async function loadEvaluations() {
             return;
         }
 
-        evaluationContainer.replaceChildren();
-
-        for (const evaluation of donorEvaluations) {
-            try {
-                const organization = await fetchOrganization(evaluation.idOrganizacao);
-                evaluationContainer.appendChild(
-                    createEvaluationElement(organization.nomeOrganizacao, evaluation.feedback)
-                );
-            } catch (error) {
-                console.error('Failed to load evaluation organization:', error);
-            }
-        }
+        evaluationContainer.replaceChildren(
+            ...donorEvaluations.map((evaluation) =>
+                createEvaluationElement(evaluation.organizationName, evaluation.feedback)
+            )
+        );
     } catch (error) {
         console.error('Failed to load evaluations:', error);
         showEvaluationNotice('Não foi possível carregar as avaliações no momento.');
