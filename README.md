@@ -44,7 +44,6 @@ The system is a monorepo with a **static front-end** (HTML, CSS, JavaScript and 
     - [Environment Variables](#-environment-variables)
     - [Database](#-database)
     - [Running the Application](#-running-the-application)
-- [Deployment](#-deployment)
 - [Project Structure](#-project-structure)
 - [Demo](#-demo)
 - [Tests](#-tests)
@@ -235,25 +234,6 @@ The API is available at [http://localhost:8080](http://localhost:8080).
 **Front-end**
 
 Open the `client` folder in Visual Studio Code, right-click `index.html` and choose **Open with Live Server**. The front-end is available at [http://127.0.0.1:5500](http://127.0.0.1:5500).
-
----
-
-## 🚀 Deployment
-
-| Layer         | Option                          | Details                                                                                                                                               |
-| ------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Front-end** | Any static host, such as Vercel | The `client` folder is served as it is, with `API_BASE_URL` in `client/assets/js/shared/api.js` pointing to the production API.                       |
-| **API**       | Any container host              | `./mvnw package` generates `target/food-bridge.jar`, and the `server/Dockerfile` builds an image that runs it on port `8080` with Eclipse Temurin 21. |
-| **Database**  | Any managed PostgreSQL          | Connected to the API through `DB_URL`, `DB_USERNAME` and `DB_PASSWORD`.                                                                               |
-
-In production, set `JWT_SECRET` to a strong secret, `CORS_ALLOWED_ORIGINS` to the address of the front-end and `UPLOAD_DIR` to a persistent folder, so the uploaded images survive restarts:
-
-```bash
-cd server
-./mvnw package
-docker build -t food-bridge-api .
-docker run -p 8080:8080 -e DB_URL=... -e JWT_SECRET=... food-bridge-api
-```
 
 ---
 
