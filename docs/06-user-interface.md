@@ -2,7 +2,7 @@
 
 # 6. Interface do sistema
 
-Esta seção apresenta uma visão geral das principais interfaces da plataforma FoodBridge, destacando como se dá a interação dos usuários com o sistema. São exibidas telas de todas as funcionalidades, como login, cadastro, gerenciamento de doações, avaliações e painéis personalizados para doadores e organizações. Cada tela é acompanhada de uma breve descrição sobre sua finalidade e funcionamento.
+Este capítulo apresenta uma visão geral das principais interfaces da plataforma FoodBridge, destacando como se dá a interação dos usuários com o sistema. São exibidas telas de todas as funcionalidades, como login, cadastro, gerenciamento de doações, avaliações e painéis personalizados para doadores e organizações. Cada tela é acompanhada de uma breve descrição sobre sua finalidade e funcionamento.
 
 ## 6.1. Tela principal do sistema
 
@@ -42,13 +42,13 @@ Esta tela permite que doadores existentes se autentiquem e acessem suas contas d
 
 ### 6.2.2. Cadastro de Doador
 
-A tela "Cadastrar Doador" permite que novos doadores criem uma conta na plataforma FoodBridge para terem acesso caso já não tenham uma conta existente, o que é requisito para acessar as outras telas. Os usuários precisam preencher diversos detalhes, como nome da empresa, nome do responsável, CNPJ, telefone, endereço, e-mail e definir uma senha. Esta tela suporta diretamente a atividade "Cadastrar doador" no fluxo do processo, integrando novos doadores ao sistema.
+A tela "Cadastrar Doador" permite que novos doadores criem uma conta na plataforma FoodBridge, requisito para acessar as demais telas da área do doador. O usuário informa o nome da empresa, o CNPJ, o telefone, o nome do responsável, o e-mail, o logotipo da empresa, o endereço e uma senha. Esta tela suporta diretamente a atividade "Cadastrar doador" no fluxo do processo, integrando novos doadores ao sistema.
 
 ![Tela de cadastrar doador](images/screenshots/01-donor-management/donor-sign-up.jpg 'Tela de cadastrar doador')
 
 ### 6.2.3. Consultar dados do Doador
 
-A tela "Consultar Doador" é onde um doador pode visualizar seus detalhes registrados. Ela exibe vários campos como nome, endereço, informações de contato e e-mail. Há um botão "Editar", indicando que o usuário pode prosseguir para modificar suas informações. Esta tela é o resultado direto da atividade "Consultar doador" no processo, fornecendo uma visão geral do perfil do doador. Um botão "Excluir Conta" também está presente, que iniciaria o processo de exclusão da conta.
+A tela "Consultar Doador" é onde um doador pode visualizar seus detalhes registrados. Ela exibe vários campos como nome, endereço, informações de contato e e-mail. Há um botão "Editar", indicando que o usuário pode prosseguir para modificar suas informações. Esta tela é o resultado direto da atividade "Consultar doador" no processo, fornecendo uma visão geral do perfil do doador. Um botão "Excluir Conta" também está presente e inicia o processo de exclusão da conta.
 
 ![Tela de consultar doador](images/screenshots/01-donor-management/donor-profile.jpg 'Tela de consultar doador')
 
@@ -66,11 +66,11 @@ A tela "Estatísticas do Doador" apresenta um resumo do desempenho do doador na 
 
 ### 6.2.6. Exclusão de Doador
 
-A tela "Excluir Doador" faz parte do processo de exclusão de conta. Quando um doador opta por excluir sua conta, um pop-up de confirmação aparece, intitulado "Confirmação de exclusão". Este pop-up declara explicitamente que "você está prestes a excluir sua conta, esta ação é irreversível. Deseja continuar?". O usuário tem duas opções: "Sim, excluir conta" para prosseguir com a exclusão, ou "Cancelar" para abortar a ação. Este passo crucial garante a intenção do usuário antes da remoção permanente dos dados, correspondendo à atividade "Excluir doador".
+A tela "Excluir Doador" faz parte do processo de exclusão de conta. Quando um doador opta por excluir sua conta, um pop-up de confirmação aparece, intitulado "Confirmação de exclusão". Este pop-up informa: "Você está prestes a excluir sua conta. Esta ação é irreversível. Tem certeza de que deseja continuar?". O usuário tem duas opções: "Sim, excluir conta" para prosseguir com a exclusão, ou "Cancelar" para abortar a ação. Este passo crucial garante a intenção do usuário antes da remoção permanente dos dados, correspondendo à atividade "Excluir doador".
 
 ![Tela de excluir doador](images/screenshots/01-donor-management/delete-donor.jpg 'Tela de excluir doador')
 
-## 6.3. Telas do processo 2: Gerenciamento da Organização
+## 6.3. Telas do processo 2: Gerenciamento de Organização
 
 ### 6.3.1. Login
 
@@ -80,25 +80,25 @@ Esta tela permite que usuários existentes (doadores ou ONGs) se autentiquem e a
 
 ### 6.3.2. Cadastro de Organização
 
-A tela "Cadastrar ONG" permite que novas organizações criem uma conta na plataforma FoodBridge. Os usuários são obrigados a preencher diversos detalhes, como razão social, CNPJ, endereço, e-mail e definir uma senha. Além disso, a tela solicita o foco principal da organização, permitindo seleções como "Saúde e Bem Estar", "Combate à Desigualdade", "Direitos Humanos" ou "Outra". Esta tela suporta diretamente a atividade "Cadastrar organização" no fluxo do processo, integrando novas ONGs ao sistema.
+A tela "Cadastrar ONG" permite que novas organizações criem uma conta na plataforma FoodBridge. O usuário informa o nome da organização, o ano de fundação, o CNPJ, o nome do responsável, o telefone, o e-mail, o logotipo, o endereço e uma senha. Além disso, a tela solicita a causa principal da organização, permitindo seleções como "Saúde e Bem-Estar", "Combate à Desigualdade", "Direitos Humanos" ou "Outra". Esta tela suporta diretamente a atividade "Cadastrar organização" no fluxo do processo, integrando novas ONGs ao sistema.
 
 ![Tela de cadastro](images/screenshots/02-organization-management/organization-sign-up.png 'Tela de cadastro')
 
 ### 6.3.3. Consultar Dados da Organização
 
-Esta tela "Consultar Organização", com a organização "OrganizacaoFofa" , um nome fictício usado para demonstrações, é onde uma organização pode visualizar seus detalhes registrados. Ela exibe vários campos como nome, endereço, informações de contato e e-mail. Há um botão "Editar", indicando que o usuário pode prosseguir para modificar suas informações. Esta tela é o resultado direto da atividade "Consultar organização" no processo, fornecendo uma visão geral do perfil da organização. Um botão "Excluir Conta" também está presente, que iniciaria o processo de exclusão da conta.
+A tela "Consultar Organização", exibida com uma organização fictícia usada nas demonstrações, é onde uma organização pode visualizar seus detalhes registrados. Ela exibe vários campos como nome, endereço, informações de contato e e-mail. Há um botão "Editar", indicando que o usuário pode prosseguir para modificar suas informações. Esta tela é o resultado direto da atividade "Consultar organização" no processo, fornecendo uma visão geral do perfil da organização. Um botão "Excluir Conta" também está presente e inicia o processo de exclusão da conta.
 
 ![Tela de consultar organização](images/screenshots/02-organization-management/organization-profile.png 'Tela de consultar organização')
 
 ### 6.3.4. Editar Dados da Organização
 
-A tela "Editar Dados" facilita a modificação das informações cadastradas de uma organização. Ela preenche automaticamente os campos com os dados atuais, permitindo que o usuário atualize detalhes como o nome da organização, CNPJ, informações de contato, endereço e senha. Assim como na tela de cadastro, ela também inclui opções para selecionar o foco principal da organização. Após fazer as alterações, o usuário pode clicar em "Atualizar" para salvar as modificações. Esta tela corresponde diretamente à atividade "Editar dados da organização", permitindo que as organizações mantenham seus perfis atualizados.
+A tela "Editar Dados" facilita a modificação das informações cadastradas de uma organização. Ela preenche automaticamente os campos com os dados atuais, permitindo que o usuário atualize detalhes como o nome da organização, CNPJ, informações de contato, endereço e senha. Assim como na tela de cadastro, ela também inclui as opções para selecionar a causa principal da organização. Após fazer as alterações, o usuário pode clicar em "Atualizar" para salvar as modificações. Esta tela corresponde diretamente à atividade "Editar dados da organização", permitindo que as organizações mantenham seus perfis atualizados.
 
 ![Tela de editar organização](images/screenshots/02-organization-management/organization-edit-profile.png 'Tela de editar organização')
 
 ### 6.3.5. Exclusão de Organização
 
-Esta tela faz parte do processo de exclusão de conta. Quando uma organização opta por excluir sua conta, um pop-up de confirmação aparece, intitulado "Confirmação de exclusão". Este pop-up declara explicitamente que "você está prestes a excluir sua conta, esta ação é irreversível. Deseja continuar?". O usuário tem duas opções: "Sim, excluir conta" para prosseguir com a exclusão, ou "Cancelar" para abortar a ação. Este passo crucial garante a intenção do usuário antes da remoção permanente dos dados, correspondendo à atividade "Excluir organização".
+Esta tela faz parte do processo de exclusão de conta. Quando uma organização opta por excluir sua conta, um pop-up de confirmação aparece, intitulado "Confirmação de exclusão". Este pop-up informa: "Você está prestes a excluir sua conta. Esta ação é irreversível. Tem certeza de que deseja continuar?". O usuário tem duas opções: "Sim, excluir conta" para prosseguir com a exclusão, ou "Cancelar" para abortar a ação. Este passo crucial garante a intenção do usuário antes da remoção permanente dos dados, correspondendo à atividade "Excluir organização".
 
 ![Tela de excluir organização](images/screenshots/02-organization-management/delete-organization.png 'Tela de excluir organização')
 
@@ -106,7 +106,7 @@ Esta tela faz parte do processo de exclusão de conta. Quando uma organização 
 
 ### 6.4.1. Login
 
-Esta tela permite que usuários existentes (doadores ou ONGs) se autentiquem e acessem suas contas dentro do sistema FoodBridge. O usuário pode selecionar seu tipo de login (Doador ou ONG), inserir seu e-mail e senha, e então prosseguir para o login clicando no botão "Entrar". Há também uma opção para recuperar uma senha esquecida. Esta tela é o ponto de entrada inicial para organizações registradas interagirem com o sistema.
+Esta tela permite que usuários existentes (doadores ou ONGs) se autentiquem e acessem suas contas dentro do sistema FoodBridge. O usuário pode selecionar seu tipo de login (Doador ou ONG), inserir seu e-mail e senha, e então prosseguir para o login clicando no botão "Entrar". Há também uma opção para recuperar uma senha esquecida. Esta tela é o ponto de entrada inicial para doadores e organizações registrados interagirem com o sistema.
 
 ![Tela de login](images/screenshots/01-donor-management/login.png 'Tela de login')
 
@@ -124,7 +124,7 @@ Nesta tela, o doador visualiza todas as doações cadastradas por ele, podendo g
 
 ### 6.4.4. Anúncio de Doação
 
-A tela exibe todos os detalhes de uma doação específica, incluindo imagem, quantidade, datas e informações do doador. Tanto doadores quanto organizações podem acessar esta página. Para organizações, é possível solicitar a doação diretamente por meio do botão de solicitar.
+A tela exibe todos os detalhes de uma doação específica, incluindo imagem, quantidade, datas e informações do doador. Tanto doadores quanto organizações podem acessar esta página. Para organizações, é possível solicitar a doação diretamente pelo botão "Solicitar Doação".
 
 ![Detalhes da Doação](images/screenshots/03-donation-management/donation-details.png 'Detalhes da Doação')
 
@@ -136,7 +136,7 @@ Esta tela permite ao doador editar os dados de uma doação já cadastrada, como
 
 ### 6.4.6. Exclusão de Doação
 
-Ao optar por excluir uma doação, o doador é direcionado para esta tela de confirmação. A interface destaca que a ação é irreversível, solicitando confirmação antes de remover definitivamente o anúncio do sistema.
+Ao optar por excluir uma doação, o doador visualiza este pop-up de confirmação. A interface destaca que a ação é irreversível, solicitando confirmação antes de remover definitivamente o anúncio do sistema.
 
 ![Excluir Doação](images/screenshots/03-donation-management/delete-donation.png 'Excluir Doação')
 
@@ -148,7 +148,7 @@ Esta tela apresenta ao doador as solicitações recebidas por suas doações, li
 
 ### 6.4.8. Doações Disponíveis
 
-A organização visualiza nesta tela todas as doações disponíveis para solicitação, com informações resumidas sobre cada item, como nome, doador e quantidade. A interface facilita a busca e seleção de doações de interesse.
+A organização visualiza nesta tela todas as doações disponíveis para solicitação, com informações resumidas sobre cada item, como nome, doador e quantidade. Ao clicar em um card, a organização acessa o anúncio completo da doação.
 
 ![Doações Disponíveis](images/screenshots/03-donation-management/available-donations.png 'Doações Disponíveis')
 
@@ -160,7 +160,7 @@ Esta tela exibe à organização todas as solicitações de doação realizadas,
 
 ### 6.4.10. Confirmação de Cancelamento de Solicitação
 
-Ao tentar cancelar uma solicitação de doação, a organização é apresentada a esta tela de confirmação, que reforça a necessidade de confirmação antes de efetivar o cancelamento, prevenindo ações acidentais.
+Ao cancelar uma solicitação de doação, a organização visualiza este pop-up, que exige uma confirmação antes de efetivar o cancelamento e previne ações acidentais.
 
 ![Confirmação de Cancelamento de Solicitação](images/screenshots/03-donation-management/cancel-request-confirmation.png 'Confirmação de Cancelamento de Solicitação')
 
@@ -168,12 +168,12 @@ Ao tentar cancelar uma solicitação de doação, a organização é apresentada
 
 ### 6.5.1. Solicitações de Doação Enviadas
 
-Esta tela exibe à organização uma lista de doações vinculadas à sua conta, com informações relevantes sobre cada item, como nome do produto, estabelecimento doador, status da solicitação (por exemplo, Aceita ou Em análise) e quantidade disponibilizada. A interface permite a visualização e o gerenciamento das solicitações realizadas, por meio de botões como “Ver Detalhes”, “Cancelar” ou “Avaliar”, este último habilitado apenas para doações aceitas.
+Esta tela exibe à organização uma lista de doações vinculadas à sua conta, com informações relevantes sobre cada item, como nome do produto, estabelecimento doador, status da solicitação (por exemplo, Aceita ou Em análise) e quantidade disponibilizada. A interface permite a visualização e o gerenciamento das solicitações realizadas, por meio dos botões "Ver Detalhes", "Cancelar" e "Avaliar", este último habilitado apenas para doações aceitas.
 
 ![Tela de consultar solicitações de doação](images/screenshots/04-donation-evaluation/organization-donation-requests.png 'Tela de consultar solicitações de doação')
 
 ### 6.5.2. Avaliação de Doação
 
-Esta tela permite que a organização avalie uma doação recebida, atribuindo uma nota de 1 a 5 estrelas e redigindo um comentário textual sobre a experiência. A interface é objetiva e direta, incentivando o feedback qualitativo por meio de um campo de texto, além de coletar a data da avaliação e o nome do doador.
+Esta tela permite que a organização avalie uma doação recebida, atribuindo uma nota de 1 a 5 estrelas e redigindo um comentário textual sobre a experiência. A interface é objetiva e direta, incentivando o feedback qualitativo por meio de um campo de texto, além de exibir a data da avaliação e o nome do doador.
 
 ![Tela de avaliar doação](images/screenshots/04-donation-evaluation/evaluate-donation.png 'Tela de avaliar doação')

@@ -2,11 +2,11 @@
 
 # 3.3.3. Processo 3: Gerenciamento de Doação
 
-O Processo Gerenciamento de Doação refere-se ao controle e acompanhamento das doações dentro da plataforma. Os doadores poderão cadastrar anúncios detalhando os itens que desejam doar, além de editar ou excluir esses anúncios conforme necessário. Paralelamente, as ONGs terão acesso aos anúncios disponíveis e poderão demonstrar interesse enviando solicitações diretamente ao doador. O doador, por sua vez, terá a opção de aceitar ou recusar as solicitações recebidas. Esse processo garante que as doações sejam organizadas de forma eficiente, facilitando a conexão entre doadores e ONGs e promovendo uma distribuição transparente e acessível dos recursos.
+O processo de Gerenciamento de Doação refere-se ao controle e acompanhamento das doações dentro da plataforma. Os doadores cadastram anúncios detalhando os itens que desejam doar, além de editá-los ou excluí-los conforme necessário. Paralelamente, as ONGs acessam os anúncios disponíveis e demonstram interesse enviando solicitações diretamente ao doador. O doador, por sua vez, pode aceitar ou recusar as solicitações recebidas. Esse processo garante que as doações sejam organizadas de forma eficiente, facilitando a conexão entre doadores e ONGs e promovendo uma distribuição transparente e acessível dos recursos.
 
 Segue abaixo o modelo BPMN desse processo:
 
-![Modelo BPMN do processo de gerenciamento de doação](../diagrams/bpmn/03-donation-management.png 'Modelo BPMN do processo de gerenciamento de doação.')
+![Modelo BPMN do processo de gerenciamento de doação](../diagrams/bpmn/03-donation-management.png 'Modelo BPMN do processo de gerenciamento de doação')
 
 ## Detalhamento das atividades
 
@@ -14,17 +14,16 @@ Segue abaixo o modelo BPMN desse processo:
 
 ![Tela de login](../images/wireframes/01-donor-management/login.png 'Tela de login')
 
-| **Campo**               | **Tipo**         | **Restrições**         | **Valor default** |
-| ----------------------- | ---------------- | ---------------------- | ----------------- |
-| Escolha o tipo de login | Seletor de opção | Obrigatório            |                   |
-| E-mail                  | Caixa de Texto   | Formato de e-mail      |                   |
-| Senha                   | Caixa de Texto   | Mínimo de 8 caracteres |                   |
+| **Campo**               | **Tipo**         | **Restrições**    | **Valor default** |
+| ----------------------- | ---------------- | ----------------- | ----------------- |
+| Escolha o tipo de login | Seletor de opção | Obrigatório       |                   |
+| E-mail                  | Caixa de texto   | Formato de e-mail |                   |
+| Senha                   | Caixa de texto   | Obrigatório       |                   |
 
-| **Comandos**        | **Destino**                    | **Tipo** |
-| ------------------- | ------------------------------ | -------- |
-| Entrar              | Página de consultar ONG        | Botão    |
-| Esqueci minha senha | Página de redefinição de senha | Link     |
-| Fazer cadastro      | Página de cadastro             | Link     |
+| **Comandos**        | **Destino**                       | **Tipo** |
+| ------------------- | --------------------------------- | -------- |
+| Entrar              | Página de consultar doador ou ONG | Botão    |
+| Esqueci minha senha | Página de redefinição de senha    | Link     |
 
 **Visualizar doações disponíveis**
 
@@ -32,14 +31,14 @@ Segue abaixo o modelo BPMN desse processo:
 
 | **Campo**               | **Tipo**       | **Restrições** | **Valor default** |
 | ----------------------- | -------------- | -------------- | ----------------- |
-| Nome da doação          | Caixa de Texto | Não editável   |                   |
-| Nome da empresa doadora | Caixa de Texto | Não editável   |                   |
-| Quantidade              | Caixa de Texto | Não editável   |                   |
+| Nome da doação          | Caixa de texto | Não editável   |                   |
+| Nome da empresa doadora | Caixa de texto | Não editável   |                   |
+| Quantidade              | Caixa de texto | Não editável   |                   |
 | Imagem da doação        | Imagem         | Não editável   |                   |
 
-| **Comandos**  | **Destino**                 | **Tipo** |
-| ------------- | --------------------------- | -------- |
-| Click no card | Página do anúncio da doação | Link     |
+| **Comandos**   | **Destino**                 | **Tipo** |
+| -------------- | --------------------------- | -------- |
+| Clique no card | Página do anúncio da doação | Link     |
 
 **Ver anúncio da doação**
 
@@ -47,15 +46,15 @@ Segue abaixo o modelo BPMN desse processo:
 
 | **Campo**               | **Tipo**       | **Restrições** | **Valor default** |
 | ----------------------- | -------------- | -------------- | ----------------- |
-| Nome da doação          | Caixa de Texto | Não editável   |                   |
-| Quantidade              | Caixa de Texto | Não editável   |
-| Data de Fabricação      | Caixa de Texto | Não editável   |
-| Data de Validade        | Caixa de Texto | Não editável   |                   |
-| Nome da empresa doadora | Caixa de Texto | Não editável   |                   |
-| Nome do responsável     | Caixa de Texto | Não editável   |                   |
-| Telefone                | Caixa de Texto | Não editável   |                   |
-| E-mail                  | Caixa de Texto | Não editável   |                   |
-| Endereço                | Caixa de Texto | Não editável   |                   |
+| Nome da doação          | Caixa de texto | Não editável   |                   |
+| Quantidade              | Caixa de texto | Não editável   |                   |
+| Data de fabricação      | Caixa de texto | Não editável   |                   |
+| Data de validade        | Caixa de texto | Não editável   |                   |
+| Nome da empresa doadora | Caixa de texto | Não editável   |                   |
+| Nome do responsável     | Caixa de texto | Não editável   |                   |
+| Telefone                | Caixa de texto | Não editável   |                   |
+| E-mail                  | Caixa de texto | Não editável   |                   |
+| Endereço                | Caixa de texto | Não editável   |                   |
 | Imagem da doação        | Imagem         | Não editável   |                   |
 
 | **Comandos**     | **Destino**                                                         | **Tipo** |
@@ -68,10 +67,10 @@ Segue abaixo o modelo BPMN desse processo:
 
 | **Campo**               | **Tipo**       | **Restrições** | **Valor default** |
 | ----------------------- | -------------- | -------------- | ----------------- |
-| Nome da doação          | Caixa de Texto | Não editável   |                   |
-| Status                  | Caixa de Texto | Não editável   |                   |
-| Nome da empresa doadora | Caixa de Texto | Não editável   |                   |
-| Quantidade              | Caixa de Texto | Não editável   |                   |
+| Nome da doação          | Caixa de texto | Não editável   |                   |
+| Status                  | Caixa de texto | Não editável   |                   |
+| Nome da empresa doadora | Caixa de texto | Não editável   |                   |
+| Quantidade              | Caixa de texto | Não editável   |                   |
 | Imagem da doação        | Imagem         | Não editável   |                   |
 
 | **Comandos** | **Destino**                                          | **Tipo** |
@@ -95,11 +94,11 @@ Segue abaixo o modelo BPMN desse processo:
 
 | **Campo**           | **Tipo**       | **Restrições** | **Valor default** |
 | ------------------- | -------------- | -------------- | ----------------- |
-| Nome da organização | Caixa de Texto | Não editável   |                   |
-| Telefone            | Caixa de Texto | Não editável   |                   |
-| Endereço            | Caixa de Texto | Não editável   |                   |
-| Status              | Caixa de Texto | Não editável   |                   |
-| Data da solicitação | Caixa de Texto | Não editável   |                   |
+| Nome da organização | Caixa de texto | Não editável   |                   |
+| Telefone            | Caixa de texto | Não editável   |                   |
+| Endereço            | Caixa de texto | Não editável   |                   |
+| Status              | Caixa de texto | Não editável   |                   |
+| Data da solicitação | Caixa de texto | Não editável   |                   |
 | Imagem da doação    | Imagem         | Não editável   |                   |
 
 | **Comandos** | **Destino**                                                                                       | **Tipo** |
@@ -111,13 +110,13 @@ Segue abaixo o modelo BPMN desse processo:
 
 ![Tela de cadastrar doação](../images/wireframes/03-donation-management/create-donation.png 'Tela de cadastrar doação')
 
-| **Campo**           | **Tipo**          | **Restrições**                    | **Valor default** |
-| ------------------- | ----------------- | --------------------------------- | ----------------- |
-| Título do anúncio   | Caixa de texto    | Mínimo 3 caracteres               |                   |
-| Data de fabricação  | Caixa de Texto    | Formato XX/XX/XXXX                |                   |
-| Data de validade    | Caixa de Texto    | Formato XX/XX/XXXX                |                   |
-| Quantidade de itens | Caixa de Texto    | Valor numérico maior ou igual a 1 |                   |
-| Selecione imagem    | Seleção de imagem | Formato de imagem                 |                   |
+| **Campo**           | **Tipo**         | **Restrições**                             | **Valor default** |
+| ------------------- | ---------------- | ------------------------------------------ | ----------------- |
+| Título do anúncio   | Caixa de texto   | Mínimo de 3 caracteres                     |                   |
+| Data de fabricação  | Caixa de texto   | Formato DD/MM/AAAA, ano a partir de 2010   |                   |
+| Data de validade    | Caixa de texto   | Formato DD/MM/AAAA, posterior à fabricação |                   |
+| Quantidade de itens | Numérico         | Valor numérico maior ou igual a 1          |                   |
+| Imagem da doação    | Upload de imagem | Obrigatório, formato de imagem             |                   |
 
 | **Comandos** | **Destino**                                           | **Tipo** |
 | ------------ | ----------------------------------------------------- | -------- |
@@ -130,7 +129,7 @@ Segue abaixo o modelo BPMN desse processo:
 | **Campo**        | **Tipo**       | **Restrições** | **Valor default** |
 | ---------------- | -------------- | -------------- | ----------------- |
 | Imagem da doação | Imagem         | Não editável   |                   |
-| Nome da doação   | Caixa de Texto | Não editável   |                   |
+| Nome da doação   | Caixa de texto | Não editável   |                   |
 | Quantidade       | Numérico       | Não editável   |                   |
 
 | **Comandos** | **Destino**                       | **Tipo** |
@@ -143,28 +142,27 @@ Segue abaixo o modelo BPMN desse processo:
 
 ![Tela de excluir anúncio da doação](../images/wireframes/03-donation-management/delete-donation-popup.png 'Tela de excluir anúncio da doação')
 
-| **Comandos**        | **Destino**                                                                        | **Tipo** |
-| ------------------- | ---------------------------------------------------------------------------------- | -------- |
-| Sim, excluir doação | Página de gerenciamento de doações cadastradas, com mensagem de sucesso da deleção | Botão    |
-| Não                 | Página de gerenciamento de doações cadastradas                                     | Botão    |
+| **Comandos** | **Destino**                                                                         | **Tipo** |
+| ------------ | ----------------------------------------------------------------------------------- | -------- |
+| Sim, excluir | Página de gerenciamento de doações cadastradas, com mensagem de sucesso da exclusão | Botão    |
+| Cancelar     | Página de gerenciamento de doações cadastradas                                      | Botão    |
 
 **Editar anúncio da doação**
 
 ![Tela de editar anúncio da doação](../images/wireframes/03-donation-management/edit-donation.png 'Tela de editar anúncio da doação')
 
-| **Campo**               | **Tipo**         | **Restrições**                    | **Valor default** |
-| ----------------------- | ---------------- | --------------------------------- | ----------------- |
-| Novo título do anúncio  | Caixa de texto   | Mínimo 3 caracteres               |                   |
-| Quantidade              | Caixa de Texto   | Valor numérico maior ou igual a 1 |
-| Imagem                  | Upload de Imagem | Formato de imagem                 |
-| Data de Fabricação      | Caixa de Texto   | Formato XX/XX/XXXX                |                   |
-| Data de Validade        | Caixa de Texto   | Formato XX/XX/XXXX                |                   |
-| Nome da empresa doadora | Caixa de Texto   | Não editável                      |                   |
-| Nome do responsável     | Caixa de Texto   | Não editável                      |                   |
-| Telefone                | Caixa de Texto   | Não editável                      |                   |
-| E-mail                  | Caixa de Texto   | Não editável                      |                   |
-| Endereço                | Caixa de Texto   | Não editável                      |                   |
-| Seleção de imagem       | Upload de imagem | Formato de imagem                 |                   |
+| **Campo**               | **Tipo**         | **Restrições**                             | **Valor default** |
+| ----------------------- | ---------------- | ------------------------------------------ | ----------------- |
+| Título do anúncio       | Caixa de texto   | Mínimo de 3 caracteres                     |                   |
+| Quantidade              | Caixa de texto   | Valor numérico maior ou igual a 1          |                   |
+| Data de fabricação      | Caixa de texto   | Formato DD/MM/AAAA, ano a partir de 2010   |                   |
+| Data de validade        | Caixa de texto   | Formato DD/MM/AAAA, posterior à fabricação |                   |
+| Nome da empresa doadora | Caixa de texto   | Não editável                               |                   |
+| Nome do responsável     | Caixa de texto   | Não editável                               |                   |
+| Telefone                | Caixa de texto   | Não editável                               |                   |
+| E-mail                  | Caixa de texto   | Não editável                               |                   |
+| Endereço                | Caixa de texto   | Não editável                               |                   |
+| Imagem da doação        | Upload de imagem | Opcional, formato de imagem                |                   |
 
 | **Comandos** | **Destino**                                               | **Tipo** |
 | ------------ | --------------------------------------------------------- | -------- |

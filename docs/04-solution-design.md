@@ -6,7 +6,7 @@
 
 O modelo de dados do projeto FoodBridge foi desenvolvido para gerenciar a relação entre doadores de alimentos e organizações não governamentais (ONGs) que recebem as doações e avaliam os doadores.
 
-# ![Modelo de dados](diagrams/data-model.png 'Modelo de Dados FoodBridge')
+![Modelo de dados](diagrams/data-model.png 'Modelo de dados do FoodBridge')
 
 ## 4.2. Tecnologias
 
@@ -17,12 +17,14 @@ Para o desenvolvimento da solução proposta, foram utilizadas diversas tecnolog
 | SGBD                   | PostgreSQL                               |
 | Front-end              | HTML, CSS, JavaScript                    |
 | Framework CSS          | Bootstrap                                |
-| Biblioteca JS          | jQuery, SweetAlert2, InputMask, Chart.js |
-| Back-end               | Java com Spring Boot                     |
-| IDE                    | IntelliJ / Visual Studio Code            |
-| Deploy (Front-end)     | Vercel                                   |
-| Virtualização e Deploy | Docker + Docker Compose                  |
-| Controle de Versão     | Git + GitHub                             |
+| Bibliotecas JavaScript | jQuery, SweetAlert2, Inputmask, Chart.js |
+| Back-end               | Java 21 com Spring Boot                  |
+| Persistência           | Spring Data JPA (Hibernate)              |
+| Segurança              | Spring Security e JWT                    |
+| Testes                 | JUnit 5, MockMvc e H2                    |
+| IDE                    | IntelliJ IDEA e Visual Studio Code       |
+| Virtualização          | Docker e Docker Compose                  |
+| Controle de versão     | Git e GitHub                             |
 | Tipografia             | Google Fonts                             |
 | Iconografia            | Font Awesome                             |
 | Prototipagem           | Figma                                    |

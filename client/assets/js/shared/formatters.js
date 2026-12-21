@@ -38,8 +38,8 @@ function formatAddress(company) {
 }
 
 const CAUSE_LABELS = {
-    HEALTH_AND_WELLBEING: 'Saúde e Bem Estar',
-    INEQUALITY: 'Combate a Desigualdade',
+    HEALTH_AND_WELLBEING: 'Saúde e Bem-Estar',
+    INEQUALITY: 'Combate à Desigualdade',
     HUMAN_RIGHTS: 'Direitos Humanos',
     OTHER: 'Outra',
 };

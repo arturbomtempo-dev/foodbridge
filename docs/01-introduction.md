@@ -14,7 +14,7 @@
 
 ---
 
-Professores:
+Professoras:
 
 **Eveline Alonso Veloso**
 
@@ -38,7 +38,7 @@ Com isso, a FoodBridge fortalece o elo entre doadores e instituições sociais, 
 
 # 1. Introdução
 
-Este documento apresenta o esboço e a documentação de um projeto para o desenvolvimento de uma plataforma digital que visa facilitar a doação de alimentos por estabelecimentos comerciais para ações sociais. O objetivo principal da plataforma é conectar esses estabelecimentos com organizações sociais, que redistribuem alimentos para comunidades em situação de vulnerabilidade. Embora a plataforma em si não esteja incluída neste documento, serão detalhados os conceitos, requisitos e processos que embasam o desenvolvimento da solução.
+Este documento apresenta a documentação do projeto FoodBridge, uma plataforma digital que facilita a doação de alimentos por estabelecimentos comerciais para ações sociais. O objetivo principal da plataforma é conectar esses estabelecimentos a organizações sociais, que redistribuem os alimentos para comunidades em situação de vulnerabilidade. Ao longo dos capítulos, são detalhados o contexto, os processos de negócio, a modelagem de dados, os indicadores de desempenho e as interfaces que compõem a solução.
 
 ## 1.1 Contextualização
 
@@ -58,7 +58,7 @@ Desenvolver uma aplicação para conectar estabelecimentos doadores de alimentos
 
 ### 1.3.1 Objetivos específicos
 
-Os objetivos específicos serão baseados nos quatro processos presentes na aplicação.
+Os objetivos específicos são baseados nos quatro processos da aplicação.
 
 #### 1.3.1.1 Gerenciamento de Doador
 
@@ -66,21 +66,21 @@ Desenvolver um sistema eficiente para o registro de estabelecimentos doadores, g
 
 #### 1.3.1.2 Gerenciamento de Organização
 
-Criar um mecanismo de inscrição para organizações sociais que receberão as doações, possibilitando a verificação de sua elegibilidade e a gestão de seus pedidos na plataforma.
+Criar um mecanismo de inscrição para organizações sociais que receberão as doações, possibilitando o registro de sua causa social principal e a gestão de suas solicitações na plataforma.
 
-#### 1.3.1.3 Gerenciamento da Doação
+#### 1.3.1.3 Gerenciamento de Doação
 
-Desenvolver um fluxo estruturado que permita ao doador oferecer alimentos, registrando a doação realizada e aguardando o aceite da organização social. O doador poderá, ainda, realizar novas contribuições conforme necessário, facilitando um processo contínuo de doações, conforme as necessidades das organizações.
+Desenvolver um fluxo estruturado que permita ao doador oferecer alimentos, que as organizações sociais podem solicitar, cabendo ao doador aceitar ou negar cada solicitação. O doador pode, ainda, cadastrar novas doações sempre que houver alimentos disponíveis, mantendo um processo contínuo de acordo com as necessidades das organizações.
 
 #### 1.3.1.4 Avaliação de Doação
 
-Implementar um sistema de avaliação dos doadores pelas organizações sociais após a doação, permitindo a atribuição de notas e feedback. Os relatórios exibirão a classificação de cada doador, auxiliando na análise de sua confiabilidade e qualidade do atendimento.
+Implementar um sistema de avaliação dos doadores pelas organizações sociais após a doação, permitindo a atribuição de notas e feedback. As estatísticas exibem a classificação de cada doador, auxiliando na análise de sua confiabilidade e da qualidade do atendimento.
 
 ## 1.4 Justificativas
 
-A insegurança alimentar é uma realidade alarmante no Brasil. Embora existam programas governamentais, eles nem sempre conseguem atender a toda a população necessitada. As ONGs desempenham um papel essencial ao complementar esses esforços, mas enfrentam desafios para se manterem operantes devido à escassez de recursos financeiros e à falta de doações regulares. [1.6]
+A insegurança alimentar é uma realidade alarmante no Brasil. Embora existam programas governamentais, eles nem sempre conseguem atender a toda a população necessitada. As ONGs desempenham um papel essencial ao complementar esses esforços, mas enfrentam desafios para se manterem operantes devido à escassez de recursos financeiros e à falta de doações regulares [1.6].
 
-Ao mesmo tempo, diversas empresas públicas e privadas demonstram interesse em contribuir com causas sociais, mas encontram dificuldades em estabelecer conexões confiáveis com organizações legítimas e necessitadas [1.9]. A FoodBridge surge como uma solução eficaz para conectar empresas dispostas a doar alimentos a organizações sociais cadastradas e verificadas.
+Ao mesmo tempo, diversas empresas públicas e privadas demonstram interesse em contribuir com causas sociais, mas encontram dificuldades em estabelecer conexões confiáveis com organizações legítimas e necessitadas [1.9]. A FoodBridge surge como uma solução eficaz para conectar empresas dispostas a doar alimentos a organizações sociais cadastradas na plataforma.
 
 A plataforma simplifica e potencializa a cultura da doação de alimentos de boa qualidade, promovendo transparência e confiança para todos os envolvidos. Dessa forma, a iniciativa busca impactar positivamente a sociedade, fortalecendo redes de solidariedade e incentivando a construção de um futuro mais justo e sustentável.
 

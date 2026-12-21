@@ -61,7 +61,6 @@ The system is a monorepo with a **static front-end** (HTML, CSS, JavaScript and 
 ## 🔗 Useful Links
 
 - **Project documentation:** [documentation directory](./docs/README.md), with the business process modeling (BPMN), the data model, the performance indicators and the user interface of every process.
-- **API guide:** [`server/README.md`](./server/README.md), with the local setup and the environment variables of the API.
 - **Citation:** [`CITATION.cff`](./CITATION.cff), with the metadata to cite this software.
 
 ---
