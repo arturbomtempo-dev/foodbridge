@@ -4,15 +4,11 @@
 
 **Artur Bomtempo Colen, abcolen@sga.pucminas.br**
 
-**Beatriz Camila Martins Silva, beatriz.camila@sga.pucminas.br**
-
 **Eduarda Vieira Gonçalves, eduarda.goncalves.1537827@sga.pucminas.br**
 
 **Eric Gregório Leal, egleal@sga.pucminas.br**
 
 **Giuliano Libanio Beghini Percope, giuliano.beghini@sga.pucminas.br**
-
-**João Victor Pinheiro de Vasconcelos, joao.vasconcelos.1472157@sga.pucminas.br**
 
 **Laura Campos Pontara Lopes, laura.lopes@sga.pucminas.br**
 

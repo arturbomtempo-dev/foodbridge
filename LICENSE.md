@@ -1,8 +1,7 @@
 # MIT License
 
-Copyright (c) 2025 Artur Bomtempo Colen, Beatriz Camila Martins Silva, Eduarda Vieira Gonçalves,
-Eric Gregório Leal, Giuliano Libanio Beghini Percope, João Victor Pinheiro de Vasconcelos,
-Laura Campos Pontara Lopes
+Copyright (c) 2025 Artur Bomtempo Colen, Eduarda Vieira Gonçalves, Eric Gregório Leal,
+Giuliano Libanio Beghini Percope, Laura Campos Pontara Lopes
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -10,13 +10,9 @@ Em termos individuais, os membros da equipe também relataram ganhos relevantes.
 
 A aluna **Eduarda Vieira Gonçalves** enfatizou que o projeto possibilitou o aprimoramento de suas habilidades técnicas, com foco especial no desenvolvimento do backend da aplicação. A vivência prática com ferramentas e boas práticas de programação ampliou sua compreensão sobre a construção de sistemas reais, além de reforçar seu engajamento com propostas de impacto social.
 
-A aluna **Beatriz Camila Martins Silva** destacou a relevância social do projeto, ressaltando o valor da iniciativa por promover uma ponte entre doadores e instituições necessitadas. Ela apontou como principais desafios a conciliação da matéria com as demais disciplinas do semestre e a dinâmica do trabalho em grupo, que exigiu organização e esforço coletivo.
-
 O aluno **Eric Gregório Leal** considerou o projeto uma experiência enriquecedora, na qual teve a oportunidade de aprender diversos conceitos, especialmente relacionados ao framework Spring Boot. Além disso, reforçou seus conhecimentos em front-end, contribuindo de forma significativa para a construção da interface do sistema.
 
 O aluno **Giuliano Libanio Beghini Percope** relatou que sua participação no projeto foi positiva e proveitosa, com destaque para o aprendizado em Spring Boot com Java. Ele observou semelhanças com tecnologias que já conhecia, como o NestJS, o que favoreceu sua adaptação. O principal desafio enfrentado, segundo ele, foi a implementação do banco de dados.
-
-O aluno **João Victor Pinheiro de Vasconcelos** avaliou o projeto como uma das experiências mais acolhedoras em que participou. Ressaltou o envolvimento da equipe como fator diferencial e apontou a área de front-end como sua parte favorita, por permitir acompanhar visualmente a construção do sistema. Um dos seus principais desafios foi aprender Java ao longo do desenvolvimento e compreender a lógica por trás do código.
 
 A aluna **Laura Campos Pontara Lopes** destacou que o projeto contribuiu significativamente para seu aprendizado técnico e pessoal. Ela mencionou o contato com o framework Spring Boot como uma experiência nova e enriquecedora, além da revisão de conceitos importantes de front-end com HTML, CSS e JavaScript. Também apontou a vivência do trabalho em equipe como um aspecto positivo, especialmente no desenvolvimento de habilidades de colaboração e no amadurecimento diante de divergências.
 
