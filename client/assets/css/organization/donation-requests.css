@@ -1,0 +1,168 @@
+.cards-section {
+    padding-top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cards-section .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
+    justify-items: center;
+    align-items: start;
+    padding: 0 15px;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+}
+
+.cards-section .card {
+    width: 100%;
+    max-width: 18rem;
+    margin: 0 auto;
+}
+
+.cards-section .title {
+    margin: 5vh 0 6vh 0;
+}
+
+.cards-section .card-body .company,
+.cards-section .card-body .quantity,
+.cards-section .card-body .status {
+    margin-bottom: 5px;
+    line-height: 1.5;
+}
+
+.cards-section .card-body .company {
+    margin-bottom: 0;
+}
+
+.cards-section .card-body .status-text {
+    color: var(--deep-pink-color);
+    font-weight: bold;
+}
+
+.cards-section .card-body .status {
+    margin-bottom: 0px;
+}
+
+.cards-section .card img {
+    object-fit: cover;
+    height: 200px;
+    width: 100%;
+}
+
+#warning {
+    margin-top: 2vh;
+    font-size: 1em;
+    color: var(--deep-pink-color);
+    text-align: center;
+}
+
+.cards-section .card-body {
+    background-color: var(--pastel-pink-color);
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.cards-section .card-body h5 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--primary-black-color);
+}
+
+.cards-section .card-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.cards-section .card-buttons .btn {
+    flex: 1;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    border: 2px solid transparent;
+    color: var(--white-color);
+    min-width: 100px;
+    transition: all 0.3s ease;
+}
+
+.cards-section .card-buttons .btn-danger {
+    background-color: var(--deep-pink-color);
+}
+
+.cards-section .card-buttons .btn-danger:hover {
+    background-color: var(--light-gray-color);
+    border: 2px solid var(--deep-pink-color);
+    color: var(--deep-pink-color);
+}
+
+.cards-section .card-buttons .btn-primary {
+    background-color: var(--ocean-teal-color);
+}
+
+.cards-section .card-buttons .btn-primary:hover {
+    background-color: var(--light-gray-color);
+    border: 2px solid var(--ocean-teal-color);
+    color: var(--ocean-teal-color);
+}
+
+.cards-section .card-buttons .btn:first-child {
+    margin-right: 10px;
+}
+
+@media screen and (max-width: 1024px) {
+    .cards-section .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .cards-section .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .cards-section {
+        padding-top: 90px;
+    }
+
+    .cards-section .card-body {
+        padding: 12px;
+    }
+
+    .cards-section .card-buttons .btn {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+        min-width: 80px;
+    }
+}
+
+@media screen and (max-width: 320px) {
+    .cards-section {
+        padding-top: 90px;
+    }
+
+    .cards-section .card-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cards-section .card-buttons .btn:first-child {
+        margin-right: 0;
+    }
+}

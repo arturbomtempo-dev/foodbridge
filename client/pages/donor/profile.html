@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Perfil do Doador | FoodBridge</title>
+        <link rel="icon" type="image/png" href="../../assets/images/favicon.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+            integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        />
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+            crossorigin="anonymous"
+        />
+        <link rel="stylesheet" href="../../assets/css/style.css" />
+        <link rel="stylesheet" href="../../assets/css/shared/profile.css" />
+    </head>
+    <body>
+        <header class="header">
+            <nav class="navigation header-container">
+                <div class="nav-data">
+                    <a href="../../index.html" class="nav-logo">
+                        <img src="../../assets/images/logo.png" alt="Logotipo da FoodBridge" />
+                    </a>
+                    <div class="nav-toggle" id="nav-toggle">
+                        <i class="fa-solid fa-bars"></i>
+                        <i class="fa-solid fa-xmark"></i>
+                    </div>
+                </div>
+                <div class="nav-menu" id="nav-menu">
+                    <ul class="nav-list">
+                        <li class="dropdown-item">
+                            <div class="nav-link">
+                                Configurações
+                                <i id="dropdown-icon" class="fa-solid fa-chevron-down"></i>
+                            </div>
+                            <ul id="dropdown" class="dropdown-menu">
+                                <li>
+                                    <a href="../donor/profile.html" class="dropdown-link">Perfil</a>
+                                </li>
+                                <li>
+                                    <a href="../donor/create-donation.html" class="dropdown-link"
+                                        >Cadastrar doação</a
+                                    >
+                                </li>
+                                <li>
+                                    <a href="../donor/manage-donations.html" class="dropdown-link"
+                                        >Gerenciar doações</a
+                                    >
+                                </li>
+                                <li>
+                                    <a href="../donor/donation-requests.html" class="dropdown-link"
+                                        >Solicitações</a
+                                    >
+                                </li>
+                                <li>
+                                    <a
+                                        href="../donor/statistics.html"
+                                        class="dropdown-link"
+                                        id="statistics-link"
+                                        >Estatísticas</a
+                                    >
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="../../index.html" class="nav-link" id="logout">
+                                Sair <i class="fa-solid fa-right-from-bracket"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+        <main>
+            <section id="profile-container">
+                <img class="profile-pic" alt="Foto de perfil" />
+            </section>
+            <section id="content-container">
+                <div id="company-header">
+                    <h1 id="profile-name"></h1>
+                    <a href="./edit-profile.html" id="edit-button">
+                        <i class="fa-solid fa-pen-to-square"></i> Editar
+                    </a>
+                </div>
+                <form id="company-form">
+                    <input
+                        type="text"
+                        placeholder="Nome do responsável"
+                        name="responsible-name"
+                        id="responsible-name"
+                        disabled
+                    />
+                    <input type="text" placeholder="CNPJ" name="cnpj" id="cnpj" disabled />
+                    <input type="text" placeholder="Telefone" name="phone" id="phone" disabled />
+                    <input type="text" placeholder="CEP" name="cep" id="cep" disabled />
+                    <input type="text" placeholder="Cidade" name="city" id="city" disabled />
+                    <input
+                        type="text"
+                        placeholder="Bairro"
+                        name="neighborhood"
+                        id="neighborhood"
+                        disabled
+                    />
+                    <input
+                        type="text"
+                        placeholder="Logradouro"
+                        name="street"
+                        id="street"
+                        disabled
+                    />
+                    <input
+                        type="text"
+                        placeholder="Complemento"
+                        name="complement"
+                        id="complement"
+                        disabled
+                    />
+                    <input type="email" placeholder="E-mail" name="email" id="email" disabled />
+                    <button type="button" id="delete-account">Excluir Conta</button>
+                </form>
+            </section>
+        </main>
+        <footer>
+            <div class="footer-col">
+                <h4><a href="../../index.html">FoodBridge | 2025</a></h4>
+                <p>
+                    Projeto de software desenvolvido para facilitar processos de doação entre
+                    empresas (ONGs) e doadores.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Conheça nossa plataforma</h4>
+                <ul>
+                    <li><a href="../../index.html#partners">Parceiros</a></li>
+                    <li><a href="../donation/available-donations.html">Doações</a></li>
+                    <li><a href="../../index.html#about">Sobre</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Siga-nos</h4>
+                <div class="links">
+                    <a
+                        href="https://www.whatsapp.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WhatsApp"
+                    >
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                    <a
+                        href="https://www.instagram.com/engsoftwarepucminas/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram"
+                    >
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a
+                        href="https://www.linkedin.com/company/engenharia-de-software-puc-minas/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn"
+                    >
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+                    <a
+                        href="https://github.com/ICEI-PUC-Minas-PPLES-TI"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="GitHub"
+                    >
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                </div>
+            </div>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="../../assets/js/shared/api.js"></script>
+        <script src="../../assets/js/shared/formatters.js"></script>
+        <script src="../../assets/js/shared/auth-check.js"></script>
+        <script src="../../assets/js/shared/navbar.js"></script>
+        <script src="../../assets/js/shared/logout.js"></script>
+        <script src="../../assets/js/shared/company-form.js"></script>
+        <script src="../../assets/js/donor/statistics-link.js"></script>
+        <script src="../../assets/js/donor/profile.js"></script>
+    </body>
+</html>

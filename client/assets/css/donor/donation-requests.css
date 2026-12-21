@@ -1,0 +1,50 @@
+#donation-requests {
+    margin-top: 17vh;
+}
+
+.btn {
+    font-weight: bold;
+    width: 7.5rem;
+    color: var(--white-color) !important;
+}
+
+.btn-accept {
+    background-color: var(--ocean-teal-color);
+}
+
+.btn-accept:hover {
+    opacity: 0.9;
+    background-color: var(--ocean-teal-color);
+}
+.btn-deny {
+    background-color: var(--deep-pink-color);
+}
+.btn-deny:hover {
+    opacity: 0.9;
+    background-color: var(--deep-pink-color);
+}
+
+.card-body {
+    background-color: var(--pastel-pink-color);
+    border-radius: 0 0 12px 12px;
+}
+.card {
+    width: 18rem;
+    border: 1px var(--input-border-color) solid;
+    border-radius: 12px;
+}
+
+.card-title {
+    font-weight: bold;
+}
+.card-img-top {
+    object-fit: cover;
+    height: 21vh;
+    border-radius: 12px 12px 0 0;
+}
+
+#warning {
+    font-size: 1em;
+    text-align: center;
+    color: var(--deep-pink-color);
+}

@@ -1,0 +1,160 @@
+main {
+    min-height: 90vh;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+main h1 {
+    margin: 15vh 0 5vh 0;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+main h1::after {
+    margin-top: 5px;
+    margin-bottom: 25px;
+    content: '';
+    display: block;
+    width: 5.3rem;
+    height: 0.4rem;
+    border-radius: 8px;
+    background-color: var(--ocean-teal-color);
+}
+
+main #statistics-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+main #statistics-data {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+main #statistics-data .data {
+    width: 150px;
+    height: 150px;
+    border: 1px solid var(--dark-brown-color);
+    border-radius: 12px;
+    padding: 1em;
+    background-color: var(--vibrant-orange-color);
+    color: var(--white-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+main #statistics-data .data .number {
+    font-weight: 600;
+}
+
+main #statistics-data .data .description {
+    margin: 0;
+}
+
+main h1.secondary-title {
+    margin: 10vh 0 5vh 0;
+}
+
+main #evaluation-container .evaluation {
+    height: 18vh;
+    margin: 0 1vh 2vh 1vh;
+    border: 1px solid var(--dark-brown-color);
+    border-radius: 12px;
+    background-color: var(--pastel-pink-color);
+    display: flex;
+}
+
+main #evaluation-container .evaluation .organization-name {
+    width: 20%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+main #evaluation-container .evaluation .organization-name h3 {
+    margin: 0 2em;
+    font-size: 1.4em;
+    text-align: center;
+}
+
+main #evaluation-container .evaluation .divider {
+    height: 70%;
+    border: 1px solid var(--deep-pink-color);
+    margin: auto 0;
+}
+
+main #evaluation-container .evaluation .message {
+    width: 80%;
+    padding: 0 2vw;
+    display: flex;
+    align-items: center;
+}
+
+main #evaluation-container .evaluation .message p {
+    font-size: 1.1em;
+    text-align: center;
+}
+
+@media screen and (max-width: 768px) {
+    main #evaluation-container .evaluation .organization-name {
+        width: 30%;
+    }
+
+    main {
+        min-height: 40vh;
+    }
+}
+
+@media screen and (max-width: 640px) {
+    main #statistics-data .data {
+        margin-bottom: 3vh;
+    }
+
+    main #evaluation-container .evaluation .message p {
+        font-size: 1em;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    main #statistics-data {
+        justify-content: space-around;
+    }
+
+    main #statistics-data .data {
+        width: 135px;
+        height: 135px;
+    }
+
+    main #evaluation-container .evaluation {
+        height: 15vh;
+    }
+
+    main #evaluation-container .evaluation .organization-name h3 {
+        font-size: 1.1em;
+    }
+
+    main #evaluation-container .evaluation .message p {
+        font-size: 0.8em;
+    }
+}
+
+@media screen and (max-width: 398px) {
+    main #evaluation-container .evaluation .organization-name {
+        width: 40%;
+    }
+
+    main #evaluation-container .evaluation .organization-name h3 {
+        font-size: 1em;
+    }
+
+    main #evaluation-container .evaluation .message p {
+        font-size: 0.7em;
+    }
+}

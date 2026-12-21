@@ -1,0 +1,70 @@
+#available-donations {
+    margin-top: 17vh;
+}
+
+.card-body {
+    background-color: #fff6ef;
+    border-radius: 12px;
+}
+
+.card {
+    border: 1px var(--vibrant-orange-color) solid;
+    border-radius: 12px;
+}
+
+.badge {
+    background-color: var(--vibrant-orange-color);
+    text-align: center;
+    border-radius: 12px;
+}
+
+.card-img-top {
+    border-radius: 12px 12px 0 0;
+}
+
+#donations-warning {
+    font-size: 1em;
+    text-align: center;
+    color: var(--deep-pink-color);
+}
+
+#donations-container {
+    margin-bottom: 10vh;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2em;
+}
+
+.available-donation-card {
+    width: 90%;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+.available-donation-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+@media screen and (max-width: 1199px) {
+    .available-donation-card {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 813px) {
+    #donations-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 539px) {
+    .available-donation-card {
+        width: 80%;
+    }
+
+    #donations-container {
+        grid-template-columns: 1fr;
+    }
+}

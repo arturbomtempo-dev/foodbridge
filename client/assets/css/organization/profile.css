@@ -1,0 +1,19 @@
+#responsible-name {
+    grid-column: span 2;
+}
+
+@media screen and (max-width: 768px) {
+    #responsible-name {
+        grid-column: span 1;
+    }
+
+    #delete-account {
+        grid-column: span 2;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #delete-account {
+        grid-column: span 1;
+    }
+}
