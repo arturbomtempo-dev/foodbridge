@@ -6,9 +6,9 @@ function createAvailableDonationCard(donation) {
         <div class="card">
             <img src="${donationImageUrl(donation.id)}" class="card-img-top" alt="Imagem da doação" />
             <div class="card-body">
-                <h5 class="card-title">${escapeHtml(donation.tituloAnuncio)}</h5>
+                <h5 class="card-title">${escapeHtml(donation.title)}</h5>
                 <span class="badge mb-2">Carregando...</span>
-                <p>Quantidade: <span>${escapeHtml(donation.quantidade)}</span></p>
+                <p>Quantidade: <span>${escapeHtml(donation.quantity)}</span></p>
             </div>
         </div>
     `;
@@ -19,9 +19,9 @@ function createAvailableDonationCard(donation) {
 
     const donorBadge = column.querySelector('.badge');
 
-    fetchDonor(donation.idDoador)
+    fetchDonor(donation.donorId)
         .then((donor) => {
-            donorBadge.textContent = donor.nomeEmpresa;
+            donorBadge.textContent = donor.companyName;
         })
         .catch((error) => {
             console.error('Failed to load donor:', error);
@@ -35,8 +35,8 @@ async function loadAvailableDonations() {
     const container = document.getElementById('donations-container');
 
     try {
-        const donations = await fetchJson('/doacoes');
-        const availableDonations = donations.filter((donation) => donation.disponivel);
+        const donations = await fetchJson('/donations');
+        const availableDonations = donations.filter((donation) => donation.available);
 
         if (availableDonations.length === 0) {
             document.getElementById('donations-warning').hidden = false;

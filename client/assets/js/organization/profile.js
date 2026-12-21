@@ -4,7 +4,7 @@ const profileForm = document.getElementById('company-form');
 
 async function loadProfileImage(organizationId) {
     try {
-        const response = await apiRequest(`/organizacoes/${organizationId}/logo`, {
+        const response = await apiRequest(`/organizations/${organizationId}/logo`, {
             headers: authHeaders(),
         });
         const imageBlob = await response.blob();
@@ -32,7 +32,7 @@ async function deleteAccount(organizationId) {
     }
 
     try {
-        await apiRequest(`/organizacoes/${organizationId}`, {
+        await apiRequest(`/organizations/${organizationId}`, {
             method: 'DELETE',
             headers: authHeaders(),
         });
@@ -50,9 +50,9 @@ async function loadProfile() {
         const organization = await fetchOrganizationByEmail(getSession().email);
 
         fillCompanyFields(profileForm, organization);
-        profileForm.querySelector('#year-founded').value = organization.anoFundacao;
-        profileForm.querySelector('#cause').value = organization.causa;
-        document.getElementById('profile-name').textContent = organization.nomeOrganizacao;
+        profileForm.querySelector('#year-founded').value = organization.foundingYear;
+        profileForm.querySelector('#cause').value = formatCause(organization.cause);
+        document.getElementById('profile-name').textContent = organization.organizationName;
         document
             .getElementById('delete-account')
             .addEventListener('click', () => deleteAccount(organization.id));

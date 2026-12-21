@@ -19,7 +19,7 @@ async function deleteDonation(donationId) {
     }
 
     try {
-        await apiRequest(`/doacoes/${donationId}`, { method: 'DELETE' });
+        await apiRequest(`/donations/${donationId}`, { method: 'DELETE' });
         alert('A doação foi excluída com sucesso.');
         window.location.reload();
     } catch (error) {
@@ -35,8 +35,8 @@ function createManagedDonationCard(donation) {
     card.innerHTML = `
         <img src="${donationImageUrl(donation.id)}" alt="Imagem da doação" class="card-img" />
         <div class="card-body">
-            <h5 class="card-title">${escapeHtml(donation.tituloAnuncio)}</h5>
-            <p class="quantity">Quantidade: ${escapeHtml(donation.quantidade)} unidade(s)</p>
+            <h5 class="card-title">${escapeHtml(donation.title)}</h5>
+            <p class="quantity">Quantidade: ${escapeHtml(donation.quantity)} unidade(s)</p>
             <div class="card-buttons">
                 <button class="btn btn-primary details-button">Ver Detalhes</button>
                 <button class="btn btn-secondary edit-button">Editar</button>
@@ -67,8 +67,8 @@ function createManagedDonationCard(donation) {
 async function loadManagedDonations() {
     try {
         const donor = await fetchDonorByEmail(getSession().email);
-        const donations = await fetchJson(`/doacoes/doador/${donor.id}`);
-        const activeDonations = donations.filter((donation) => donation.disponivel !== false);
+        const donations = await fetchJson(`/donations/donor/${donor.id}`);
+        const activeDonations = donations.filter((donation) => donation.available !== false);
 
         if (activeDonations.length === 0) {
             document.getElementById('warning').hidden = false;

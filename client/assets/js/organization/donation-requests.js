@@ -1,11 +1,10 @@
 requireRole(ROLE_ORGANIZATION);
 
-const STATUS_PENDING = 'Em análise';
-const STATUS_ACCEPTED = 'Aceita';
+const VISIBLE_STATUSES = [REQUEST_STATUS.PENDING, REQUEST_STATUS.ACCEPTED];
 
 const STATUS_COLORS = {
-    [STATUS_PENDING]: '#f99727',
-    [STATUS_ACCEPTED]: '#3fbaac',
+    [REQUEST_STATUS.PENDING]: '#f99727',
+    [REQUEST_STATUS.ACCEPTED]: '#3fbaac',
 };
 
 const cardsContainer = document.querySelector('.cards');
@@ -37,7 +36,7 @@ async function cancelRequest(requestId) {
     }
 
     try {
-        await apiRequest(`/solicitacoes/${requestId}/cancelar`, {
+        await apiRequest(`/donation-requests/${requestId}/cancel`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
         });
@@ -51,7 +50,7 @@ async function cancelRequest(requestId) {
 }
 
 function createRequestButtons(request, donation) {
-    if (request.status === STATUS_PENDING) {
+    if (request.status === REQUEST_STATUS.PENDING) {
         return [
             createButton('Ver Detalhes', 'btn-primary', () => {
                 window.location.href = `../donation/donation-details.html?id=${donation.id}`;
@@ -60,7 +59,7 @@ function createRequestButtons(request, donation) {
         ];
     }
 
-    if (request.status === STATUS_ACCEPTED) {
+    if (request.status === REQUEST_STATUS.ACCEPTED) {
         return [
             createButton('Avaliar', 'btn-primary', () => {
                 window.location.href = `./evaluate-donation.html?id=${donation.id}`;
@@ -76,14 +75,14 @@ function createRequestCard(request, donation, donor) {
 
     card.className = 'card';
     card.innerHTML = `
-        <img src="${donationImageUrl(request.idDoacao)}" alt="Imagem do produto" class="card-img" />
+        <img src="${donationImageUrl(request.donationId)}" alt="Imagem do produto" class="card-img" />
         <div class="card-body">
-            <h5 class="card-title">${escapeHtml(donation.tituloAnuncio)}</h5>
-            <p class="company">${escapeHtml(donor?.nomeEmpresa)}</p>
+            <h5 class="card-title">${escapeHtml(donation.title)}</h5>
+            <p class="company">${escapeHtml(donor?.companyName)}</p>
             <p class="status">
-                Status: <span class="status-text">${escapeHtml(request.status)}</span>
+                Status: <span class="status-text">${escapeHtml(formatRequestStatus(request.status))}</span>
             </p>
-            <p class="quantity">Quantidade: ${escapeHtml(donation.quantidade || '0')} ${escapeHtml(donation.unidadeMedida || 'unidades')}</p>
+            <p class="quantity">Quantidade: ${escapeHtml(donation.quantity || '0')} unidades</p>
             <div class="card-buttons"></div>
         </div>
     `;
@@ -108,7 +107,9 @@ function createRequestCard(request, donation, donor) {
 async function loadDonationRequests() {
     try {
         const organization = await fetchOrganizationByEmail(getSession().email);
-        const requests = await fetchJson(`/solicitacoes/organizacao/${organization.id}`);
+        const requests = (
+            await fetchJson(`/donation-requests/organization/${organization.id}`)
+        ).filter((request) => VISIBLE_STATUSES.includes(request.status) && request.donationId);
 
         if (requests.length === 0) {
             document.getElementById('warning').hidden = false;
@@ -117,8 +118,8 @@ async function loadDonationRequests() {
 
         for (const request of requests) {
             try {
-                const donation = await fetchDonation(request.idDoacao);
-                const donor = await fetchDonor(donation.idDoador).catch(() => null);
+                const donation = await fetchDonation(request.donationId);
+                const donor = await fetchDonor(donation.donorId).catch(() => null);
 
                 cardsContainer.appendChild(createRequestCard(request, donation, donor));
             } catch (error) {

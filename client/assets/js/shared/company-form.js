@@ -96,14 +96,15 @@ function validateCompanyFields(company, { nameLabel, requireImage, requirePasswo
 
 function appendCompanyFields(formData, company) {
     formData.append('cnpj', company.cnpj);
-    formData.append('telefone', company.phone);
-    formData.append('nomeResponsavel', company.responsibleName);
+    formData.append('phone', company.phone);
+    formData.append('responsibleName', company.responsibleName);
     formData.append('email', company.email);
     formData.append('cep', company.cep);
-    formData.append('logradouro', company.street);
-    formData.append('complemento', company.complement);
-    formData.append('bairro', company.neighborhood);
-    formData.append('cidade', company.city);
+    formData.append('street', company.street);
+    formData.append('complement', company.complement);
+    formData.append('neighborhood', company.neighborhood);
+    formData.append('city', company.city);
+    formData.append('password', company.password || '');
 
     if (company.image) {
         formData.append('logo', company.image);
@@ -116,12 +117,12 @@ function fillCompanyFields(form, company) {
     };
 
     setValue('cnpj', formatCNPJ(company.cnpj));
-    setValue('phone', formatPhone(company.telefone));
-    setValue('responsible-name', company.nomeResponsavel);
+    setValue('phone', formatPhone(company.phone));
+    setValue('responsible-name', company.responsibleName);
     setValue('email', company.email);
     setValue('cep', formatCEP(company.cep));
-    setValue('street', company.logradouro);
-    setValue('complement', company.complemento);
-    setValue('neighborhood', company.bairro);
-    setValue('city', company.cidade);
+    setValue('street', company.street);
+    setValue('complement', company.complement);
+    setValue('neighborhood', company.neighborhood);
+    setValue('city', company.city);
 }

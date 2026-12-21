@@ -44,10 +44,10 @@ function createPartnerCard(donor) {
     card.innerHTML = `
         <div class="card-content">
             <div class="image">
-                <img src="${donorLogoUrl(donor.id)}" alt="Logo do doador ${escapeHtml(donor.nomeEmpresa)}" />
+                <img src="${donorLogoUrl(donor.id)}" alt="Logo do doador ${escapeHtml(donor.companyName)}" />
             </div>
             <div class="partner-name">
-                <span class="name">${escapeHtml(donor.nomeEmpresa)}</span>
+                <span class="name">${escapeHtml(donor.companyName)}</span>
             </div>
             <div class="rating">Sem avaliação</div>
             <div class="button">
@@ -61,8 +61,8 @@ function createPartnerCard(donor) {
 
 async function loadPartnerRating(donor, card) {
     try {
-        const metrics = await fetchJson(`/doadores/${donor.id}/metricas`);
-        const rating = parseFloat(metrics.taxaSatisfacao || 0);
+        const metrics = await fetchJson(`/donors/${donor.id}/metrics`);
+        const rating = parseFloat(metrics.satisfactionRate || 0);
 
         card.querySelector('.rating').innerHTML = renderStars(rating);
     } catch (error) {
@@ -131,7 +131,7 @@ function showEmptyPartners() {
 
 async function loadPartners() {
     try {
-        const donors = await fetchJson('/doadores');
+        const donors = await fetchJson('/donors');
 
         slider.innerHTML = '';
 

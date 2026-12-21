@@ -10,7 +10,7 @@ async function loadDonor() {
 
         donorId = donor.id;
         fillCompanyFields(donorUpdateForm, donor);
-        donorUpdateForm.querySelector('#company-name').value = donor.nomeEmpresa || '';
+        donorUpdateForm.querySelector('#company-name').value = donor.companyName || '';
     } catch (error) {
         console.error('Failed to load donor:', error);
         displayMessage('Erro ao carregar seus dados. Tente novamente mais tarde.', 'danger');
@@ -47,11 +47,10 @@ async function updateDonor() {
     const formData = new FormData();
 
     appendCompanyFields(formData, donor);
-    formData.append('nomeEmpresa', donor.name);
-    formData.append('senha', donor.password || '');
+    formData.append('companyName', donor.name);
 
     try {
-        await apiRequest(`/doadores/${donorId}`, {
+        await apiRequest(`/donors/${donorId}`, {
             method: 'PUT',
             headers: authHeaders(),
             body: formData,

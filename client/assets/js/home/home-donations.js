@@ -10,9 +10,9 @@ function createHomeDonationCard(donation) {
         <div class="card donation-card">
             <img src="${donationImageUrl(donation.id)}" class="card-img-top" alt="Imagem do produto" />
             <div class="card-body">
-                <h5 class="card-title donation-title">${escapeHtml(donation.tituloAnuncio)}</h5>
+                <h5 class="card-title donation-title">${escapeHtml(donation.title)}</h5>
                 <p class="donor-badge">Carregando...</p>
-                <p class="card-text donation-quantity">Quantidade: ${escapeHtml(donation.quantidade)}</p>
+                <p class="card-text donation-quantity">Quantidade: ${escapeHtml(donation.quantity)}</p>
                 <a href="${detailsUrl}" class="btn btn-primary">Solicitar</a>
             </div>
         </div>
@@ -26,9 +26,9 @@ function createHomeDonationCard(donation) {
 
     const donorBadge = column.querySelector('.donor-badge');
 
-    fetchDonor(donation.idDoador)
+    fetchDonor(donation.donorId)
         .then((donor) => {
-            donorBadge.textContent = donor.nomeEmpresa;
+            donorBadge.textContent = donor.companyName;
         })
         .catch(() => {
             donorBadge.textContent = 'Doador desconhecido';
@@ -43,8 +43,8 @@ async function loadHomeDonations() {
     const viewMore = document.getElementById('view-more');
 
     try {
-        const donations = await fetchJson('/doacoes');
-        const availableDonations = donations.filter((donation) => donation.disponivel);
+        const donations = await fetchJson('/donations');
+        const availableDonations = donations.filter((donation) => donation.available);
 
         if (availableDonations.length === 0) {
             warning.hidden = false;

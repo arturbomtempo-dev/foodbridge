@@ -12,22 +12,22 @@ function redirectToAvailableDonations() {
 async function loadDonationDetails() {
     try {
         const donation = await fetchDonation(donationId);
-        isDonationAvailable = donation.disponivel;
+        isDonationAvailable = donation.available;
 
-        setText('donation-title', donation.tituloAnuncio);
-        setText('donation-quantity', `${donation.quantidade} unidades`);
-        setText('manufacturing-date', formatIsoDate(donation.dataFabricacao));
-        setText('expiration-date', formatIsoDate(donation.dataValidade));
+        setText('donation-title', donation.title);
+        setText('donation-quantity', `${donation.quantity} unidades`);
+        setText('manufacturing-date', formatIsoDate(donation.manufacturingDate));
+        setText('expiration-date', formatIsoDate(donation.expirationDate));
 
         const image = document.getElementById('donation-image');
         image.src = donationImageUrl(donationId);
-        image.alt = `Imagem da doação ${donation.tituloAnuncio}`;
+        image.alt = `Imagem da doação ${donation.title}`;
 
-        const donor = await fetchDonor(donation.idDoador);
+        const donor = await fetchDonor(donation.donorId);
 
-        setText('donor-company', donor.nomeEmpresa);
-        setText('donor-responsible', donor.nomeResponsavel);
-        setText('donor-phone', formatPhone(donor.telefone));
+        setText('donor-company', donor.companyName);
+        setText('donor-responsible', donor.responsibleName);
+        setText('donor-phone', formatPhone(donor.phone));
         setText('donor-email', donor.email);
         setText('donor-address', formatAddress(donor));
     } catch (error) {
@@ -58,10 +58,10 @@ async function requestDonation() {
     try {
         const organization = await fetchOrganizationByEmail(email);
 
-        await apiRequest('/solicitacoes', {
+        await apiRequest('/donation-requests', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ idDoacao: donationId, idOrganizacao: organization.id }),
+            body: JSON.stringify({ donationId, organizationId: organization.id }),
         });
 
         alert('Solicitação enviada com sucesso!');

@@ -28,11 +28,11 @@ function setupRating() {
 
 async function loadDonationInfo() {
     const donation = await fetchDonation(donationId);
-    donorId = donation.idDoador;
-    organizationId = donation.idOrganizacao;
+    donorId = donation.donorId;
+    organizationId = donation.organizationId;
 
     const donor = await fetchDonor(donorId);
-    document.querySelector('.info-name').textContent = donor.nomeEmpresa;
+    document.querySelector('.info-name').textContent = donor.companyName;
     document.querySelector('.info-date').textContent = new Date().toLocaleDateString('pt-BR');
 }
 
@@ -45,29 +45,16 @@ async function submitEvaluation(event) {
     }
 
     try {
-        const response = await fetch(apiUrl('/avaliacoes'), {
+        await apiRequest('/evaluations', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-                idDoador: donorId,
-                idOrganizacao: organizationId,
-                nota: selectedRating,
+                donorId,
+                organizationId,
+                rating: selectedRating,
                 feedback: reviewInput.value.trim(),
             }),
         });
-
-        if (!response.ok) {
-            const errorText = await response.text();
-            const alreadyEvaluated =
-                response.status === 500 && errorText.includes('já avaliou este doador');
-
-            if (alreadyEvaluated) {
-                displayMessage('Você já avaliou este doador.', 'warning');
-            } else {
-                displayMessage('Erro ao enviar avaliação. Tente novamente mais tarde.', 'danger');
-            }
-            return;
-        }
 
         displayMessage('Avaliação enviada com sucesso!', 'success');
         evaluationForm.reset();
@@ -75,6 +62,12 @@ async function submitEvaluation(event) {
         fillStars(-1);
     } catch (error) {
         console.error('Failed to submit evaluation:', error);
+
+        if (error.status === HTTP_CONFLICT) {
+            displayMessage('Você já avaliou este doador.', 'warning');
+            return;
+        }
+
         displayMessage('Erro ao enviar avaliação. Tente novamente mais tarde.', 'danger');
     }
 }

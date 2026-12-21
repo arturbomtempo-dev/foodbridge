@@ -9,7 +9,7 @@ function readOrganizationFields(form) {
 
 function appendOrganizationFields(formData, organization) {
     appendCompanyFields(formData, organization);
-    formData.append('nomeOrganizacao', organization.name);
-    formData.append('anoFundacao', organization.yearFounded);
-    formData.append('causa', organization.cause);
+    formData.append('organizationName', organization.name);
+    formData.append('foundingYear', organization.yearFounded);
+    formData.append('cause', organization.cause);
 }

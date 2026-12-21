@@ -1,12 +1,5 @@
 redirectAuthenticatedUser();
 
-const LOGIN_ERROR_MESSAGES = {
-    'Doador não encontrado.':
-        'Usuário não encontrado. Por favor, verifique suas informações de cadastro.',
-    'Organização não encontrada.':
-        'Organização não encontrada. Por favor, verifique suas informações de cadastro.',
-};
-
 const loginForm = document.querySelector('form');
 
 loginForm.addEventListener('submit', async (event) => {
@@ -39,7 +32,7 @@ async function login(email, password, type) {
         });
 
         if (!response.ok) {
-            await handleLoginError(response);
+            handleLoginError(response);
             return;
         }
 
@@ -60,14 +53,11 @@ async function login(email, password, type) {
     }
 }
 
-async function handleLoginError(response) {
-    if (response.status === 401) {
+function handleLoginError(response) {
+    if (response.status === HTTP_UNAUTHORIZED) {
         displayMessage('E-mail ou senha incorretos.', 'warning');
         return;
     }
 
-    const errorData = await response.json().catch(() => ({}));
-    const knownError = response.status === 500 && LOGIN_ERROR_MESSAGES[errorData.message];
-
-    displayMessage(knownError || 'Erro ao fazer login. Tente novamente.', 'danger');
+    displayMessage('Erro ao fazer login. Tente novamente.', 'danger');
 }

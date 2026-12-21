@@ -1,11 +1,10 @@
 requireRole(ROLE_DONOR);
 
-const STATUS_PENDING = 'Em análise';
-const STATUS_DENIED = 'Negada';
+const VISIBLE_STATUSES = [REQUEST_STATUS.PENDING, REQUEST_STATUS.ACCEPTED];
 
 const REQUEST_ACTIONS = {
-    accept: { endpoint: 'aceitar', pastTense: 'aceita', infinitive: 'aceitar' },
-    deny: { endpoint: 'negar', pastTense: 'negada', infinitive: 'negar' },
+    accept: { endpoint: 'accept', pastTense: 'aceita', infinitive: 'aceitar' },
+    deny: { endpoint: 'reject', pastTense: 'negada', infinitive: 'negar' },
 };
 
 const requestsContainer = document.getElementById('requests-container');
@@ -14,7 +13,7 @@ async function handleRequest(requestId, actionName) {
     const action = REQUEST_ACTIONS[actionName];
 
     try {
-        await apiRequest(`/solicitacoes/${requestId}/${action.endpoint}`, {
+        await apiRequest(`/donation-requests/${requestId}/${action.endpoint}`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
         });
@@ -29,31 +28,29 @@ async function handleRequest(requestId, actionName) {
 
 function createRequestCard(request, organization) {
     const column = document.createElement('div');
-    const requestDate = new Date(request.dataHoraSolicitacao).toLocaleDateString('pt-BR');
-    const phone = organization.telefone
-        ? formatPhone(organization.telefone)
-        : 'Telefone não disponível';
+    const requestDate = new Date(request.requestedAt).toLocaleDateString('pt-BR');
+    const phone = organization.phone ? formatPhone(organization.phone) : 'Telefone não disponível';
 
     column.className = 'col-12 col-md-6 col-lg-4 d-flex justify-content-center mb-4';
     column.innerHTML = `
         <div class="card">
-            <img src="${donationImageUrl(request.idDoacao)}" class="card-img-top" alt="Imagem da doação" />
+            <img src="${donationImageUrl(request.donationId)}" class="card-img-top" alt="Imagem da doação" />
             <div class="card-body">
-                <h5 class="card-title">${escapeHtml(organization.nomeOrganizacao)}</h5>
+                <h5 class="card-title">${escapeHtml(organization.organizationName)}</h5>
                 <p>
                     Contato:<br />
-                    <span>${escapeHtml(organization.logradouro)}, ${escapeHtml(organization.cidade)}</span><br />
+                    <span>${escapeHtml(organization.street)}, ${escapeHtml(organization.city)}</span><br />
                     <span>${escapeHtml(phone)}</span>
                 </p>
                 <p>
-                    Status: ${escapeHtml(request.status)}<br />
+                    Status: ${escapeHtml(formatRequestStatus(request.status))}<br />
                     Data: ${requestDate}
                 </p>
             </div>
         </div>
     `;
 
-    if (request.status === STATUS_PENDING) {
+    if (request.status === REQUEST_STATUS.PENDING) {
         const actions = document.createElement('div');
 
         actions.className = 'd-flex justify-content-between';
@@ -77,8 +74,13 @@ function createRequestCard(request, organization) {
 async function loadDonationRequests() {
     try {
         const donor = await fetchDonorByEmail(getSession().email);
-        const requests = await fetchJson(`/solicitacoes/doador/${donor.id}`);
-        const visibleRequests = requests.filter((request) => request.status !== STATUS_DENIED);
+        const requests = await fetchJson(`/donation-requests/donor/${donor.id}`);
+        const visibleRequests = requests.filter(
+            (request) =>
+                VISIBLE_STATUSES.includes(request.status) &&
+                request.donationId &&
+                request.organizationId
+        );
 
         if (visibleRequests.length === 0) {
             requestsContainer.innerHTML =
@@ -90,13 +92,7 @@ async function loadDonationRequests() {
 
         for (const request of visibleRequests) {
             try {
-                const donation = await fetchDonation(request.idDoacao);
-
-                if (!donation.idOrganizacao) {
-                    continue;
-                }
-
-                const organization = await fetchOrganization(donation.idOrganizacao);
+                const organization = await fetchOrganization(request.organizationId);
                 requestsContainer.appendChild(createRequestCard(request, organization));
             } catch (error) {
                 console.error('Failed to render request card:', error);

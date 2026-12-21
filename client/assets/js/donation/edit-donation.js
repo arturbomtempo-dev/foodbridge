@@ -21,20 +21,20 @@ async function loadDonation() {
     try {
         const donation = await fetchDonation(donationId);
 
-        editDonationForm.querySelector('#ad-title').value = donation.tituloAnuncio;
-        editDonationForm.querySelector('#quantity').value = donation.quantidade;
+        editDonationForm.querySelector('#ad-title').value = donation.title;
+        editDonationForm.querySelector('#quantity').value = donation.quantity;
         editDonationForm.querySelector('#manufacturing-date').value = formatIsoDate(
-            donation.dataFabricacao
+            donation.manufacturingDate
         );
         editDonationForm.querySelector('#expiration-date').value = formatIsoDate(
-            donation.dataValidade
+            donation.expirationDate
         );
 
-        const donor = await fetchDonor(donation.idDoador);
+        const donor = await fetchDonor(donation.donorId);
 
-        setText('donor-company', donor.nomeEmpresa);
-        setText('donor-responsible', donor.nomeResponsavel);
-        setText('donor-phone', formatPhone(donor.telefone));
+        setText('donor-company', donor.companyName);
+        setText('donor-responsible', donor.responsibleName);
+        setText('donor-phone', formatPhone(donor.phone));
         setText('donor-email', donor.email);
         setText('donor-address', formatAddress(donor));
 
@@ -63,11 +63,9 @@ async function updateDonation() {
         const donor = await fetchDonorByEmail(getSession().email);
         const formData = buildDonationFormData(donation, donor.id);
 
-        formData.append('manterImagemExistente', String(!donation.image));
-
         displayMessage('Atualizando doação...', 'info');
 
-        await apiRequest(`/doacoes/${donationId}`, { method: 'PUT', body: formData });
+        await apiRequest(`/donations/${donationId}`, { method: 'PUT', body: formData });
 
         alert('Doação atualizada com sucesso.');
 

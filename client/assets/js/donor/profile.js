@@ -4,7 +4,7 @@ const profileForm = document.getElementById('company-form');
 
 async function loadProfileImage(donorId) {
     try {
-        const response = await apiRequest(`/doadores/${donorId}/logo`, { headers: authHeaders() });
+        const response = await apiRequest(`/donors/${donorId}/logo`, { headers: authHeaders() });
         const imageBlob = await response.blob();
 
         document.querySelector('.profile-pic').src = URL.createObjectURL(imageBlob);
@@ -30,7 +30,7 @@ async function deleteAccount(donorId) {
     }
 
     try {
-        await apiRequest(`/doadores/${donorId}`, { method: 'DELETE' });
+        await apiRequest(`/donors/${donorId}`, { method: 'DELETE' });
         alert('Sua conta foi excluída com sucesso.');
         localStorage.clear();
         setTimeout(() => window.location.replace('../../index.html'), 1500);
@@ -45,7 +45,7 @@ async function loadProfile() {
         const donor = await fetchDonorByEmail(getSession().email);
 
         fillCompanyFields(profileForm, donor);
-        document.getElementById('profile-name').textContent = donor.nomeEmpresa;
+        document.getElementById('profile-name').textContent = donor.companyName;
         document
             .getElementById('delete-account')
             .addEventListener('click', () => deleteAccount(donor.id));

@@ -28,7 +28,7 @@ createDonationForm.addEventListener('submit', async (event) => {
     try {
         const donor = await fetchDonorByEmail(email);
 
-        await apiRequest('/doacoes', {
+        await apiRequest('/donations', {
             method: 'POST',
             body: buildDonationFormData(donation, donor.id),
         });

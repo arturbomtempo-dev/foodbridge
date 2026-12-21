@@ -29,41 +29,26 @@ donorSignUpForm.addEventListener('submit', async (event) => {
     await createDonor(donor);
 });
 
-async function isDonorRegistered(donor) {
-    try {
-        const donors = await fetchJson('/doadores');
-
-        return donors.some(
-            (existing) =>
-                existing.cnpj === donor.cnpj ||
-                existing.email.toLowerCase() === donor.email.toLowerCase()
-        );
-    } catch (error) {
-        console.error('Failed to load donors:', error);
-        return false;
-    }
-}
-
 async function createDonor(donor) {
-    if (await isDonorRegistered(donor)) {
-        displayMessage(
-            'O doador já existe. Verifique se o e-mail ou o CNPJ são únicos.',
-            'warning'
-        );
-        return;
-    }
-
     const formData = new FormData();
 
     appendCompanyFields(formData, donor);
-    formData.append('nomeEmpresa', donor.name);
-    formData.append('senha', donor.password);
+    formData.append('companyName', donor.name);
 
     try {
-        await apiRequest('/doadores', { method: 'POST', body: formData });
+        await apiRequest('/donors', { method: 'POST', body: formData });
         alert('Doador cadastrado com sucesso.');
     } catch (error) {
         console.error('Failed to create donor:', error);
+
+        if (error.status === HTTP_CONFLICT) {
+            displayMessage(
+                'O doador já existe. Verifique se o e-mail ou o CNPJ são únicos.',
+                'warning'
+            );
+            return;
+        }
+
         displayMessage('Erro ao cadastrar doador. Tente novamente.', 'danger');
     }
 }

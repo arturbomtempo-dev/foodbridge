@@ -11,12 +11,12 @@ async function loadOrganization() {
         organizationId = organization.id;
         fillCompanyFields(organizationUpdateForm, organization);
         organizationUpdateForm.querySelector('#organization-name').value =
-            organization.nomeOrganizacao || '';
+            organization.organizationName || '';
         organizationUpdateForm.querySelector('#year-founded').value =
-            organization.anoFundacao || '';
+            organization.foundingYear || '';
 
         organizationUpdateForm.querySelectorAll('input[name="cause"]').forEach((radio) => {
-            radio.checked = radio.value === organization.causa;
+            radio.checked = radio.value === organization.cause;
         });
     } catch (error) {
         console.error('Failed to load organization:', error);
@@ -53,12 +53,8 @@ async function updateOrganization() {
 
     appendOrganizationFields(formData, organization);
 
-    if (organization.password) {
-        formData.append('senha', organization.password);
-    }
-
     try {
-        await apiRequest(`/organizacoes/${organizationId}`, {
+        await apiRequest(`/organizations/${organizationId}`, {
             method: 'PUT',
             headers: authHeaders(),
             body: formData,

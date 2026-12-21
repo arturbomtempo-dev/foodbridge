@@ -74,14 +74,14 @@ function validateDonationFields(donation, { requireImage }) {
 function buildDonationFormData(donation, donorId) {
     const formData = new FormData();
 
-    formData.append('tituloAnuncio', donation.title);
-    formData.append('dataFabricacao', toIsoDate(donation.manufacturingDate));
-    formData.append('dataValidade', toIsoDate(donation.expirationDate));
-    formData.append('quantidade', donation.quantity);
-    formData.append('idDoador', donorId);
+    formData.append('title', donation.title);
+    formData.append('manufacturingDate', toIsoDate(donation.manufacturingDate));
+    formData.append('expirationDate', toIsoDate(donation.expirationDate));
+    formData.append('quantity', donation.quantity);
+    formData.append('donorId', donorId);
 
     if (donation.image) {
-        formData.append('imagem', donation.image);
+        formData.append('image', donation.image);
     }
 
     return formData;
