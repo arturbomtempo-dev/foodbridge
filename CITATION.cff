@@ -39,7 +39,7 @@ keywords:
   - business process modeling
   - Spring Boot
   - Bootstrap
-repository-code: https://github.com/arturbomtempo-dev/food-bridge
+repository-code: https://github.com/arturbomtempo-dev/foodbridge
 license: MIT
 version: 1.0.0
 date-released: 2025-06-25

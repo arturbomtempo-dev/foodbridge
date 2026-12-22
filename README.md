@@ -62,6 +62,7 @@ The system is a monorepo with a **static front-end** (HTML, CSS, JavaScript and 
 
 - **Project documentation:** [documentation directory](./docs/README.md), with the business process modeling (BPMN), the data model, the performance indicators and the user interface of every process.
 - **Citation:** [`CITATION.cff`](./CITATION.cff), with the metadata to cite this software.
+- **Contributing:** [contribution guide](./CONTRIBUTING.md), with the branching model, commit rules and review process.
 
 ---
 
@@ -241,6 +242,7 @@ Open the `client` folder in Visual Studio Code, right-click `index.html` and cho
 ```
 .
 ├── CITATION.cff                     # Metadata to cite this software
+├── CONTRIBUTING.md                  # Contribution guide (branching, commits, pull requests)
 ├── LICENSE.md                       # MIT license for the source code
 ├── docs/                            # Business processes, diagrams, interface specifications and the CC BY 4.0 license
 │
@@ -345,7 +347,7 @@ cd server
 - **Persistence and security:** [Spring Data JPA](https://docs.spring.io/spring-data/jpa/reference/) and [Spring Security](https://docs.spring.io/spring-security/reference/)
 - **Address lookup:** [ViaCEP](https://viacep.com.br/)
 - **Process modeling:** [BPMN 2.0](https://www.omg.org/spec/BPMN/2.0/)
-- **Style guide:** [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+- **Style guide:** [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) and the [contribution guide](./CONTRIBUTING.md)
 
 ---
 
@@ -380,7 +382,7 @@ Contributions are welcome. The short version:
 4. Push the branch (`git push origin feat/my-feature`).
 5. Open a **Pull Request**.
 
-Before opening it, run `./mvnw test` in `server` and `npx prettier --check client` in the repository root.
+Before opening it, run `./mvnw test` in `server` and `npx prettier --check client` in the repository root. Branch naming, commit rules and the review process are described in [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ---
 
